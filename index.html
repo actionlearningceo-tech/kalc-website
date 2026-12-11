@@ -277,23 +277,6 @@ h2{font-size:clamp(1.55rem,2.45vw,2.1rem);line-height:1.38;font-weight:700;lette
 .tools .lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .tools li{font-size:11.5px;font-weight:500;color:var(--navy);border:1px solid #D5E1F1;border-radius:999px;padding:3px 9px;background:#fff}
 
-/* ---------- process table ---------- */
-.flow{margin-top:clamp(38px,4.6vw,58px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.flow-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding:20px 24px;border-bottom:1px solid var(--line);background:#fff}
-.flow-cap h3{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
-.flow-cap span{font-size:12.5px;color:var(--muted)}
-.flow-table{width:100%;border-collapse:collapse;font-size:14.5px;text-align:left}
-.flow-table thead th{
-  background:var(--navy);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  padding:13px 24px;
-}
-.flow-table tbody td{padding:19px 24px;border-top:1px solid var(--line);vertical-align:top;line-height:1.75;color:var(--text)}
-.flow-table tbody tr:first-child td{border-top:0}
-.flow-table tbody tr:nth-child(even){background:#FAFBFE}
-td.c-step{width:118px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--blue);white-space:nowrap}
-td.c-name{width:210px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
-td.c-out{width:170px;font-size:13px;color:var(--muted)}
-
 /* ---------- about ---------- */
 .about{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(30px,4.5vw,64px);align-items:start}
 .about-photo{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--gray-100);box-shadow:0 28px 60px -40px rgba(15,36,68,.6)}
@@ -437,17 +420,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .faq-grid,.chan-grid{grid-template-columns:minmax(0,1fr)}
   .contact-grid{grid-template-columns:minmax(0,1fr)}
   .hero-grid{padding-top:40px}
-  /* table -> stacked */
-  .flow-table,.flow-table tbody,.flow-table tr,.flow-table td{display:block;width:100%}
-  .flow-table thead{display:none}
-  .flow-table tbody tr{padding:18px 22px;border-top:1px solid var(--line)}
-  .flow-table tbody tr:first-child{border-top:0}
-  .flow-table tbody tr:nth-child(even){background:#FAFBFE}
-  .flow-table tbody td{border:0;padding:0;background:none !important}
-  td.c-step{font-size:11.5px;margin-bottom:5px}
-  td.c-name{font-size:16px;margin-bottom:8px}
-  td.c-out{font-size:12.5px;margin-top:9px}
-  td.c-out::before{content:"결과물 · ";font-weight:600;color:var(--navy)}
 }
 @media (max-width:640px){
   .wrap,.header-inner{width:calc(100% - 40px)}
@@ -756,50 +728,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
             <li>Big 5</li>
           </ul>
         </article>
-      </div>
-
-      <!-- process -->
-      <div class="flow reveal">
-        <div class="flow-cap">
-          <h3>교육 진행 프로세스</h3>
-          <span>진단에서 현업 적용까지 네 단계로 진행합니다</span>
-        </div>
-        <table class="flow-table">
-          <thead>
-            <tr>
-              <th scope="col">단계</th>
-              <th scope="col">과정</th>
-              <th scope="col">진행 내용</th>
-              <th scope="col">결과물</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="c-step">STEP 01</td>
-              <td class="c-name">사전 진단 · 니즈 파악</td>
-              <td>조직의 과제와 참가자 수준을 확인하고, 필요하면 진단 도구를 사전에 실시합니다.</td>
-              <td class="c-out">진단 결과 요약</td>
-            </tr>
-            <tr>
-              <td class="c-step">STEP 02</td>
-              <td class="c-name">맞춤 커리큘럼 설계</td>
-              <td>사례·액티비티·진단 도구를 조합해 일정과 인원에 맞는 과정안을 만듭니다.</td>
-              <td class="c-out">과정안 · 교안</td>
-            </tr>
-            <tr>
-              <td class="c-step">STEP 03</td>
-              <td class="c-name">참여형 워크숍 진행</td>
-              <td>액션러닝과 액티비티 게임을 중심으로 몰입과 상호작용을 이끌어 냅니다.</td>
-              <td class="c-out">현장 실행 결과</td>
-            </tr>
-            <tr>
-              <td class="c-step">STEP 04</td>
-              <td class="c-name">사후 현업 적용</td>
-              <td>배운 것을 각자의 자리에서 다시 써 볼 수 있도록 적용 과제로 마무리합니다.</td>
-              <td class="c-out">적용 가이드</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
