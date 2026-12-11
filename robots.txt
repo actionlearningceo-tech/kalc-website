@@ -1,0 +1,36 @@
+# 한국액션러닝센터 — 검색엔진 및 AI 크롤러 정책
+# TODO(도메인): kalc.kr 을 실제 도메인으로 바꿔 주세요.
+
+User-agent: *
+Allow: /
+
+# AI 검색 · 답변 크롤러 (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# 국내 검색엔진
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+Sitemap: https://kalc.kr/sitemap.xml
