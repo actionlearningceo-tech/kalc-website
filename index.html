@@ -297,6 +297,15 @@ h2{font-size:clamp(1.55rem,2.45vw,2.1rem);line-height:1.38;font-weight:700;lette
 .cred-head .tt{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
 .cred-head .tt .bar{width:22px;height:2px;background:var(--gold)}
 .cred-head h3{margin-top:10px;font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.cred-head .cred-statement{
+  position:relative;max-width:19em;padding-left:18px;
+  font-size:clamp(1.22rem,2.05vw,1.72rem);line-height:1.52;letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.cred-head .cred-statement::before{
+  content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:3px;border-radius:2px;
+  background:linear-gradient(180deg,var(--blue),rgba(30,80,160,.25));
+}
 .cred-head p{font-size:13.5px;color:var(--muted)}
 .cred-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cred{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:16px 18px}
@@ -781,7 +790,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <div class="cred-head reveal">
           <div>
             <p class="tt"><span class="bar" aria-hidden="true"></span>자격 · 전문성</p>
-            <h3>보유 자격 10</h3>
+            <h3 class="cred-statement">사람이 사람을 통해 아름다워지도록 돕겠습니다.</h3>
           </div>
           <p>국제 강사 자격과 상담심리학 전공, 진단 도구 전문 자격이 강의의 바탕입니다.</p>
         </div>
