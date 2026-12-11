@@ -244,6 +244,9 @@ strong{font-weight:700}
 h2{font-size:clamp(1.55rem,2.45vw,2.1rem);line-height:1.38;font-weight:700;letter-spacing:-0.038em;color:var(--ink);text-wrap:balance}
 .sec-lede{font-size:14.8px;line-height:1.85;color:var(--text);max-width:34em}
 .sec-lede + .sec-lede{margin-top:10px}
+/* 문장 단위 줄바꿈: 넓은 화면에서는 문장마다 줄을 바꾸고, 좁은 화면에서는 자연스럽게 이어지게 */
+.br-desk{display:inline}
+@media (max-width:640px){.br-desk{display:none}}
 
 /* ---------- pillars ---------- */
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -507,10 +510,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <div class="hero-copy">
         <p class="hero-badge">20년 이상 · 기업 · 공공기관 · 대학 참여형 액션러닝</p>
         <h1 id="hero-title">강의가 끝난 뒤에도,<span class="hl">현장이 움직입니다.</span></h1>
-        <p class="hero-lede">
-          리더십도 소통도, 들은 것으로는 바뀌지 않습니다. 20년 이상 기업·공공기관·대학·복지 현장에서
-          진단 도구와 액티비티로 사람과 조직을 움직여 온 김주현 소장의 참여형 액션러닝 과정입니다.
-        </p>
+        <p class="hero-lede">리더십도 소통도, 들은 것으로는 바뀌지 않습니다. <br> 20년 이상 기업·공공기관·대학·복지 현장에서 진단 도구와 액티비티로 사람과 조직을 움직여 온 김주현 소장의 참여형 액션러닝 과정입니다.</p>
         <div class="hero-actions">
           <a class="btn btn-blue" href="mailto:peace0122@naver.com?subject=%EA%B0%95%EC%9D%98%20%C2%B7%20%EC%9B%8C%ED%81%AC%EC%88%8D%20%EB%AC%B8%EC%9D%98">강의 · 워크숍 문의 <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#programs">교육 프로그램 보기</a>
@@ -582,10 +582,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <p class="sec-label"><span class="num">01</span><span class="bar" aria-hidden="true"></span>Core Capabilities</p>
           <h2 id="cap-title">교육의 네 기둥,<br>하나의 설계 방식</h2>
         </div>
-        <p class="sec-lede">
-          진단하고, 함께 움직이고, 현장에서 다시 쓰게 합니다. 네 가지 역량 축을 조합해
-          조직의 과제에 맞는 과정을 설계합니다.
-        </p>
+        <p class="sec-lede">진단하고, 함께 움직이고, 현장에서 다시 쓰게 합니다. <br> 네 가지 역량 축을 조합해 조직의 과제에 맞는 과정을 설계합니다.</p>
       </div>
 
       <div class="pillars reveal">
@@ -593,21 +590,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <p class="num">01</p>
           <p class="en">Action Learning</p>
           <h3>참여형 액션러닝</h3>
-          <p>지식 전달이 아니라 행동의 변화를 설계합니다. 실제 과제를 놓고 팀이 움직이는 과정에서 배움이 일어납니다.</p>
+          <p>지식 전달이 아니라 행동의 변화를 설계합니다. <br class="br-desk"> 실제 과제를 놓고 팀이 움직이는 과정에서 배움이 일어납니다.</p>
           <p class="kw"><b>액션러닝 설계</b> · SPOT 기법 · 현업 적용 과제</p>
         </article>
         <article class="pillar">
           <p class="num">02</p>
           <p class="en">Leadership</p>
           <h3>리더십 · 성장</h3>
-          <p>원칙을 아는 데서 멈추지 않고 자기 언어로 다시 쓰게 합니다. 관리자의 역할 전환과 관계의 태도를 다룹니다.</p>
+          <p>원칙을 아는 데서 멈추지 않고 자기 언어로 다시 쓰게 합니다. <br class="br-desk"> 관리자의 역할 전환과 관계의 태도를 다룹니다.</p>
           <p class="kw"><b>7가지 습관</b> · 크리스토퍼 리더십 · 성취심리</p>
         </article>
         <article class="pillar">
           <p class="num">03</p>
           <p class="en">Communication</p>
           <h3>소통 · 갈등 · 세대소통</h3>
-          <p>말이 통하지 않는 자리에서 무엇을 바꿔야 하는지 짚습니다. 갈등은 없애는 것이 아니라 다루는 법을 익힙니다.</p>
+          <p>말이 통하지 않는 자리에서 무엇을 바꿔야 하는지 짚습니다. <br class="br-desk"> 갈등은 없애는 것이 아니라 다루는 법을 익힙니다.</p>
           <p class="kw"><b>결정적 대화</b> · 갈등 관리 · 세대소통</p>
         </article>
         <article class="pillar">
@@ -629,17 +626,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <p class="sec-label"><span class="num">02</span><span class="bar" aria-hidden="true"></span>Programs</p>
           <h2 id="prog-title">대상과 과제에 맞춘<br>교육 프로그램</h2>
         </div>
-        <p class="sec-lede">
-          과정명보다 그 자리에서 통하는지가 먼저입니다. 아래는 대표 구성이며,
-          대상·인원·시간에 맞춰 모듈과 진단 도구를 다시 조합합니다.
-        </p>
+        <p class="sec-lede">과정명보다 그 자리에서 통하는지가 먼저입니다. <br> 아래는 대표 구성이며, 대상·인원·시간에 맞춰 모듈과 진단 도구를 다시 조합합니다.</p>
       </div>
 
       <div class="prog-grid reveal">
         <article class="prog">
           <span class="prog-badge">기업 · 관리자</span>
           <h3>관리자 리더십 과정</h3>
-          <p>관리자의 역할 전환과 관계 리더십을 다룹니다. 원칙을 현장의 언어로 번역하는 데 집중합니다.</p>
+          <p>관리자의 역할 전환과 관계 리더십을 다룹니다. <br class="br-desk"> 원칙을 현장의 언어로 번역하는 데 집중합니다.</p>
           <ul class="modules">
             <li>성공하는 사람들의 7가지 습관</li>
             <li>크리스토퍼 리더십</li>
@@ -656,7 +650,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <article class="prog">
           <span class="prog-badge">기업 · 전 직원</span>
           <h3>소통 · 갈등 · 세대소통 과정</h3>
-          <p>대화의 기술과 조직의 습관을 함께 짚습니다. 세대와 직급 사이의 간극을 다루는 법을 익힙니다.</p>
+          <p>대화의 기술과 조직의 습관을 함께 짚습니다. <br class="br-desk"> 세대와 직급 사이의 간극을 다루는 법을 익힙니다.</p>
           <ul class="modules">
             <li>결정적 대화</li>
             <li>갈등 관리</li>
@@ -673,7 +667,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <article class="prog">
           <span class="prog-badge">기업 · 팀</span>
           <h3>팀빌딩 · 자기이해 워크숍</h3>
-          <p>진단과 체험을 한 과정 안에서 이어 붙입니다. 분석으로 시작해 액티비티로 관계를 바꿉니다.</p>
+          <p>진단과 체험을 한 과정 안에서 이어 붙입니다. <br class="br-desk"> 분석으로 시작해 액티비티로 관계를 바꿉니다.</p>
           <ul class="modules">
             <li>챌린지 리더십 팀빌딩</li>
             <li>PLAY DiSC 행동유형분석</li>
@@ -691,7 +685,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <article class="prog">
           <span class="prog-badge">기업 · 교육담당자</span>
           <h3>교육담당자 · 강사 역량 과정</h3>
-          <p>가르치는 사람의 교수법과 스피치를 다듬습니다. 교육을 설계하고 진행하는 힘을 기릅니다.</p>
+          <p>가르치는 사람의 교수법과 스피치를 다듬습니다. <br class="br-desk"> 교육을 설계하고 진행하는 힘을 기릅니다.</p>
           <ul class="modules">
             <li>SPOT 기법</li>
             <li>교수법</li>
@@ -708,7 +702,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <article class="prog">
           <span class="prog-badge">공공 · 교육</span>
           <h3>직급별 리더십 · 소통 연수</h3>
-          <p>직급과 역할에 따라 과정을 나눠 진행합니다. 제약이 많은 자리에서도 참여와 몰입을 놓지 않습니다.</p>
+          <p>직급과 역할에 따라 과정을 나눠 진행합니다. <br class="br-desk"> 제약이 많은 자리에서도 참여와 몰입을 놓지 않습니다.</p>
           <ul class="modules">
             <li>직급별 리더십</li>
             <li>소통 연수</li>
@@ -762,17 +756,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         </figure>
 
         <div class="about-body reveal">
-          <p class="lead">아는 것과 하는 것 사이의 거리를 줄이는 일. 그것이 한국액션러닝센터가 생각하는 액션러닝입니다.</p>
-          <p>
-            강의실에서의 몰입은 쉽게 사라집니다. 그래서 김주현 소장의 과정은 늘 진단에서 시작합니다.
-            참가자가 지금 어디에 서 있는지를 도구로 확인하고, 그 결과를 워크숍 안에서 바로 해석해
-            서로의 차이를 이해하는 재료로 씁니다.
-          </p>
-          <p>
-            리더십·소통·팀빌딩은 결국 사람을 이해하는 일입니다. 7가지 습관과 크리스토퍼 리더십 같은
-            원칙에서 출발해, DiSC·갤럽 강점·Big 5·Brain Color 4F 같은 진단과 액티비티 게임으로 옮겨 갑니다.
-            대상이 기업 관리자이든, 공무원이든, 대학생이든, 요양보호사이든 같은 주제를 그 자리의 언어로 다시 설계합니다.
-          </p>
+          <p class="lead">아는 것과 하는 것 사이의 거리를 줄이는 일. <br class="br-desk"> 그것이 한국액션러닝센터가 생각하는 액션러닝입니다.</p>
+          <p>강의실에서의 몰입은 쉽게 사라집니다. <br class="br-desk"> 그래서 김주현 소장의 과정은 늘 진단에서 시작합니다. <br class="br-desk"> 참가자가 지금 어디에 서 있는지를 도구로 확인하고, 그 결과를 워크숍 안에서 바로 해석해 서로의 차이를 이해하는 재료로 씁니다.</p>
+          <p>리더십·소통·팀빌딩은 결국 사람을 이해하는 일입니다. <br class="br-desk"> 7가지 습관과 크리스토퍼 리더십 같은 원칙에서 출발해, DiSC·갤럽 강점·Big 5·Brain Color 4F 같은 진단과 액티비티 게임으로 옮겨 갑니다. <br class="br-desk"> 대상이 기업 관리자이든, 공무원이든, 대학생이든, 요양보호사이든 같은 주제를 그 자리의 언어로 다시 설계합니다.</p>
 
           <dl class="info-table">
             <div class="info-row"><dt>기관명</dt><dd>한국액션러닝센터 (Korea Action Learning Center)</dd></div>
@@ -869,20 +855,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <p class="sec-label"><span class="num">05</span><span class="bar" aria-hidden="true"></span>Channel</p>
           <h2 id="channel-title">〈충분한 문장〉</h2>
         </div>
-        <p class="sec-lede">강의 밖에서 쌓아 온 인문학 공부를 나눕니다. 삶과 사람을 읽는 글과 짧은 영상이 강의의 바탕이 됩니다.</p>
+        <p class="sec-lede">강의 밖에서 쌓아 온 인문학 공부를 나눕니다. <br> 삶과 사람을 읽는 글과 짧은 영상이 강의의 바탕이 됩니다.</p>
       </div>
 
       <div class="chan-grid reveal">
         <a class="chan" href="https://blog.naver.com/peace0122" target="_blank" rel="noopener">
           <p class="lbl">네이버 블로그</p>
           <p class="handle">blog.naver.com/peace0122</p>
-          <p>한 편의 글을 천천히 읽으며 생각을 정리하는 공간. 책과 영화, 사람에 대한 문장을 올립니다.</p>
+          <p>한 편의 글을 천천히 읽으며 생각을 정리하는 공간. <br class="br-desk"> 책과 영화, 사람에 대한 문장을 올립니다.</p>
           <span class="go">블로그에서 읽기 <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="chan" href="https://www.instagram.com/enoughsentence/" target="_blank" rel="noopener">
           <p class="lbl">인스타그램</p>
           <p class="handle">@enoughsentence</p>
-          <p>짧은 문장과 영상으로 인문학의 문턱을 낮춥니다. 강의 현장 밖의 생각을 가장 먼저 만날 수 있습니다.</p>
+          <p>짧은 문장과 영상으로 인문학의 문턱을 낮춥니다. <br class="br-desk"> 강의 현장 밖의 생각을 가장 먼저 만날 수 있습니다.</p>
           <span class="go">인스타그램에서 보기 <span class="arrow" aria-hidden="true">→</span></span>
         </a>
       </div>
@@ -903,22 +889,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <div class="faq-grid reveal">
         <details class="faq-item">
           <summary><span class="q">Q1</span>한국액션러닝센터 김주현 소장의 강의는 일반 특강과 무엇이 다른가요?<span class="chev" aria-hidden="true"></span></summary>
-          <div class="faq-a">일반 특강이 지식을 전달하는 데서 끝난다면, 액션러닝은 참가자가 직접 움직이며 배운 것을 자기 자리에서 다시 써 보게 합니다. 김주현 소장은 20년 이상 기업·대학·공공기관·복지 현장에서 진단 도구와 액티비티 게임을 조합한 참여형 과정을 진행해 왔습니다. 강의가 끝난 뒤에도 현장에서 적용할 수 있도록, 대상과 목표를 먼저 확인하고 커리큘럼을 설계합니다.</div>
+          <div class="faq-a">일반 특강이 지식을 전달하는 데서 끝난다면, 액션러닝은 참가자가 직접 움직이며 배운 것을 자기 자리에서 다시 써 보게 합니다. <br class="br-desk"> 김주현 소장은 20년 이상 기업·대학·공공기관·복지 현장에서 진단 도구와 액티비티 게임을 조합한 참여형 과정을 진행해 왔습니다. <br class="br-desk"> 강의가 끝난 뒤에도 현장에서 적용할 수 있도록, 대상과 목표를 먼저 확인하고 커리큘럼을 설계합니다.</div>
         </details>
 
         <details class="faq-item">
           <summary><span class="q">Q2</span>세대소통·팀빌딩 워크숍에서는 어떤 액티비티 게임과 진단 도구를 활용하나요?<span class="chev" aria-hidden="true"></span></summary>
-          <div class="faq-a">PLAY DiSC 행동유형분석, 갤럽 강점(CliftonStrengths), Big 5, Brain Color 4F 같은 진단 도구로 서로의 차이를 확인하고, 챌린지 리더십 팀빌딩과 SPOT 기법 등 몸으로 참여하는 액티비티로 팀의 관계를 실제로 바꿉니다. 도구는 대상과 인원, 시간에 맞춰 조합하며, 필요하면 진단 결과를 워크숍 안에서 바로 해석해 드립니다.</div>
+          <div class="faq-a">PLAY DiSC 행동유형분석, 갤럽 강점(CliftonStrengths), Big 5, Brain Color 4F 같은 진단 도구로 서로의 차이를 확인하고, 챌린지 리더십 팀빌딩과 SPOT 기법 등 몸으로 참여하는 액티비티로 팀의 관계를 실제로 바꿉니다. <br class="br-desk"> 도구는 대상과 인원, 시간에 맞춰 조합하며, 필요하면 진단 결과를 워크숍 안에서 바로 해석해 드립니다.</div>
         </details>
 
         <details class="faq-item">
           <summary><span class="q">Q3</span>기업, 공공기관, 복지 현장 등 대상에 맞춰 커리큘럼 변주가 가능한가요?<span class="chev" aria-hidden="true"></span></summary>
-          <div class="faq-a">가능합니다. 기업 임직원·관리자, 공공·지자체·교육청, 대학·청소년, 복지·요양보호사 현장까지 대상을 달리하며 과정을 운영해 왔습니다. 같은 주제라도 조직의 과제와 참가자의 언어에 맞춰 사례·액티비티·진단 도구를 다시 조합합니다.</div>
+          <div class="faq-a">가능합니다. <br class="br-desk"> 기업 임직원·관리자, 공공·지자체·교육청, 대학·청소년, 복지·요양보호사 현장까지 대상을 달리하며 과정을 운영해 왔습니다. <br class="br-desk"> 같은 주제라도 조직의 과제와 참가자의 언어에 맞춰 사례·액티비티·진단 도구를 다시 조합합니다.</div>
         </details>
 
         <details class="faq-item">
           <summary><span class="q">Q4</span>강의 및 워크숍 문의는 어떻게 진행하나요?<span class="chev" aria-hidden="true"></span></summary>
-          <div class="faq-a">peace0122@naver.com 또는 010-8933-9562로 연락 주시면 됩니다. 희망 일정과 대상, 인원, 다루고 싶은 주제를 알려 주시면 맞춤 커리큘럼과 함께 회신드립니다.</div>
+          <div class="faq-a">peace0122@naver.com 또는 010-8933-9562로 연락 주시면 됩니다. <br class="br-desk"> 희망 일정과 대상, 인원, 다루고 싶은 주제를 알려 주시면 맞춤 커리큘럼과 함께 회신드립니다.</div>
         </details>
       </div>
     </div>
