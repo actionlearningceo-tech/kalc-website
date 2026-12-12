@@ -96,7 +96,7 @@ strong{font-weight:700}
 .brand-latin{font-size:9px;letter-spacing:.19em;color:var(--muted);text-transform:uppercase}
 
 .nav{display:flex;align-items:center;gap:30px}
-.nav a{font-size:14.5px;font-weight:500;color:var(--text);padding:6px 0;position:relative;transition:color .18s ease}
+.nav a{font-size:14.5px;font-weight:500;color:var(--text);padding:6px 0;position:relative;white-space:nowrap;transition:color .18s ease}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
 .nav a:hover{color:var(--blue)}
 .nav a:hover::after{transform:scaleX(1)}
@@ -352,6 +352,55 @@ h2{font-size:clamp(1.55rem,2.45vw,2.1rem);line-height:1.38;font-weight:700;lette
 .chan .go .arrow{transition:transform .2s ease}
 .chan:hover .go .arrow{transform:translateX(4px)}
 
+/* ---------- media (영상 · 인터뷰) ---------- */
+.media-series{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:-6px 0 18px}
+.media-series .lbl{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.media-series .lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.media-series .name{font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.media-series .meta{font-size:12.5px;color:var(--muted)}
+
+.vid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vid{
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;
+  transition:box-shadow .22s ease,transform .22s ease,border-color .22s ease;
+}
+.vid:hover{box-shadow:0 22px 46px -30px rgba(15,36,68,.5);transform:translateY(-3px);border-color:#CBD8EA}
+.vid-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--navy-deep)}
+.vid-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.vid:hover .vid-thumb img{transform:scale(1.035)}
+.vid-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(9,22,42,.44),rgba(9,22,42,0) 46%)}
+.vid-play{
+  position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(15,36,68,.6);border:1px solid rgba(255,255,255,.72);
+  transition:background .2s ease,transform .2s ease;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.vid-play::before{content:"";display:block;margin-left:4px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.vid:hover .vid-play{background:var(--blue);transform:translate(-50%,-50%) scale(1.06)}
+.vid-ep-badge{position:absolute;z-index:2;left:12px;top:12px;background:rgba(255,255,255,.95);color:var(--navy);border-radius:3px;padding:4px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.vid-time{position:absolute;z-index:2;right:12px;bottom:12px;background:rgba(9,22,42,.8);color:#fff;border-radius:3px;padding:3px 8px;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.vid-body{display:flex;flex-direction:column;gap:5px;padding:18px 22px 20px}
+.vid-kicker{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+.vid-title{font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.025em;color:var(--ink)}
+.vid-meta{margin-top:auto;padding-top:8px;font-size:12.3px;line-height:1.6;color:var(--muted)}
+
+.iv{
+  margin-top:clamp(22px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(20px,3.2vw,44px);align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(24px,3.2vw,36px);
+}
+.iv-lbl{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C6E3F}
+.iv-lbl::before{content:"";width:22px;height:2px;background:var(--gold)}
+.iv-title{margin-top:12px;font-size:clamp(1.02rem,1.45vw,1.22rem);font-weight:700;line-height:1.6;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.iv-title .en{display:block;margin-top:4px;font-size:.86em;font-weight:600;letter-spacing:-.01em;color:var(--blue)}
+.iv-meta{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.iv-side{padding-left:clamp(0px,2.2vw,26px);border-left:1px solid var(--line)}
+.iv-quote{font-size:14.5px;line-height:1.8;font-weight:600;letter-spacing:-.02em;color:var(--navy)}
+.iv-desc{margin-top:8px;font-size:13.3px;line-height:1.8;color:var(--text)}
+.iv-go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:600;color:var(--blue)}
+.iv-go .arrow{transition:transform .2s ease}
+.iv:hover .iv-go .arrow{transform:translateX(4px)}
+
 /* ---------- faq ---------- */
 .faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .faq-item{background:#fff;border:1px solid var(--line);border-radius:6px;transition:border-color .2s ease,box-shadow .2s ease}
@@ -423,7 +472,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .wrap,.header-inner{width:calc(100% - 56px)}
-  .nav{gap:22px}
+  .nav{gap:14px}
+  .nav a{font-size:14px}
   .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}
@@ -444,7 +494,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .sec-head{grid-template-columns:minmax(0,1fr);align-items:start}
   .hist-grid{grid-template-columns:minmax(0,1fr)}
   .cred-grid{grid-template-columns:minmax(0,1fr)}
-  .faq-grid,.chan-grid{grid-template-columns:minmax(0,1fr)}
+  .faq-grid,.chan-grid,.vid-grid{grid-template-columns:minmax(0,1fr)}
+  .iv{grid-template-columns:minmax(0,1fr);gap:20px}
+  .iv-side{padding-left:0;border-left:0;padding-top:20px;border-top:1px solid var(--line)}
   .contact-grid{grid-template-columns:minmax(0,1fr)}
   .hero-grid{padding-top:40px}
 }
@@ -480,6 +532,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .footer-top .f-brand{grid-column:1 / -1}
   .footer-bottom{flex-direction:column}
   .faq-a{padding-left:22px}
+  .vid-body{padding:16px 18px 18px}
+  .vid-title{font-size:15px}
+  .vid-play{width:48px;height:48px}
+  .vid-ep-badge{left:10px;top:10px}
+  .vid-time{right:10px;bottom:10px}
 }
 </style>
 </head>
@@ -500,6 +557,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <a href="#programs">교육 프로그램</a>
       <a href="#about">기관 소개</a>
       <a href="#history">출강 이력</a>
+      <a href="#media">영상 · 인터뷰</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="header-cta desktop" href="#contact">교육 문의 <span aria-hidden="true">→</span></a>
@@ -513,6 +571,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <a href="#programs">교육 프로그램</a>
   <a href="#about">기관 소개</a>
   <a href="#history">출강 이력</a>
+  <a href="#media">영상 · 인터뷰</a>
   <a href="#faq">FAQ</a>
   <a class="header-cta" href="#contact">교육 문의 <span aria-hidden="true">→</span></a>
 </div>
@@ -905,12 +964,103 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="section section--gray" id="faq" aria-labelledby="faq-title">
+  <!-- ============ MEDIA ============ -->
+  <section class="section section--gray" id="media" aria-labelledby="media-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <p class="sec-label"><span class="num">06</span><span class="bar" aria-hidden="true"></span>FAQ</p>
+          <p class="sec-label"><span class="num">06</span><span class="bar" aria-hidden="true"></span>Media · Archive</p>
+          <h2 id="media-title">영상 · 인터뷰</h2>
+        </div>
+        <p class="sec-lede">강의장에서 했던 이야기를 영상으로, 오래전 인터뷰는 기록으로 남겨 두었습니다. <br> 김주현 소장의 목소리를 먼저 들어 보셔도 좋습니다.</p>
+      </div>
+
+      <div class="media-series reveal">
+        <span class="lbl">특강 영상</span>
+        <span class="name">김해시정신건강복지센터 〈셀프리더십〉 4부작</span>
+        <span class="meta">한 편 12~19분 · 유튜브에서 재생</span>
+      </div>
+
+      <div class="vid-grid reveal">
+        <a class="vid" href="https://www.youtube.com/watch?v=9QcdJNB5-9w" target="_blank" rel="noopener noreferrer">
+          <span class="vid-thumb">
+            <img src="images/media-video-1.jpg" alt="[셀프리더십 1편] 나를 이끄는 법 강의 영상 썸네일" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vid-ep-badge">1편</span>
+            <span class="vid-play" aria-hidden="true"></span>
+            <span class="vid-time">18:11</span>
+          </span>
+          <span class="vid-body">
+            <span class="vid-kicker">Self-Leadership 01</span>
+            <span class="vid-title">나를 이끄는 법</span>
+            <span class="vid-meta">김해시정신건강복지센터 특강 · 18분 11초</span>
+          </span>
+        </a>
+
+        <a class="vid" href="https://www.youtube.com/watch?v=H8Ct6I7zPDY" target="_blank" rel="noopener noreferrer">
+          <span class="vid-thumb">
+            <img src="images/media-video-2.jpg" alt="[셀프리더십 2편] 나의 감정을 이끄는 법 강의 영상 썸네일" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vid-ep-badge">2편</span>
+            <span class="vid-play" aria-hidden="true"></span>
+            <span class="vid-time">18:47</span>
+          </span>
+          <span class="vid-body">
+            <span class="vid-kicker">Self-Leadership 02</span>
+            <span class="vid-title">나의 감정을 이끄는 법</span>
+            <span class="vid-meta">김해시정신건강복지센터 특강 · 18분 47초</span>
+          </span>
+        </a>
+
+        <a class="vid" href="https://www.youtube.com/watch?v=aadcvmLtHdk" target="_blank" rel="noopener noreferrer">
+          <span class="vid-thumb">
+            <img src="images/media-video-3.jpg" alt="[셀프리더십 3편] 나의 하루를 이끄는 법 강의 영상 썸네일" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vid-ep-badge">3편</span>
+            <span class="vid-play" aria-hidden="true"></span>
+            <span class="vid-time">12:01</span>
+          </span>
+          <span class="vid-body">
+            <span class="vid-kicker">Self-Leadership 03</span>
+            <span class="vid-title">나의 하루를 이끄는 법</span>
+            <span class="vid-meta">김해시정신건강복지센터 특강 · 12분 01초</span>
+          </span>
+        </a>
+
+        <a class="vid" href="https://www.youtube.com/watch?v=bRsZQB5q0IU" target="_blank" rel="noopener noreferrer">
+          <span class="vid-thumb">
+            <img src="images/media-video-4.jpg" alt="[셀프리더십 4편] 타인에게 나를 이끌어라 강의 영상 썸네일" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vid-ep-badge">4편</span>
+            <span class="vid-play" aria-hidden="true"></span>
+            <span class="vid-time">16:52</span>
+          </span>
+          <span class="vid-body">
+            <span class="vid-kicker">Self-Leadership 04</span>
+            <span class="vid-title">타인에게 나를 이끌어라</span>
+            <span class="vid-meta">김해시정신건강복지센터 특강 · 16분 52초</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="iv reveal">
+        <div>
+          <p class="iv-lbl">2012. 8. · 인터뷰 아카이브</p>
+          <h3 class="iv-title">[청춘들을 위한 레씨피!] Let’s Speak 靑春!
+            <span class="en">한국액션러닝센터 김주현 소장을 소개합니다</span></h3>
+          <p class="iv-meta">네이버 블로그 · 2012. 8. 30. · 청춘 인터뷰 시리즈 〈레씨피〉</p>
+        </div>
+        <div class="iv-side">
+          <p class="iv-quote">“맛있는 강의보다 식욕을 돋구는 강의, 액션러닝.”</p>
+          <p class="iv-desc">전구의 저항 때문에 불이 켜지듯, 지나온 저항이 지금의 빛이 되었다는 이야기. 20대 청춘의 질문에 액션러닝과 관계의 철학으로 답한 심층 인터뷰입니다.</p>
+          <a class="iv-go" href="https://m.blog.naver.com/kimgw0/10146488653" target="_blank" rel="noopener noreferrer">인터뷰 전문 보기 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-label"><span class="num">07</span><span class="bar" aria-hidden="true"></span>FAQ</p>
           <h2 id="faq-title">자주 묻는 질문</h2>
         </div>
         <p class="sec-lede">담당자분들이 가장 자주 묻는 네 가지입니다.</p>
@@ -944,7 +1094,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
       <div class="reveal">
-        <p class="sec-label"><span class="num">07</span><span class="bar" aria-hidden="true"></span>Contact</p>
+        <p class="sec-label"><span class="num">08</span><span class="bar" aria-hidden="true"></span>Contact</p>
         <h2 id="contact-title">교육 일정과 대상, 주제만<br>알려 주세요</h2>
         <p class="lead">희망 일정과 대상, 인원, 다루고 싶은 주제를 알려 주시면 맞춤 커리큘럼과 함께 회신드립니다.</p>
         <div class="contact-actions">
