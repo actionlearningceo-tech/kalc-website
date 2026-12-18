@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>평택시 성과공유회 응원 보드</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📣</text></svg>">
+<style>
+/*
+  평택시 주민자치회 2026 성과공유회 — 응원 한마디 보드 (크롬 브라우저용)
+
+  이 화면이 될 수 있는 것 셋:
+  1) 동네 행사장의 등불 쪽지 벽 — 밤빛 바닥 위에 한지 쪽지가 하나씩 걸리고, 번호는 붉은 낙관(도장)처럼 찍힌다.
+  2) 운동장 관중석의 응원 팻말 물결 — 색색의 팻말이 줄지어 흔들린다.
+  3) 회의실 화이트보드에 붙은 포스트잇 — 노란 네모가 빼곡하다.
+
+  고른 것: 1) 등불 쪽지 벽. 사업 번호는 붉은 낙관 배지([01번 사업])로 쪽지 앞머리에 찍고,
+  쪽지는 모두 같은 한지 빛이라 글 자체가 주인공이 된다. 바닥은 낮에는 따뜻한 모래빛(밝은 모드),
+  저녁에는 깊은 남색(어두운 모드) — 같은 벽에 조명만 바뀐 모습이다.
+  글씨는 제목·번호에 Jua(둥근 붓글씨 느낌), 본문에 Pretendard.
+*/
+
+:root {
+  color-scheme: light dark;
+  --font-display: Jua, Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-read: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+
+  --ground: #F1E8D6;
+  --glow: rgb(226 150 60 / .20);
+  --text: #20242E;
+  --quiet: #675F50;
+  --faint: #948A77;
+  --surface: rgb(32 36 46 / .07);
+  --surface-strong: rgb(32 36 46 / .14);
+  --paper: #FFFDF7;
+  --paper-ink: #1E222B;
+  --paper-quiet: #6A6150;
+  --badge: #C4372B;
+  --badge-text: #FFF9F0;
+  --green: #1F9D55;
+  --amber: #B26A00;
+  --card-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0E1526;
+    --glow: rgb(242 193 78 / .16);
+    --text: #F4EEE0;
+    --quiet: #AEB6C8;
+    --faint: #74809A;
+    --surface: rgb(255 255 255 / .075);
+    --surface-strong: rgb(255 255 255 / .16);
+    --paper: #FBF3E1;
+    --paper-ink: #1E222B;
+    --paper-quiet: #6A6150;
+    --badge: #C4372B;
+    --badge-text: #FFF9F0;
+    --green: #4CD07D;
+    --amber: #F0B44C;
+    --card-shadow: 0 10px 28px rgb(0 0 0 / .30);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ground);
+  background-image: radial-gradient(1200px 520px at 50% -180px, var(--glow), transparent 72%);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: var(--font-read);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 머리말 ---------- */
+.top {
+  max-width: 1880px;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 18px 10px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "brand brand" "totals actions";
+  gap: 12px 16px;
+  align-items: end;
+}
+.brand { grid-area: brand; min-width: 0; }
+.kicker {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  letter-spacing: .01em;
+  line-height: 1.3;
+}
+h1 {
+  margin: 3px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(27px, 3.2vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.totals { grid-area: totals; min-width: 0; }
+.total { display: flex; align-items: baseline; gap: 7px; }
+.total-num {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.total-unit { font-size: clamp(14px, 1.3vw, 18px); font-weight: 600; color: var(--quiet); }
+.total-sub { margin: 4px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.35; }
+
+.actions { grid-area: actions; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--quiet); white-space: nowrap; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgb(31 157 85 / .18); flex: none; }
+body.is-offline .dot { background: var(--amber); box-shadow: 0 0 0 3px rgb(178 106 0 / .18); }
+body.is-loading .dot { background: var(--faint); box-shadow: none; }
+
+.btn-refresh {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--ground);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  transition: transform .12s ease-out, opacity .15s ease-out;
+}
+.btn-refresh:active { transform: scale(.97); }
+.btn-refresh[disabled] { opacity: .55; cursor: default; }
+
+/* ---------- 사업 번호 필터 겸 응원 수 요약 ---------- */
+.filters {
+  max-width: 1880px;
+  margin: 0 auto;
+  padding: 4px 18px 12px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-strong) transparent;
+}
+.chip {
+  flex: none;
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-read);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip .name { font-family: var(--font-display); font-size: 15.5px; font-weight: 400; letter-spacing: .01em; }
+.chip .cnt { font-size: 13px; font-weight: 600; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.chip.on { background: var(--text); color: var(--ground); }
+.chip.on .cnt { color: var(--ground); opacity: .72; }
+.chip.zero .name { color: var(--quiet); }
+
+/* ---------- 응원 쪽지 벽 ---------- */
+.wall {
+  max-width: 1880px;
+  margin: 0 auto;
+  padding: 2px 18px 8px;
+  column-width: 300px;
+  column-gap: 16px;
+}
+.card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  display: block;
+  margin: 0 0 16px;
+  padding: 16px 18px 14px;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: var(--card-shadow);
+}
+.card-head { margin-bottom: 10px; }
+.badge {
+  display: inline-block;
+  padding: 6px 12px 7px;
+  border-radius: 10px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(17px, 1.4vw, 23px);
+  line-height: 1;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.msg {
+  margin: 0 0 12px;
+  font-size: clamp(19px, 2.2vw, 25px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  white-space: pre-wrap;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--paper-quiet);
+}
+.author { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.time { flex: none; font-variant-numeric: tabular-nums; }
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(-10px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+.card.is-new { animation: arrive .45s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .card.is-new { animation: none; }
+  .btn-refresh, .chip { transition: none; }
+}
+
+/* ---------- 빈 화면 ---------- */
+.empty {
+  max-width: 660px;
+  margin: clamp(16px, 7vh, 72px) auto 0;
+  padding: 0 18px;
+}
+.empty-card {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 22px;
+  padding: clamp(28px, 5vw, 44px) clamp(20px, 4vw, 36px);
+  text-align: center;
+  box-shadow: var(--card-shadow);
+}
+.empty-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.empty-body { margin: 0; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.65; color: var(--paper-quiet); }
+
+.foot {
+  max-width: 1880px;
+  margin: 0 auto;
+  padding: 8px 18px calc(20px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+
+/* ---------- 넓은 화면(발표·대형 화면) ---------- */
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand totals actions";
+    align-items: center;
+    gap: 30px;
+    padding: 24px 34px 14px;
+  }
+  .total-sub { font-size: 14px; }
+  .actions { flex-direction: row; align-items: center; gap: 18px; }
+  .status { font-size: 13.5px; }
+  .filters { flex-wrap: wrap; overflow: visible; padding: 6px 34px 14px; }
+  .wall { column-width: 350px; column-gap: 20px; padding: 4px 34px 10px; }
+  .card { padding: 20px 22px 18px; margin-bottom: 20px; border-radius: 20px; }
+  .msg { font-size: clamp(21px, 1.75vw, 30px); }
+  .meta { font-size: 15px; }
+  .foot { font-size: 13.5px; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1500px) {
+  .badge { font-size: clamp(20px, 1.35vw, 26px); padding: 7px 14px 8px; }
+  .meta { font-size: 16px; }
+  .chip .name { font-size: 16.5px; }
+  .chip .cnt { font-size: 13.5px; }
+}
+</style>
+</head>
+<body class="is-loading">
+
+<header class="top">
+  <div class="brand">
+    <p class="kicker">평택시 주민자치회 2026 성과공유회</p>
+    <h1>응원 한마디 보드</h1>
+  </div>
+
+  <div class="totals">
+    <div class="total"><span class="total-num" id="totalNum">0</span><span class="total-unit">개의 응원</span></div>
+    <p class="total-sub" id="activeLine">24개 사업 중 0개 사업에 도착</p>
+  </div>
+
+  <div class="actions">
+    <span class="status" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">불러오는 중</span></span>
+    <button class="btn-refresh" id="refreshBtn" type="button">새로고침</button>
+  </div>
+</header>
+
+<nav class="filters" id="filters" aria-label="사업 번호별로 보기"></nav>
+
+<main>
+  <section class="empty" id="empty" hidden>
+    <div class="empty-card">
+      <p class="empty-title" id="emptyTitle">아직 도착한 응원이 없어요</p>
+      <p class="empty-body" id="emptyBody">폼보드의 QR을 찍어 응원·칭찬·격려 한마디를 남겨 주세요.<br>도착하는 대로 이 화면에 사업 번호와 함께 올라옵니다.</p>
+    </div>
+  </section>
+
+  <div class="wall" id="wall" role="list" aria-label="응원 메시지"></div>
+</main>
+
+<footer class="foot" id="foot">폼보드의 QR을 찍어 응원을 남기면 이 화면에 바로 올라옵니다.</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===================== 설정 ===================== */
+
+  // 구글폼 → 연결된 스프레드시트 '평택시 주민자치회 2026 성과공유회 응원 응답'
+  //   '설문지 응답 시트1' 시트를 '웹에 게시(Publish to the web)'한 CSV 주소.
+  //   구글폼의 응답이 들어오는 즉시 이 주소의 CSV에도 반영된다(로그인 불필요).
+  var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTtMp9qCO3kakoIBpvgW2Jcqc03fX4NCnYdlEsFdCeJ_81Kj4XycHJ4JC387K993rGUtoR4U3ez0WP3/pub?gid=1428460192&single=true&output=csv";
+
+  var POLL_MS = 20000;           // 20초마다 자동 갱신
+  var FETCH_TIMEOUT_MS = 15000;  // 한 번 불러오기에 기다리는 최대 시간
+  var SEOUL_TZ = "Asia/Seoul";
+
+  // 24개 사업: 키 = 사업 번호 두 자리, 값 = 화면에 보일 이름.
+  // 나중에 24개 사업명 목록을 받으면 값만 "01번 사업 · 사업명" 처럼 바꾸면
+  // 배지와 상단 칩에 바로 반영된다(QR·구글폼은 그대로).
+  var PROJECTS = {
+    "01": "01번 사업",
+    "02": "02번 사업",
+    "03": "03번 사업",
+    "04": "04번 사업",
+    "05": "05번 사업",
+    "06": "06번 사업",
+    "07": "07번 사업",
+    "08": "08번 사업",
+    "09": "09번 사업",
+    "10": "10번 사업",
+    "11": "11번 사업",
+    "12": "12번 사업",
+    "13": "13번 사업",
+    "14": "14번 사업",
+    "15": "15번 사업",
+    "16": "16번 사업",
+    "17": "17번 사업",
+    "18": "18번 사업",
+    "19": "19번 사업",
+    "20": "20번 사업",
+    "21": "21번 사업",
+    "22": "22번 사업",
+    "23": "23번 사업",
+    "24": "24번 사업"
+  };
+  // 사업 번호 순서(01→24) — 숫자 모양 키는 객체 순서가 뒤섞일 수 있어 따로 만든다
+  var PROJECT_CODES = [];
+  (function () { for (var n = 1; n <= 24; n++) PROJECT_CODES.push(pad2(n)); })();
+
+  /* ===================== 상태 ===================== */
+
+  var state = {
+    data: null,
+    filter: "all",        // "all" 또는 사업 key("01".."24", 그 밖의 번호 없음 표기는 "x:라벨")
+    seenIds: null,        // 이미 그려 본 응원 id 집합
+    lastFetchedAt: null,  // 마지막으로 불러오기에 성공한 시각(Date)
+    hadLive: false,
+    lastChipKey: null,
+    lastWallKey: null,
+    fetching: false
+  };
+
+  var el = {
+    body: document.body,
+    totalNum: document.getElementById("totalNum"),
+    activeLine: document.getElementById("activeLine"),
+    statusText: document.getElementById("statusText"),
+    refreshBtn: document.getElementById("refreshBtn"),
+    filters: document.getElementById("filters"),
+    wall: document.getElementById("wall"),
+    empty: document.getElementById("empty"),
+    emptyTitle: document.getElementById("emptyTitle"),
+    emptyBody: document.getElementById("emptyBody"),
+    foot: document.getElementById("foot")
+  };
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+  function fmtClock(input) {
+    var d = input instanceof Date ? input : new Date(input);
+    if (!d || isNaN(d.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: false, timeZone: SEOUL_TZ
+      }).format(d);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  /* ===================== CSV 읽기 ===================== */
+
+  // 쉼표·따옴표·줄바꿈이 들어 있는 셀까지 정확히 읽는 작은 CSV 파서
+  function parseCsv(text) {
+    var rows = [], row = [], cell = "", inQuotes = false;
+    var i = 0, n = text.length;
+    if (n && text.charCodeAt(0) === 0xFEFF) i = 1; // BOM
+    for (; i < n; i++) {
+      var ch = text.charAt(i);
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text.charAt(i + 1) === '"') { cell += '"'; i++; }
+          else inQuotes = false;
+        } else {
+          cell += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(cell); cell = "";
+      } else if (ch === "\n") {
+        row.push(cell); cell = "";
+        rows.push(row); row = [];
+      } else if (ch === "\r") {
+        // CRLF의 \r은 건너뛴다
+      } else {
+        cell += ch;
+      }
+    }
+    if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  // 머리글에서 열 위치 찾기 (머리글 문구가 조금 바뀌어도 찾도록 키워드로)
+  function columnMap(header) {
+    function find(keyword, fallback) {
+      for (var i = 0; i < header.length; i++) {
+        var h = String(header[i]).replace(/\s+/g, "");
+        if (h.indexOf(keyword) >= 0) return i;
+      }
+      return fallback;
+    }
+    return {
+      time: find("타임스탬프", 0),
+      project: find("사업번호", 1),
+      message: find("응원", 2),
+      author: find("작성자", 3)
+    };
+  }
+
+  // "2026-12-18 23:27:10" (시트 표시 형식, 한국 시간) → Date
+  // 시트가 기본 형식이면 "2026. 12. 18 오후 11:27:10" 처럼 올 수도 있어 함께 받는다.
+  function parseTimestamp(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return null;
+    var m = s.match(/^(\d{4})[.\-\/]\s*(\d{1,2})[.\-\/]\s*(\d{1,2})\.?\s*(오전|오후|AM|PM)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/i);
+    if (!m) return null;
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    var h = parseInt(m[5], 10), mi = parseInt(m[6], 10), se = parseInt(m[7] || "0", 10);
+    var ap = m[4];
+    if (ap) {
+      if (/오후|PM/i.test(ap)) { if (h < 12) h += 12; }
+      else if (h === 12) h = 0;
+    }
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    // 한국 시간(+09:00)을 UTC로 바꿔 저장
+    return new Date(Date.UTC(y, mo - 1, d, h - 9, mi, se));
+  }
+
+  function normalizeCode(raw) {
+    var m = String(raw || "").match(/(\d{1,2})/);
+    if (!m) return null;
+    var n = parseInt(m[1], 10);
+    if (n < 1 || n > 24) return null;
+    return pad2(n);
+  }
+
+  function labelOf(code) {
+    return PROJECTS[code] || (code + "번 사업");
+  }
+
+  // CSV 글 전체 → 화면이 쓰는 모양 { total, activeProjects, projects, items }
+  function buildPayload(csvText) {
+    var rows = parseCsv(csvText || "");
+    var items = [];
+
+    if (rows.length > 1) {
+      var col = columnMap(rows[0]);
+      for (var r = 1; r < rows.length; r++) {
+        var row = rows[r];
+        if (!row || row.length === 1 && !String(row[0] || "").trim()) continue;
+        var message = String(row[col.message] || "").replace(/\r\n?/g, "\n").trim();
+        if (!message) continue;
+        var rawProject = String(row[col.project] || "").trim();
+        var author = String(row[col.author] || "").trim();
+        var rawTime = String(row[col.time] || "").trim();
+        var code = normalizeCode(rawProject);
+        var label = code ? labelOf(code) : (rawProject || "번호 없음");
+        var key = code ? code : ("x:" + label);
+        var date = parseTimestamp(rawTime);
+        var iso = date ? date.toISOString() : "";
+        items.push({
+          id: (iso || rawTime) + "|" + key + "|" + message,
+          key: key,
+          code: code,
+          label: label,
+          message: message,
+          author: author,
+          submittedAt: iso || rawTime,
+          _t: date ? date.getTime() : NaN,
+          _order: r
+        });
+      }
+    }
+
+    // 최신 응원이 맨 위로
+    items.sort(function (a, b) {
+      var ta = isNaN(a._t) ? null : a._t;
+      var tb = isNaN(b._t) ? null : b._t;
+      if (ta !== null && tb !== null && ta !== tb) return tb - ta;
+      if (ta !== null && tb === null) return -1;
+      if (ta === null && tb !== null) return 1;
+      return b._order - a._order;
+    });
+
+    var counts = {};
+    PROJECT_CODES.forEach(function (c) { counts[c] = 0; });
+    var extras = {};
+    items.forEach(function (it) {
+      if (it.code) counts[it.code] += 1;
+      else extras[it.label] = (extras[it.label] || 0) + 1;
+    });
+
+    var projects = PROJECT_CODES.map(function (c) {
+      return { key: c, code: c, label: labelOf(c), count: counts[c] };
+    });
+    Object.keys(extras).forEach(function (l) {
+      projects.push({ key: "x:" + l, code: null, label: l, count: extras[l] });
+    });
+
+    var active = PROJECT_CODES.filter(function (c) { return counts[c] > 0; }).length;
+
+    items.forEach(function (it) { delete it._t; delete it._order; });
+
+    return {
+      total: items.length,
+      projectCount: PROJECT_CODES.length,
+      activeProjects: active,
+      projects: projects,
+      items: items
+    };
+  }
+
+  /* ===================== 그리기 ===================== */
+
+  function setStatus(kind) {
+    el.body.classList.remove("is-loading", "is-offline");
+    var when = state.lastFetchedAt ? fmtClock(state.lastFetchedAt) : "";
+    if (kind === "live") {
+      el.statusText.textContent = when ? when + " 기준 · 20초마다 자동 갱신" : "20초마다 자동 갱신";
+    } else if (kind === "offline") {
+      el.statusText.textContent = when ? "연결이 잠시 끊겼어요 · " + when + " 기준" : "연결이 잠시 끊겼어요";
+      el.body.classList.add("is-offline");
+    } else if (kind === "nodata") {
+      el.statusText.textContent = "실시간 연결 없음";
+      el.body.classList.add("is-offline");
+    } else if (kind === "loading") {
+      el.statusText.textContent = "불러오는 중";
+      el.body.classList.add("is-loading");
+    }
+  }
+
+  function itemsForFilter(items, filter) {
+    if (filter === "all") return items;
+    return items.filter(function (it) { return it.key === filter; });
+  }
+
+  function labelForFilter(data, filter) {
+    var list = data && Array.isArray(data.projects) ? data.projects : [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].key === filter) return list[i].label;
+    }
+    return String(filter);
+  }
+
+  function projectButtons(data) {
+    var list = data && Array.isArray(data.projects) ? data.projects : [];
+    // 개수·선택이 그대로면 칩을 다시 그리지 않는다(가로 스크롤 위치를 지킨다)
+    var chipKey = String(state.filter) + "|" + String(data && data.total) + "|" +
+      list.map(function (p) { return p.key + ":" + p.label + ":" + p.count; }).join(",");
+    if (chipKey === state.lastChipKey) return;
+    state.lastChipKey = chipKey;
+
+    var keepScroll = el.filters.scrollLeft;
+    var frag = document.createDocumentFragment();
+
+    function makeChip(key, label, count) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (count ? "" : " zero");
+      b.dataset.filter = key;
+
+      var name = document.createElement("span");
+      name.className = "name";
+      name.textContent = label;
+
+      var cnt = document.createElement("span");
+      cnt.className = "cnt";
+      cnt.textContent = String(count);
+
+      b.appendChild(name);
+      b.appendChild(cnt);
+
+      var active = (state.filter !== "all" && state.filter === key);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+      b.setAttribute("aria-label", label + ", 응원 " + count + "개");
+      if (active) b.classList.add("on");
+      return b;
+    }
+
+    var totalCount = data && typeof data.total === "number" ? data.total : 0;
+    var allChip = makeChip("all", "전체", totalCount);
+    allChip.classList.add("all");
+    if (state.filter === "all") allChip.classList.add("on");
+    frag.appendChild(allChip);
+
+    list.forEach(function (p) { frag.appendChild(makeChip(p.key, p.label, p.count)); });
+
+    el.filters.textContent = "";
+    el.filters.appendChild(frag);
+    el.filters.scrollLeft = keepScroll;
+  }
+
+  function makeCard(it, freshIds) {
+    var card = document.createElement("article");
+    card.className = "card";
+    card.setAttribute("role", "listitem");
+    if (freshIds && freshIds.has(it.id)) card.classList.add("is-new");
+
+    var head = document.createElement("div");
+    head.className = "card-head";
+    var badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = it.label || "번호 없음";
+    head.appendChild(badge);
+
+    var msg = document.createElement("p");
+    msg.className = "msg";
+    msg.textContent = it.message || "";
+
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    var author = document.createElement("span");
+    author.className = "author";
+    author.textContent = it.author ? "— " + it.author : "— 익명";
+    meta.appendChild(author);
+    var clock = fmtClock(it.submittedAt);
+    if (clock) {
+      var time = document.createElement("span");
+      time.className = "time";
+      time.textContent = clock.slice(0, 5);
+      meta.appendChild(time);
+    }
+
+    card.appendChild(head);
+    card.appendChild(msg);
+    card.appendChild(meta);
+    return card;
+  }
+
+  function renderWall(data, freshIds) {
+    var all = data && Array.isArray(data.items) ? data.items : [];
+    var shown = itemsForFilter(all, state.filter);
+
+    // 같은 필터에 같은 글이면 다시 그리지 않는다(20초마다 화면이 깜빡이지 않게)
+    var wallKey = String(state.filter) + "|" + shown.map(function (it) {
+      return it.id + "~" + it.label + "~" + it.author;
+    }).join("\u0001");
+    if (wallKey === state.lastWallKey) {
+      // 빈 화면 문구가 상황에 맞는지만 확인
+      if (shown.length === 0) showEmptyFor(data);
+      return;
+    }
+    state.lastWallKey = wallKey;
+
+    var wallFrag = document.createDocumentFragment();
+    shown.forEach(function (it) { wallFrag.appendChild(makeCard(it, freshIds)); });
+    el.wall.textContent = "";
+    el.wall.appendChild(wallFrag);
+
+    if (shown.length === 0) showEmptyFor(data);
+    else el.empty.hidden = true;
+  }
+
+  function showEmptyFor(data) {
+    el.empty.hidden = false;
+    if (state.filter === "all") {
+      if (data && data.total > 0) {
+        el.emptyTitle.textContent = "아직 도착한 응원이 없어요";
+      } else {
+        el.emptyTitle.textContent = "아직 도착한 응원이 없어요";
+      }
+      el.emptyBody.innerHTML = "폼보드의 QR을 찍어 응원·칭찬·격려 한마디를 남겨 주세요.<br>도착하는 대로 이 화면에 사업 번호와 함께 올라옵니다.";
+    } else {
+      var label = labelForFilter(data, state.filter);
+      el.emptyTitle.textContent = label + "에는 아직 응원이 없어요";
+      el.emptyBody.textContent = "다른 사업 번호를 눌러 보거나, ‘전체’로 돌아가 모든 응원을 볼 수 있어요.";
+    }
+  }
+
+  function render(data, opts) {
+    opts = opts || {};
+    state.data = data;
+
+    var total = data && typeof data.total === "number" ? data.total : 0;
+    var active = data && typeof data.activeProjects === "number" ? data.activeProjects : 0;
+    var projectCount = data && typeof data.projectCount === "number" ? data.projectCount : PROJECT_CODES.length;
+
+    el.totalNum.textContent = String(total);
+    el.activeLine.textContent = projectCount + "개 사업 중 " + active + "개 사업에 응원이 도착했어요";
+
+    // 새로 도착한 응원 id 찾기(처음 그릴 때는 표시하지 않음)
+    var freshIds = null;
+    if (opts.animate && state.seenIds) {
+      freshIds = new Set();
+      (data.items || []).forEach(function (it) {
+        if (!state.seenIds.has(it.id)) freshIds.add(it.id);
+      });
+    }
+    if (data && Array.isArray(data.items)) {
+      state.seenIds = new Set(data.items.map(function (it) { return it.id; }));
+    }
+
+    projectButtons(data);
+    renderWall(data, freshIds);
+  }
+
+  function applyPayload(data, opts) {
+    if (state.filter !== "all") {
+      var stillThere = data && Array.isArray(data.projects) && data.projects.some(function (p) {
+        return p.key === state.filter;
+      });
+      if (!stillThere) state.filter = "all";
+    }
+    render(data, opts);
+  }
+
+  function setFilter(value) {
+    if (state.filter === value) return;
+    state.filter = value;
+    if (state.data) {
+      projectButtons(state.data);
+      renderWall(state.data, null);
+    }
+  }
+
+  el.filters.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest(".chip") : null;
+    if (!btn || !el.filters.contains(btn)) return;
+    setFilter(btn.dataset.filter || "all");
+  });
+
+  /* ===================== 불러오기 ===================== */
+
+  function fetchNow(manual) {
+    if (state.fetching) return Promise.resolve();
+    state.fetching = true;
+
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, FETCH_TIMEOUT_MS) : null;
+
+    if (manual) {
+      el.refreshBtn.disabled = true;
+      el.refreshBtn.textContent = "불러오는 중";
+    }
+
+    // 같은 주소가 캐시되지 않도록 매번 다른 꼬리표를 붙인다
+    var url = SHEET_CSV_URL + "&_=" + Date.now();
+
+    return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) throw new Error("http " + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        var data = buildPayload(text);
+        state.hadLive = true;
+        state.lastFetchedAt = new Date();
+        applyPayload(data, { animate: true });
+        setStatus("live");
+      })
+      .catch(function () {
+        if (state.data) {
+          setStatus("offline");
+        } else {
+          setStatus("nodata");
+          el.empty.hidden = false;
+          el.emptyTitle.textContent = "아직 응원을 불러오지 못했어요";
+          el.emptyBody.textContent = "인터넷 연결을 확인해 주세요. 이 화면은 20초마다 스스로 다시 불러옵니다.";
+        }
+      })
+      .then(function () {
+        if (timer) clearTimeout(timer);
+        state.fetching = false;
+        if (manual) {
+          el.refreshBtn.disabled = false;
+          el.refreshBtn.textContent = "새로고침";
+        }
+      });
+  }
+
+  el.refreshBtn.addEventListener("click", function () { fetchNow(true); });
+
+  // 화면이 보일 때만 20초마다 새로 불러온다
+  setInterval(function () {
+    if (document.visibilityState === "visible") fetchNow(false);
+  }, POLL_MS);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") fetchNow(false);
+  });
+
+  setStatus("loading");
+  fetchNow(false);
+})();
+</script>
+</body>
+</html>
