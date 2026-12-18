@@ -348,18 +348,18 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
   /* ===================== 설정 ===================== */
 
   // 구글폼 → 연결된 스프레드시트 '평택시 주민자치회 2026 성과공유회 응원 응답'
-  //   '설문지 응답 시트1'의 응원 목록을 읽는 두 가지 길.
+  //   '설문지 응답 시트1'을 읽는 실시간 소스 (2026-12-19 교체).
   //
-  // 1) 실시간 JSON API (권장): Google Apps Script 웹 앱 주소.
-  //    실행될 때마다 시트를 직접 읽어 JSON으로 돌려주므로 구글 CDN 캐시가 없다.
-  //    (앱 코드: pyeongtaek-cheer-board/apps-script/Code.gs — 배포 후 나온 /exec 주소를
-  //     아래 DATA_API_URL에 넣으면 이쪽을 먼저 쓴다. 비어 있으면 2)를 쓴다.)
-  var DATA_API_URL = "";
+  // 예전에는 '웹에 게시(pub?output=csv)' CSV를 읽었는데, 구글 CDN 캐시 때문에 같은 주소가
+  // 0건/1건/3건을 번갈아 내려주고 최신 글이 한동안 누락되어 화면이 깜빡였다.
+  // 지금은 시트를 '링크가 있는 모든 사용자(뷰어)'로 공유한 뒤 Google Visualization(gviz)의
+  // JSONP 엔드포인트를 <script>로 직접 불러온다 — 응답 헤더가 no-store이고,
+  // 시트에 새 행이 들어오면 1~2초 안에 그대로 내려온다(실측).
+  var GVIZ_URL = "https://docs.google.com/spreadsheets/d/1cz77Nf0mLL5DhZPEBotxNTK6OTDYo4o-n3-FBYwP4YA/gviz/tq?tqx=out:json&sheet=" + encodeURIComponent("설문지 응답 시트1");
 
-  // 2) 예비 소스: 시트를 '웹에 게시(Publish to the web)'한 CSV 주소.
-  //    2026-12-19 원인 확인: 구글 CDN 캐시 때문에 같은 주소가 0건/1건/3건을 번갈아
-  //    내려주고 최신 글이 한동안 누락되기도 했다. API 주소가 준비될 때까지 쓴다.
-  var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxZixpP7qaUscCPtoK4PgGRrCCmy7HoeM0hO1h_UAwPzsv0qbEvnO58MvL3DNaM-Ho_W1tsYQu6rGl/pub?gid=1951020119&single=true&output=csv";
+  // (선택) Google Apps Script 웹 앱 주소(JSON API)를 만들어 넣으면 gviz 대신 이쪽을 먼저 쓴다.
+  //   앱 코드: pyeongtaek-cheer-board/apps-script/Code.gs — 비워 두면 아래 GVIZ_URL을 쓴다.
+  var DATA_API_URL = "";
 
   var POLL_MS = 20000;           // 20초마다 자동 갱신
   var FETCH_TIMEOUT_MS = 15000;  // 한 번 불러오기에 기다리는 최대 시간
@@ -441,58 +441,91 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
     }
   }
 
-  /* ===================== 응답 읽기 (JSON API / CSV) ===================== */
+  /* ===================== 응답 읽기 (gviz JSONP / Apps Script JSON) ===================== */
 
-  // (CSV 예비 소스용) 쉼표·따옴표·줄바꿈이 들어 있는 셀까지 정확히 읽는 작은 CSV 파서
-  function parseCsv(text) {
-    var rows = [], row = [], cell = "", inQuotes = false;
-    var i = 0, n = text.length;
-    if (n && text.charCodeAt(0) === 0xFEFF) i = 1; // BOM
-    for (; i < n; i++) {
-      var ch = text.charAt(i);
-      if (inQuotes) {
-        if (ch === '"') {
-          if (text.charAt(i + 1) === '"') { cell += '"'; i++; }
-          else inQuotes = false;
-        } else {
-          cell += ch;
-        }
-      } else if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === ",") {
-        row.push(cell); cell = "";
-      } else if (ch === "\n") {
-        row.push(cell); cell = "";
-        rows.push(row); row = [];
-      } else if (ch === "\r") {
-        // CRLF의 \r은 건너뛴다
-      } else {
-        cell += ch;
+  // gviz가 보내는 시각 셀 → 타임스탬프 문자열
+  //  · datetime 셀의 v는 "Date(2026,11,19,0,41,36)" 문자열(시트 시간대 = Asia/Seoul, 월은 0부터)
+  //  · 화면 표시용 f는 "2026. 12. 19 오전 12:41:36"
+  function gvizTimeText(cell) {
+    if (!cell) return "";
+    if (typeof cell.v === "string") {
+      var m = cell.v.match(/^Date\((\d+),(\d+),(\d+),(\d+),(\d+)(?:,(\d+))?\)$/);
+      if (m) {
+        // 시트 시간대(한국 +09:00)의 벽시계 시각을 UTC로 바꾼 ISO 문자열로
+        var d = new Date(Date.UTC(+m[1], +m[2], +m[3], +m[4] - 9, +m[5], +(m[6] || 0)));
+        return d.toISOString();
       }
     }
-    if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
-    return rows;
+    if (cell.f != null) return String(cell.f);
+    return cell.v == null ? "" : String(cell.v);
   }
 
-  // (CSV 예비 소스용) 머리글에서 열 위치 찾기
-  //  2026-12-19 1번 문항이 '사업 번호 (자동 입력)' → '선택된 우수사례 (자동 입력)'(단답형)으로 바뀜
-  function columnMap(header) {
+  // gviz 응답 { status, table:{ cols, rows:[{c:[{v,f}]}] } } → 화면 모양
+  function buildPayloadFromGviz(resp) {
+    if (!resp || resp.status !== "ok" || !resp.table || !Array.isArray(resp.table.rows)) {
+      throw new Error("gviz status: " + (resp && resp.status));
+    }
+    var cols = resp.table.cols || [];
+    var labels = cols.map(function (c) { return String((c && (c.label || c.id)) || "").replace(/\s+/g, ""); });
     function find(keyword, fallback) {
-      for (var i = 0; i < header.length; i++) {
-        var h = String(header[i]).replace(/\s+/g, "");
-        if (h.indexOf(keyword) >= 0) return i;
+      for (var i = 0; i < labels.length; i++) {
+        if (labels[i].indexOf(keyword) >= 0) return i;
       }
       return fallback;
     }
-    return {
+    // 2026-12-19 1번 문항이 '사업 번호 (자동 입력)' → '선택된 우수사례 (자동 입력)'(단답형)으로 바뀜
+    var col = {
       time: find("타임스탬프", 0),
       project: find("우수사례", find("사업번호", 1)),
       message: find("응원", 2),
       author: find("작성자", 3)
     };
+
+    var items = [];
+    resp.table.rows.forEach(function (row, idx) {
+      var cells = (row && row.c) || [];
+      function text(i) {
+        var cell = cells[i];
+        if (!cell) return "";
+        if (cell.v == null) return cell.f == null ? "" : String(cell.f);
+        return String(cell.v);
+      }
+      var it = itemFromRow(text(col.message), text(col.project), text(col.author), gvizTimeText(cells[col.time]), idx);
+      if (it) items.push(it);
+    });
+    return finalizePayload(items);
   }
 
-  // "2026-12-18T15:41:36.000Z"(ISO 8601, Apps Script JSON가 보내는 형식) 또는
+  // gviz는 CORS 헤더가 없어 fetch 대신 <script>(JSONP)로 불러온다.
+  // 응답 본문이 google.visualization.Query.setResponse({...}) 를 호출하는 방식이다.
+  function fetchGvizJson() {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      var settled = false;
+      var timer = setTimeout(function () { finish(new Error("timeout")); }, FETCH_TIMEOUT_MS);
+
+      function finish(err, resp) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (script.parentNode) script.parentNode.removeChild(script);
+        if (err) reject(err); else resolve(resp);
+      }
+
+      window.google = window.google || {};
+      window.google.visualization = window.google.visualization || {};
+      window.google.visualization.Query = window.google.visualization.Query || {};
+      window.google.visualization.Query.setResponse = function (resp) { finish(null, resp); };
+
+      script.onerror = function () { finish(new Error("gviz script error")); };
+      // 같은 주소가 캐시되지 않도록 매번 다른 꼬리표를 붙인다
+      script.src = GVIZ_URL + "&_t=" + Date.now();
+      document.head.appendChild(script);
+    }).then(buildPayloadFromGviz);
+  }
+
+  // "2026-12-18T15:41:36.000Z"(ISO 8601) 또는
   // "2026-12-18 23:27:10" / "2026. 12. 18 오후 11:27:10"(시트 표시 형식, 한국 시간) → Date
   function parseTimestamp(raw) {
     var s = String(raw || "").trim();
@@ -609,22 +642,6 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
       var it = itemFromRow(row.message, row.project, row.author, row.timestamp, idx);
       if (it) items.push(it);
     });
-    return finalizePayload(items);
-  }
-
-  // (예비) 웹에 게시한 CSV 글 전체 → 화면 모양
-  function buildPayloadFromCsv(csvText) {
-    var rows = parseCsv(csvText || "");
-    var items = [];
-    if (rows.length > 1) {
-      var col = columnMap(rows[0]);
-      for (var r = 1; r < rows.length; r++) {
-        var row = rows[r];
-        if (!row || (row.length === 1 && !String(row[0] || "").trim())) continue;
-        var it = itemFromRow(row[col.message], row[col.project], row[col.author], row[col.time], r);
-        if (it) items.push(it);
-      }
-    }
     return finalizePayload(items);
   }
 
@@ -843,35 +860,31 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
     if (state.fetching) return Promise.resolve();
     state.fetching = true;
 
-    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, FETCH_TIMEOUT_MS) : null;
-
     if (manual) {
       el.refreshBtn.disabled = true;
       el.refreshBtn.textContent = "불러오는 중";
     }
 
-    // 캐시를 쓰지 않고, 매번 다른 꼬리표를 붙여 항상 시트의 최신 상태를 받는다
-    //   DATA_API_URL(Apps Script JSON API)이 있으면 그쪽을, 없으면 웹에 게시한 CSV를 읽는다.
-    var useApi = !!DATA_API_URL;
-    var url = useApi
-      ? DATA_API_URL + (DATA_API_URL.indexOf("?") >= 0 ? "&" : "?") + "_=" + Date.now()
-      : SHEET_CSV_URL + "&_=" + Date.now();
-
-    return fetch(url, { cache: "no-store", redirect: "follow", signal: ctrl ? ctrl.signal : undefined })
-      .then(function (res) {
-        if (!res.ok) throw new Error("http " + res.status);
-        return res.text();
-      })
-      .then(function (text) {
-        var data;
-        if (useApi) {
+    // 항상 시트의 최신 상태를 받는다: 기본은 gviz JSONP, DATA_API_URL(Apps Script)이 있으면 그쪽을 쓴다.
+    var loadPromise;
+    if (DATA_API_URL) {
+      var apiUrl = DATA_API_URL + (DATA_API_URL.indexOf("?") >= 0 ? "&" : "?") + "_=" + Date.now();
+      loadPromise = fetch(apiUrl, { cache: "no-store", redirect: "follow" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("http " + res.status);
+          return res.text();
+        })
+        .then(function (text) {
           var json;
           try { json = JSON.parse(text); } catch (e) { throw new Error("bad json"); }
-          data = buildPayloadFromApi(json);
-        } else {
-          data = buildPayloadFromCsv(text);
-        }
+          return buildPayloadFromApi(json);
+        });
+    } else {
+      loadPromise = fetchGvizJson();
+    }
+
+    return loadPromise
+      .then(function (data) {
         state.lastFetchedAt = new Date();
 
         // 깜빡임 방지: 방금 받은 목록이 직전에 보여 준 목록보다 응원이 적으면
@@ -904,7 +917,6 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
         }
       })
       .then(function () {
-        if (timer) clearTimeout(timer);
         state.fetching = false;
         if (manual) {
           el.refreshBtn.disabled = false;
