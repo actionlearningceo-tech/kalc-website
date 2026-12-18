@@ -490,6 +490,11 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
         if (cell.v == null) return cell.f == null ? "" : String(cell.f);
         return String(cell.v);
       }
+      // 시트에 응답이 하나도 없을 때는 gviz가 첫 줄(머리글)을 데이터 행으로 내려준다
+      // (parsedNumHeaders:0, cols.label 비어 있음) → 머리글 줄은 응원이 아니므로 건너뛴다.
+      var headCell = cells[col.time];
+      var headText = String((headCell && (headCell.v != null ? headCell.v : headCell.f)) || "").replace(/\s+/g, "");
+      if (headText === "타임스탬프") return;
       var it = itemFromRow(text(col.message), text(col.project), text(col.author), gvizTimeText(cells[col.time]), idx);
       if (it) items.push(it);
     });
