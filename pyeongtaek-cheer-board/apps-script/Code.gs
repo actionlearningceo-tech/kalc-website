@@ -85,7 +85,8 @@ function columnMap_(header) {
   }
   return {
     time: find('타임스탬프', 0),
-    project: find('사업번호', 1),
+    // 2026-12-19 문항을 '선택된 우수사례 (자동 입력)'(단답형)으로 바꾸기 전 머리글은 '사업 번호 (자동 입력)'였다.
+    project: find('우수사례', find('사업번호', 1)),
     message: find('응원', 2),
     author: find('작성자', 3)
   };
