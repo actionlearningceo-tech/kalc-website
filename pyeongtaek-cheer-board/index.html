@@ -895,9 +895,13 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
         if (prev && !manual && data.total < prev.total) {
           var sig = signatureOf(data.items);
           if (state.pendingShrink === sig) {
+            // 같은 감소 결과가 두 번 이어졌다 → 진짜 삭제·정리된 것이므로 반영
             state.pendingShrink = null;
             state.hadLive = true;
             applyPayload(data, { animate: true });
+          } else {
+            // 이번 응답은 버리고 화면은 직전 상태 그대로 둔다(깜빡임 방지)
+            state.pendingShrink = sig;
           }
         } else {
           state.pendingShrink = null;
