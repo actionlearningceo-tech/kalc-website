@@ -348,8 +348,17 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
   /* ===================== 설정 ===================== */
 
   // 구글폼 → 연결된 스프레드시트 '평택시 주민자치회 2026 성과공유회 응원 응답'
-  //   '설문지 응답 시트1' 시트를 '웹에 게시(Publish to the web)'한 CSV 주소.
-  //   구글폼의 응답이 들어오는 즉시 이 주소의 CSV에도 반영된다(로그인 불필요).
+  //   '설문지 응답 시트1'의 응원 목록을 읽는 두 가지 길.
+  //
+  // 1) 실시간 JSON API (권장): Google Apps Script 웹 앱 주소.
+  //    실행될 때마다 시트를 직접 읽어 JSON으로 돌려주므로 구글 CDN 캐시가 없다.
+  //    (앱 코드: pyeongtaek-cheer-board/apps-script/Code.gs — 배포 후 나온 /exec 주소를
+  //     아래 DATA_API_URL에 넣으면 이쪽을 먼저 쓴다. 비어 있으면 2)를 쓴다.)
+  var DATA_API_URL = "";
+
+  // 2) 예비 소스: 시트를 '웹에 게시(Publish to the web)'한 CSV 주소.
+  //    2026-12-19 원인 확인: 구글 CDN 캐시 때문에 같은 주소가 0건/1건/3건을 번갈아
+  //    내려주고 최신 글이 한동안 누락되기도 했다. API 주소가 준비될 때까지 쓴다.
   var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxZixpP7qaUscCPtoK4PgGRrCCmy7HoeM0hO1h_UAwPzsv0qbEvnO58MvL3DNaM-Ho_W1tsYQu6rGl/pub?gid=1951020119&single=true&output=csv";
 
   var POLL_MS = 20000;           // 20초마다 자동 갱신
@@ -399,7 +408,8 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
     hadLive: false,
     lastChipKey: null,
     lastWallKey: null,
-    fetching: false
+    fetching: false,
+    pendingShrink: null  // 직전보다 적은 목록이 한 번만 와서 보류 중인 서명(깜빡임 방지)
   };
 
   var el = {
@@ -431,9 +441,9 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
     }
   }
 
-  /* ===================== CSV 읽기 ===================== */
+  /* ===================== 응답 읽기 (JSON API / CSV) ===================== */
 
-  // 쉼표·따옴표·줄바꿈이 들어 있는 셀까지 정확히 읽는 작은 CSV 파서
+  // (CSV 예비 소스용) 쉼표·따옴표·줄바꿈이 들어 있는 셀까지 정확히 읽는 작은 CSV 파서
   function parseCsv(text) {
     var rows = [], row = [], cell = "", inQuotes = false;
     var i = 0, n = text.length;
@@ -464,7 +474,8 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
     return rows;
   }
 
-  // 머리글에서 열 위치 찾기 (머리글 문구가 조금 바뀌어도 찾도록 키워드로)
+  // (CSV 예비 소스용) 머리글에서 열 위치 찾기
+  //  2026-12-19 1번 문항이 '사업 번호 (자동 입력)' → '선택된 우수사례 (자동 입력)'(단답형)으로 바뀜
   function columnMap(header) {
     function find(keyword, fallback) {
       for (var i = 0; i < header.length; i++) {
@@ -475,17 +486,22 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
     }
     return {
       time: find("타임스탬프", 0),
-      project: find("사업번호", 1),
+      project: find("우수사례", find("사업번호", 1)),
       message: find("응원", 2),
       author: find("작성자", 3)
     };
   }
 
-  // "2026-12-18 23:27:10" (시트 표시 형식, 한국 시간) → Date
-  // 시트가 기본 형식이면 "2026. 12. 18 오후 11:27:10" 처럼 올 수도 있어 함께 받는다.
+  // "2026-12-18T15:41:36.000Z"(ISO 8601, Apps Script JSON가 보내는 형식) 또는
+  // "2026-12-18 23:27:10" / "2026. 12. 18 오후 11:27:10"(시트 표시 형식, 한국 시간) → Date
   function parseTimestamp(raw) {
     var s = String(raw || "").trim();
     if (!s) return null;
+    // 1) ISO 8601 (끝에 Z 또는 +09:00 같은 시간대 포함)
+    if (/^\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}/.test(s) && /(Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+      var isoDate = new Date(s);
+      return isNaN(isoDate.getTime()) ? null : isoDate;
+    }
     var m = s.match(/^(\d{4})[.\-\/]\s*(\d{1,2})[.\-\/]\s*(\d{1,2})\.?\s*(오전|오후|AM|PM)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/i);
     if (!m) return null;
     var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
@@ -512,40 +528,38 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
     return PROJECTS[code] || (code + "번 사업");
   }
 
-  // CSV 글 전체 → 화면이 쓰는 모양 { total, activeProjects, projects, items }
-  function buildPayload(csvText) {
-    var rows = parseCsv(csvText || "");
-    var items = [];
+  // 응원 id 목록으로 만든 서명 — 같은 목록인지 비교할 때 쓴다
+  function signatureOf(items) {
+    return (items || []).map(function (it) { return it.id; }).join("\u0001");
+  }
 
-    if (rows.length > 1) {
-      var col = columnMap(rows[0]);
-      for (var r = 1; r < rows.length; r++) {
-        var row = rows[r];
-        if (!row || row.length === 1 && !String(row[0] || "").trim()) continue;
-        var message = String(row[col.message] || "").replace(/\r\n?/g, "\n").trim();
-        if (!message) continue;
-        var rawProject = String(row[col.project] || "").trim();
-        var author = String(row[col.author] || "").trim();
-        var rawTime = String(row[col.time] || "").trim();
-        var code = normalizeCode(rawProject);
-        var label = code ? labelOf(code) : (rawProject || "번호 없음");
-        var key = code ? code : ("x:" + label);
-        var date = parseTimestamp(rawTime);
-        var iso = date ? date.toISOString() : "";
-        items.push({
-          id: (iso || rawTime) + "|" + key + "|" + message,
-          key: key,
-          code: code,
-          label: label,
-          message: message,
-          author: author,
-          submittedAt: iso || rawTime,
-          _t: date ? date.getTime() : NaN,
-          _order: r
-        });
-      }
-    }
+  // 응원 한 줄 → 화면 항목 하나 (두 소스가 같이 쓴다)
+  function itemFromRow(messageRaw, projectRaw, authorRaw, timeRaw, order) {
+    var message = String(messageRaw == null ? "" : messageRaw).replace(/\r\n?/g, "\n").trim();
+    if (!message) return null;
+    var rawProject = String(projectRaw == null ? "" : projectRaw).trim();
+    var author = String(authorRaw == null ? "" : authorRaw).trim();
+    var rawTime = String(timeRaw == null ? "" : timeRaw).trim();
+    var code = normalizeCode(rawProject);
+    var label = code ? labelOf(code) : (rawProject || "번호 없음");
+    var key = code ? code : ("x:" + label);
+    var date = parseTimestamp(rawTime);
+    var iso = date ? date.toISOString() : "";
+    return {
+      id: (iso || rawTime) + "|" + key + "|" + message,
+      key: key,
+      code: code,
+      label: label,
+      message: message,
+      author: author,
+      submittedAt: iso || rawTime,
+      _t: date ? date.getTime() : NaN,
+      _order: order
+    };
+  }
 
+  // 항목 목록 → 화면이 쓰는 모양 { total, activeProjects, projects, items }
+  function finalizePayload(items) {
     // 최신 응원이 맨 위로
     items.sort(function (a, b) {
       var ta = isNaN(a._t) ? null : a._t;
@@ -582,6 +596,36 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
       projects: projects,
       items: items
     };
+  }
+
+  // Apps Script JSON { ok, generatedAt, rows:[{timestamp, project, message, author}] } → 화면 모양
+  function buildPayloadFromApi(payload) {
+    if (!payload || payload.ok !== true || !Array.isArray(payload.rows)) {
+      throw new Error("unexpected payload");
+    }
+    var items = [];
+    payload.rows.forEach(function (row, idx) {
+      if (!row) return;
+      var it = itemFromRow(row.message, row.project, row.author, row.timestamp, idx);
+      if (it) items.push(it);
+    });
+    return finalizePayload(items);
+  }
+
+  // (예비) 웹에 게시한 CSV 글 전체 → 화면 모양
+  function buildPayloadFromCsv(csvText) {
+    var rows = parseCsv(csvText || "");
+    var items = [];
+    if (rows.length > 1) {
+      var col = columnMap(rows[0]);
+      for (var r = 1; r < rows.length; r++) {
+        var row = rows[r];
+        if (!row || (row.length === 1 && !String(row[0] || "").trim())) continue;
+        var it = itemFromRow(row[col.message], row[col.project], row[col.author], row[col.time], r);
+        if (it) items.push(it);
+      }
+    }
+    return finalizePayload(items);
   }
 
   /* ===================== 그리기 ===================== */
@@ -807,19 +851,46 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
       el.refreshBtn.textContent = "불러오는 중";
     }
 
-    // 같은 주소가 캐시되지 않도록 매번 다른 꼬리표를 붙인다
-    var url = SHEET_CSV_URL + "&_=" + Date.now();
+    // 캐시를 쓰지 않고, 매번 다른 꼬리표를 붙여 항상 시트의 최신 상태를 받는다
+    //   DATA_API_URL(Apps Script JSON API)이 있으면 그쪽을, 없으면 웹에 게시한 CSV를 읽는다.
+    var useApi = !!DATA_API_URL;
+    var url = useApi
+      ? DATA_API_URL + (DATA_API_URL.indexOf("?") >= 0 ? "&" : "?") + "_=" + Date.now()
+      : SHEET_CSV_URL + "&_=" + Date.now();
 
-    return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+    return fetch(url, { cache: "no-store", redirect: "follow", signal: ctrl ? ctrl.signal : undefined })
       .then(function (res) {
         if (!res.ok) throw new Error("http " + res.status);
         return res.text();
       })
       .then(function (text) {
-        var data = buildPayload(text);
-        state.hadLive = true;
+        var data;
+        if (useApi) {
+          var json;
+          try { json = JSON.parse(text); } catch (e) { throw new Error("bad json"); }
+          data = buildPayloadFromApi(json);
+        } else {
+          data = buildPayloadFromCsv(text);
+        }
         state.lastFetchedAt = new Date();
-        applyPayload(data, { animate: true });
+
+        // 깜빡임 방지: 방금 받은 목록이 직전에 보여 준 목록보다 응원이 적으면
+        // 그 자리에서 화면을 비우거나 줄이지 않고(0건 화면으로 바뀌지 않게) 한 번 더 확인한다.
+        // 같은 결과가 다음 갱신에서도 이어지면(정말 삭제·정리된 것) 그때 반영한다.
+        // 단, 사람이 [새로고침]을 직접 누른 경우에는 바로 반영한다.
+        var prev = state.data;
+        if (prev && !manual && data.total < prev.total) {
+          var sig = signatureOf(data.items);
+          if (state.pendingShrink === sig) {
+            state.pendingShrink = null;
+            state.hadLive = true;
+            applyPayload(data, { animate: true });
+          }
+        } else {
+          state.pendingShrink = null;
+          state.hadLive = true;
+          applyPayload(data, { animate: true });
+        }
         setStatus("live");
       })
       .catch(function () {
