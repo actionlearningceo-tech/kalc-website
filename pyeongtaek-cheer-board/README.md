@@ -18,10 +18,12 @@
    (`1cz77Nf0mLL5DhZPEBotxNTK6OTDYo4o-n3-FBYwP4YA`, 시트 `설문지 응답 시트1`)에 응답 한 줄이 자동으로 쌓인다.
    - 열: `타임스탬프 | 선택된 우수사례 (자동 입력) | 응원·칭찬·격려 한마디 | 작성자 (이름 또는 닉네임, 선택)`
 3. 보드(`index.html`)는 이 시트를 **'링크가 있는 모든 사용자(뷰어)'**로 공유한 뒤 **Google Visualization(gviz) JSONP**로 읽는다(2026-12-19 사용자 승인 후 공유).
-   - `GVIZ_URL = https://docs.google.com/spreadsheets/d/1cz77Nf0mLL5DhZPEBotxNTK6OTDYo4o-n3-FBYwP4YA/gviz/tq?tqx=out:json&sheet=설문지 응답 시트1`
+   - `GVIZ_URL = https://docs.google.com/spreadsheets/d/1cz77Nf0mLL5DhZPEBotxNTK6OTDYo4o-n3-FBYwP4YA/gviz/tq?tqx=out:json&headers=1&sheet=설문지 응답 시트1`
+     - `headers=1`을 붙여 시트 1행을 항상 머리글로 지정한다. 없으면 응답이 0건일 때 gviz가 머리글 줄을 데이터 1건으로 내려보내 보드에 머리글 카드가 뜨는 문제가 있었다(2026-12-19 수정).
    - 응답 헤더가 `cache-control: no-cache, no-store, max-age=0, must-revalidate`라 CDN 캐시가 없고, 시트에 새 행이 들어오면 1~2초 안에 반영된다(실측 추가 1.64초 / 삭제 2.16초).
    - gviz는 CORS 헤더가 없어 `fetch` 대신 `<script>` 태그(JSONP, `google.visualization.Query.setResponse(...)`)로 불러온다.
    - 시트에 응답이 하나도 없으면 gviz가 머리글 줄(1행)을 데이터 행처럼 내려준다(`parsedNumHeaders:0`, cols.label 없음). 보드는 첫 칸이 `타임스탬프`인 행을 건너뛰어 0건 상태를 정확히 표시한다(2026-12-19 수정).
+   - 이중 방어: JS 파서(`buildPayloadFromGviz`)도 각 행의 칸 값이 머리글(`타임스탬프`, `선택된 우수사례 (자동 입력)`, `사업 번호 (자동 입력)`, `응원·칭찬·격려 한마디`, `작성자 ...`)과 일치하면 그 행을 무조건 건너뛴다.
    - 예전 소스 `웹에 게시(pub?output=csv)` CSV는 구글 CDN 캐시 때문에 같은 주소가 0건/1건/3건을 번갈아 내려주고 최신 글이 한동안 누락되어 화면이 깜빡였다(2026-12-19 원인 확인 → 교체).
    - (대안) Apps Script 웹 앱 주소를 `DATA_API_URL`에 넣으면 그쪽을 먼저 쓴다. 코드는 `pyeongtaek-cheer-board/apps-script/Code.gs`에 있으나 현재는 쓰지 않는다.
 4. 깜빡임 방지: 20초 갱신 때 직전에 보여 준 목록보다 응원이 적은 응답은 그 자리에서 반영하지 않고, 같은 결과가 다음 갱신에서도 이어질 때(진짜 삭제·정리)만 반영한다. 목록이 그대로면 DOM을 다시 그리지 않는다. `새로고침`을 직접 누르면 바로 반영한다.
