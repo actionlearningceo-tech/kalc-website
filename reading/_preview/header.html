@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>독서 클럽 | 한국액션러닝센터</title>
+<meta name="description" content="한국액션러닝센터 독서 클럽 — 책 한 권을 올리면 내 서재와 모두의 광장에 걸립니다. 참여자 서재와 광장.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#00316B">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+/* ============================================================
+   한국액션러닝센터 독서 클럽 — 광장 · 참여자 서재 · 개인 서재
+   · 색: 로고 컬러 네이비 #00316B · 액션블루 #0058A7 · 틸 #0086B1
+   · 글꼴: Pretendard (본문) / 책 제목 기본 표지에는 명조 계열
+   · 데이터: 구글폼 '독서 클럽 · 책 올리기' 응답 시트(설문지 응답 시트1)를
+            gviz JSONP 로 읽는다. 별도 서버 없음.
+   ============================================================ */
+:root{
+  --navy:#00316B;
+  --navy-deep:#001E45;
+  --blue:#0058A7;
+  --blue-hover:#00447F;
+  --blue-100:#E7F0FA;
+  --teal:#0086B1;
+  --ink:#0B1B30;
+  --text:#3C4B60;
+  --muted:#66768A;
+  --line:#E1E8F2;
+  --line-soft:#EEF3F9;
+  --bg:#FFFFFF;
+  --bg-soft:#F5F9FD;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+  --serif:'Nanum Myeongjo','Noto Serif KR','Noto Serif CJK KR','AppleMyungjo',Batang,Georgia,'Times New Roman',serif;
+  --header-h:60px;
+  --wrap:1180px;
+  --radius:8px;
+}
+@media (min-width:760px){ :root{ --header-h:72px; } }
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.72;font-weight:400;
+  letter-spacing:-0.008em;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit}
+::selection{background:rgba(0,88,167,.16)}
+[hidden]{display:none !important}
+.wrap{width:min(var(--wrap),100% - 36px);margin-inline:auto}
+@media (min-width:760px){ .wrap{width:min(var(--wrap),100% - 80px);} }
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- 헤더 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);
+  backdrop-filter:saturate(150%) blur(12px);-webkit-backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  width:min(var(--wrap),100% - 36px);margin-inline:auto;height:var(--header-h);
+  display:flex;align-items:center;gap:16px;
+}
+@media (min-width:760px){ .header-inner{width:min(var(--wrap),100% - 80px);gap:28px;} }
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:5px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(145deg,#0058A7,#00316B);color:#fff;
+  font-size:16px;font-weight:800;letter-spacing:-.02em;
+}
+.brand-text{display:flex;flex-direction:column;gap:1px;line-height:1.15;min-width:0}
+.brand-name{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;white-space:nowrap}
+.brand-sub{font-size:11px;font-weight:600;color:var(--teal);letter-spacing:.02em;white-space:nowrap}
+.top-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.top-nav a{
+  display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:6px;
+  font-size:14.5px;font-weight:600;color:var(--text);white-space:nowrap;
+  transition:color .16s ease,background-color .16s ease;
+}
+.top-nav a:hover{color:var(--navy);background:var(--bg-soft)}
+.top-nav a[aria-current="page"]{color:var(--navy);background:var(--blue-100)}
+.top-nav .nav-cnt{font-size:11.5px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.header-cta{
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;flex:none;
+  background:var(--blue);color:#fff;border-radius:5px;font-size:13.5px;font-weight:700;white-space:nowrap;
+  transition:background .18s ease,transform .18s ease;
+}
+.header-cta:hover{background:var(--blue-hover);transform:translateY(-1px)}
+@media (min-width:760px){
+  .brand-mark{width:38px;height:38px;font-size:17px}
+  .brand-name{font-size:16.5px}
+  .brand-sub{font-size:11.5px}
+  .top-nav{gap:10px}
+  .top-nav a{padding:0 16px;font-size:15px}
+  .header-cta{height:44px;padding:0 22px;font-size:14.5px}
+}
+
+/* ---------- 히어로 ---------- */
+.hero{
+  padding:38px 0 28px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#F6FAFE 0%,#FFFFFF 100%);
+}
+@media (min-width:760px){ .hero{padding:58px 0 40px;} }
+.hero-inner{display:flex;flex-direction:column;gap:24px}
+@media (min-width:900px){ .hero-inner{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:48px;} }
+.kicker{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.02em}
+.hero h1{
+  margin-top:8px;font-size:clamp(28px,5.2vw,44px);font-weight:800;color:var(--ink);
+  line-height:1.26;letter-spacing:-0.035em;text-wrap:balance;
+}
+.hero h1 .hl{color:var(--blue)}
+.lead{margin-top:14px;max-width:640px;font-size:15.5px;line-height:1.75;color:var(--text)}
+@media (min-width:760px){ .lead{font-size:16.5px} }
+.hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:none}
+.hero-hint{font-size:12.5px;line-height:1.55;color:var(--muted);max-width:330px}
+
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;
+  border-radius:6px;background:var(--blue);color:#fff;font-size:15.5px;font-weight:700;letter-spacing:-.01em;
+  white-space:nowrap;transition:background .16s ease,transform .16s ease;
+}
+.btn-primary:hover{background:var(--blue-hover);transform:translateY(-1px)}
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;
+  border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--navy);
+  font-size:14px;font-weight:600;white-space:nowrap;transition:border-color .16s ease,background-color .16s ease;
+}
+.btn-outline:hover{border-color:var(--blue);background:var(--bg-soft)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;cursor:pointer;
+  border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text);
+  font-size:12.5px;font-weight:600;white-space:nowrap;transition:border-color .16s ease,color .16s ease;
+}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-ghost[disabled]{opacity:.55;cursor:default}
+
+/* ---------- 탭 바 ---------- */
+.viewbar{
+  position:sticky;top:var(--header-h);z-index:60;background:rgba(255,255,255,.97);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);
+}
+.viewbar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px}
+.tabs{display:flex;gap:4px;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:8px;padding:3px;min-width:0}
+.tabs a{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:6px;
+  font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;transition:background-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.tabs a .cnt{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.75}
+.tabs a[aria-current="page"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,30,70,.14)}
+.tabs a[aria-current="page"] .cnt{color:var(--blue);opacity:1}
+.viewbar-right{display:flex;align-items:center;gap:8px;min-width:0}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#2FA36B;flex:none}
+body.is-loading .status .dot{background:#B7C3D3}
+body.is-error .status .dot{background:#D18A19}
+@media (max-width:520px){ .status .status-long{display:none;} }
+@media (min-width:760px){
+  .tabs a{height:38px;padding:0 18px;font-size:14.5px}
+  .status{font-size:12.5px}
+}
+
+/* ---------- 뷰 공통 ---------- */
+main{padding-bottom:20px}
+.view{padding:26px 0 40px}
+@media (min-width:760px){ .view{padding:36px 0 56px} }
+.view-head{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.view-head h2{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;line-height:1.25}
+.view-desc{font-size:14px;color:var(--muted);line-height:1.6}
+@media (min-width:760px){ .view-head h2{font-size:28px} .view-desc{font-size:14.5px} }
+
+/* ---------- 참여자 칩 (광장 위) ---------- */
+.people-strip{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 0 18px;margin:0 -4px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+.people-strip::-webkit-scrollbar{height:4px}
+.people-strip::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.person-chip{
+  flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--text);
+  font-size:13.5px;font-weight:600;white-space:nowrap;transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+}
+.person-chip:hover{border-color:var(--blue);color:var(--navy)}
+.person-chip b{font-size:12px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.person-chip.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
+.person-chip.is-active b{color:#fff;opacity:.85}
+.person-chip .chip-avatar{
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:var(--blue-100);color:var(--navy);font-size:11px;font-weight:700;
+}
+.person-chip.is-active .chip-avatar{background:rgba(255,255,255,.2);color:#fff}
+
+/* ---------- 책 카드 그리드 ---------- */
+.book-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:24px 14px;
+}
+@media (min-width:640px){ .book-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:32px 22px;} }
+@media (min-width:1100px){ .book-grid{grid-template-columns:repeat(auto-fill,minmax(182px,1fr));gap:36px 24px;} }
+.book{min-width:0;display:flex;flex-direction:column}
+.book-cover-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:6px;text-align:left}
+.book-cover-btn:focus-visible{outline-offset:4px}
+
+/* 표지 (실제 사진 또는 기본 표지) */
+.cover{
+  position:relative;width:100%;aspect-ratio:2/3;border-radius:6px;overflow:hidden;
+  background:#EAF0F7;border:1px solid var(--line);
+  box-shadow:0 16px 26px -22px rgba(0,32,72,.55),0 1px 0 rgba(0,32,72,.06);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.book-cover-btn:hover .cover{transform:translateY(-3px);box-shadow:0 22px 30px -22px rgba(0,32,72,.6),0 1px 0 rgba(0,32,72,.06)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.cover-flag{
+  position:absolute;top:8px;left:8px;z-index:2;background:#fff;color:var(--navy);
+  font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 7px;border-radius:4px;
+  box-shadow:0 2px 6px rgba(0,20,50,.22);
+}
+
+/* 기본 표지 — 책 제목과 지은이로 만든다 */
+.cover-fallback{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding:11px 11px 11px 15px;color:#fff;text-align:left;
+  border-left:5px solid rgba(255,255,255,.24);
+}
+.cf-mark{font-size:9.5px;font-weight:700;letter-spacing:.16em;opacity:.78;white-space:nowrap}
+.cf-title{
+  font-family:var(--serif);font-weight:700;line-height:1.34;letter-spacing:-0.01em;
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;
+  overflow-wrap:anywhere;
+}
+.cf-title.len-s{font-size:19px}
+.cf-title.len-m{font-size:16px}
+.cf-title.len-l{font-size:14px}
+.cf-author{
+  font-size:11px;font-weight:500;line-height:1.4;opacity:.85;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+@media (min-width:640px){
+  .cf-mark{font-size:10.5px}
+  .cf-title.len-s{font-size:23px}
+  .cf-title.len-m{font-size:19px}
+  .cf-title.len-l{font-size:16px}
+  .cf-author{font-size:12px}
+}
+.tone-1{background:linear-gradient(155deg,#00316B 0%,#0058A7 100%)}
+.tone-2{background:linear-gradient(155deg,#00566F 0%,#0086B1 100%)}
+.tone-3{background:linear-gradient(155deg,#12233F 0%,#2D4B74 100%)}
+.tone-4{background:linear-gradient(155deg,#00447F 0%,#0086B1 100%)}
+.tone-5{background:linear-gradient(155deg,#1B2C62 0%,#3E60A8 100%)}
+.tone-6{background:linear-gradient(155deg,#0C3B5E 0%,#21708F 100%)}
+
+.book-meta{margin-top:10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.book-title{
+  font-size:15px;font-weight:700;color:var(--ink);line-height:1.4;letter-spacing:-0.02em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.book-title-btn{
+  display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;
+  font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit;
+}
+.book-title-btn:hover{color:var(--blue)}
+.book-title-btn:focus-visible{outline-offset:3px}
+.book-author{margin-top:1px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-owner{margin-top:8px;display:flex;align-items:center;gap:6px;min-width:0}
+.owner-chip{
+  display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px 3px 4px;
+  border-radius:999px;background:var(--blue-100);color:var(--navy);
+  font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:background-color .15s ease;
+}
+.owner-chip:hover{background:#D6E5F7}
+.owner-avatar{
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:var(--navy);color:#fff;font-size:11px;font-weight:700;
+}
+.book-date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (min-width:760px){
+  .book-title{font-size:16px}
+  .book-author{font-size:13px}
+  .owner-chip{font-size:13px}
+}
+
+/* ---------- 빈 화면·오류 화면 ---------- */
+.empty-state{
+  max-width:640px;margin:8px auto 0;padding:30px 22px 28px;text-align:center;
+  border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);
+}
+.empty-kicker{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+.empty-title{margin-top:8px;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;line-height:1.35;text-wrap:balance}
+.empty-body{margin:10px auto 0;max-width:460px;font-size:14.5px;line-height:1.7;color:var(--text)}
+.empty-actions{margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.empty-note{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- 예시 미리보기 ---------- */
+.examples{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.examples-head{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
+.examples-head h3{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+.examples-head h3 .tag{font-size:11px;font-weight:700;color:var(--navy);background:var(--blue-100);border-radius:4px;padding:2px 6px;letter-spacing:.02em}
+.examples-head p{font-size:13px;color:var(--muted)}
+
+/* ---------- 참여자 서재 목록 ---------- */
+.shelf-list{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:820px){ .shelf-list{grid-template-columns:1fr 1fr;gap:14px 18px} }
+.shelf-card{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:92px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;
+  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.shelf-card:hover{border-color:var(--blue);box-shadow:0 16px 26px -22px rgba(0,49,107,.45);transform:translateY(-1px)}
+.shelf-thumbs{display:flex;gap:4px;flex:none}
+.mini-cover{position:relative;width:40px;height:60px;border-radius:3px;overflow:hidden;border:1px solid var(--line);background:#EAF0F7;flex:none}
+.mini-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-cover .cover-fallback{padding:4px 4px 4px 6px;border-left:2px solid rgba(255,255,255,.24)}
+.mini-cover .cf-mark,.mini-cover .cf-author{display:none}
+.mini-cover .cf-title{font-size:8px;-webkit-line-clamp:4;line-height:1.3}
+.shelf-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.shelf-name{font-size:17.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.3}
+.shelf-meta{font-size:12.5px;color:var(--muted)}
+.shelf-sample{font-size:12.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shelf-arrow{flex:none;color:var(--blue);font-size:18px;font-weight:600}
+
+/* ---------- 개인 서재 ---------- */
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue);margin-bottom:16px}
+.back-link:hover{text-decoration:underline}
+.shelf-head{
+  display:flex;flex-direction:column;gap:16px;align-items:flex-start;
+  padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--line);
+}
+@media (min-width:760px){ .shelf-head{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:24px} }
+.shelf-head h2{font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-0.035em;line-height:1.2}
+@media (min-width:760px){ .shelf-head h2{font-size:40px} }
+.shelf-head .shelf-meta{margin-top:6px;font-size:13.5px}
+
+/* ---------- 불러오는 중 뼈대 ---------- */
+.skeleton .cover{background:linear-gradient(90deg,#EDF2F8 25%,#F6F9FC 37%,#EDF2F8 63%);background-size:400% 100%;animation:sk 1.4s ease infinite}
+.skeleton .sk-line{height:12px;border-radius:4px;margin-top:10px;background:#EDF2F8}
+.skeleton .sk-line.short{width:55%}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){ .skeleton .cover{animation:none} .book-cover-btn:hover .cover{transform:none} }
+
+/* ---------- 책 상세 (모달) ---------- */
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:700px){ .modal{align-items:center;padding:28px} }
+.modal-backdrop{position:absolute;inset:0;background:rgba(7,22,45,.58)}
+.modal-card{
+  position:relative;width:100%;max-width:860px;max-height:92vh;overflow:auto;
+  background:#fff;border-radius:18px 18px 0 0;padding:22px 18px calc(26px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 44px rgba(0,18,45,.3);-webkit-overflow-scrolling:touch;
+}
+@media (min-width:700px){ .modal-card{border-radius:16px;padding:34px 36px 32px;box-shadow:0 30px 70px -20px rgba(0,18,45,.5)} }
+.modal-close{
+  position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;
+  border:0;background:var(--bg-soft);color:var(--navy);font-size:18px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;
+}
+.modal-close:hover{background:var(--blue-100)}
+@media (min-width:700px){ .modal-close{top:20px;right:20px} }
+.modal-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:700px){ .modal-grid{grid-template-columns:240px minmax(0,1fr);gap:36px} }
+.modal-cover{width:150px;margin:0 auto}
+@media (min-width:700px){ .modal-cover{width:100%;margin:0} }
+.modal-cover .cover{box-shadow:0 22px 34px -24px rgba(0,32,72,.6)}
+.modal-body{min-width:0}
+.modal-tag{display:inline-block;margin-bottom:8px;font-size:11.5px;font-weight:700;color:var(--navy);background:var(--blue-100);border-radius:4px;padding:2px 7px}
+.modal-title{font-size:23px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;line-height:1.32;padding-right:38px;text-wrap:balance}
+@media (min-width:760px){ .modal-title{font-size:29px} }
+.modal-author{margin-top:8px;font-size:15px;color:var(--muted)}
+.modal-meta{margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
+.modal-owner{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--navy)}
+.modal-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.modal-section h3{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--teal);margin-bottom:8px}
+.modal-review{font-size:15.5px;line-height:1.85;color:var(--text);white-space:pre-wrap}
+@media (min-width:760px){ .modal-review{font-size:16px} }
+.modal-quote .quote-box{
+  padding:14px 16px;background:var(--bg-soft);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;
+}
+.modal-quote blockquote{
+  font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.7;color:var(--navy);
+  letter-spacing:-0.01em;white-space:pre-wrap;
+}
+.modal-actions{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- 바닥글 ---------- */
+.site-foot{border-top:1px solid var(--line);background:#fff;padding:26px 0 calc(34px + env(safe-area-inset-bottom))}
+.foot-inner{display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot-links a{color:var(--blue);font-weight:600}
+.foot-links a:hover{text-decoration:underline}
+@media (min-width:760px){ .foot-inner{flex-direction:row;align-items:center;justify-content:space-between} }
+</style>
+</head>
+<body class="is-loading">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" data-internal aria-label="독서 클럽 광장">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-text">
+        <span class="brand-name">한국액션러닝센터</span>
+        <span class="brand-sub">독서 클럽</span>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="독서 클럽 메뉴">
+      <a href="./" data-internal data-nav="plaza">광장</a>
+      <a href="./#people" data-internal data-nav="people">참여자</a>
+    </nav>
+    <a class="header-cta" id="headerCta" href="https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform" target="_blank" rel="noopener">글 올리기 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main>
+  <!-- 히어로 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="kicker">한국액션러닝센터 · 독서 클럽</p>
+        <h1 id="heroTitle">한 사람의 서재가 모여, <span class="hl">광장</span>이 됩니다.</h1>
+        <p class="lead">책 한 권을 읽고 소감과 기억하고 싶은 문장을 남깁니다. 올린 책은 내 서재에 꽂히고, 모두의 광장에 함께 걸립니다. 로그인 없이 누구나 올릴 수 있습니다.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" id="heroCta" href="https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform" target="_blank" rel="noopener">책 올리기 <span aria-hidden="true">→</span></a>
+        <p class="hero-hint">표지 사진은 표지 이미지 주소를 붙여넣거나 비워 두세요. 비워 두면 제목과 지은이로 기본 표지를 만들어 겁니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 탭 바 -->
+  <div class="viewbar">
+    <div class="wrap viewbar-inner">
+      <nav class="tabs" aria-label="보기 전환">
+        <a href="./" data-internal data-nav="plaza" role="tab" aria-controls="viewPlaza">광장 <span class="cnt" id="tabCntAll">0</span></a>
+        <a href="./#people" data-internal data-nav="people" role="tab" aria-controls="viewPeople">참여자 서재 <span class="cnt" id="tabCntPeople">0</span></a>
+      </nav>
+      <div class="viewbar-right">
+        <span class="status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="statusText">불러오는 중</span></span>
+        <button class="btn-ghost" id="refreshBtn" type="button">새로고침</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ============ 광장 ============ -->
+    <section class="view" id="viewPlaza" aria-labelledby="plazaTitle">
+      <div class="view-head">
+        <h2 id="plazaTitle">광장</h2>
+        <p class="view-desc">모두가 올린 책입니다. 표지 아래 이름을 누르면 그 사람의 서재로 들어갑니다.</p>
+      </div>
+      <nav class="people-strip" id="peopleStrip" aria-label="참여자별로 보기" hidden></nav>
+
+      <!-- 불러오는 중 -->
+      <div id="plazaLoading" class="book-grid skeleton" aria-hidden="true"></div>
+
+      <!-- 0건 안내 -->
+      <div id="plazaEmpty" class="empty-state" hidden>
+        <p class="empty-kicker">아직 첫 책이 없어요</p>
+        <h3 class="empty-title">첫 번째 책을 이 광장에 걸어 주세요</h3>
+        <p class="empty-body">읽은 책 한 권을 올려 주세요. 책 제목과 지은이, 소감, 기억하고 싶은 문장을 적으면 이곳 광장에 책으로 걸립니다.</p>
+        <div class="empty-actions">
+          <a class="btn-primary" id="emptyCta" href="https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform" target="_blank" rel="noopener">첫 책 올리기 <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="empty-note">로그인 없이 몇 칸만 채우면 끝납니다.</p>
+      </div>
+
+      <!-- 불러오지 못했을 때 -->
+      <div id="plazaError" class="empty-state" hidden>
+        <p class="empty-kicker">연결이 잠시 끊겼어요</p>
+        <h3 class="empty-title">서재를 불러오지 못했어요</h3>
+        <p class="empty-body">인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>
+        <div class="empty-actions">
+          <button class="btn-outline" id="retryBtn" type="button">다시 시도</button>
+        </div>
+      </div>
+
+      <div id="plazaGrid" class="book-grid" role="list" aria-label="광장에 걸린 책"></div>
+
+      <!-- 0건일 때만 보이는 예시 -->
+      <section class="examples" id="examples" aria-labelledby="exTitle" hidden>
+        <div class="examples-head">
+          <h3 id="exTitle">예시 미리보기 <span class="tag">예시</span></h3>
+          <p>실제로 올라온 글이 아니라, 책을 올리면 이렇게 보인다는 예시입니다.</p>
+        </div>
+        <div class="book-grid" id="examplesGrid" role="list" aria-label="예시 책"></div>
+      </section>
+    </section>
+
+    <!-- ============ 참여자 서재 ============ -->
+    <section class="view" id="viewPeople" aria-labelledby="peopleTitle" hidden>
+      <div class="view-head">
+        <h2 id="peopleTitle">참여자 서재</h2>
+        <p class="view-desc">이름을 누르면 그 사람이 올린 책과 글을 모아 봅니다.</p>
+      </div>
+      <div id="peopleLoading" class="book-grid skeleton" aria-hidden="true"></div>
+      <div id="peopleEmpty" class="empty-state" hidden>
+        <p class="empty-kicker">아직 서재가 없어요</p>
+        <h3 class="empty-title">첫 번째 서재의 주인이 되어 주세요</h3>
+        <p class="empty-body">책을 올리면 그 이름으로 서재가 열립니다. 서재는 이름을 누르면 언제든 다시 찾아올 수 있습니다.</p>
+        <div class="empty-actions">
+          <a class="btn-primary" id="peopleEmptyCta" href="https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform" target="_blank" rel="noopener">첫 책 올리기 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div id="peopleError" class="empty-state" hidden>
+        <p class="empty-kicker">연결이 잠시 끊겼어요</p>
+        <h3 class="empty-title">서재를 불러오지 못했어요</h3>
+        <p class="empty-body">인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>
+        <div class="empty-actions">
+          <button class="btn-outline" id="peopleRetryBtn" type="button">다시 시도</button>
+        </div>
+      </div>
+      <ul class="shelf-list" id="shelfList" aria-label="참여자 서재 목록"></ul>
+    </section>
+
+    <!-- ============ 개인 서재 ============ -->
+    <section class="view" id="viewShelf" aria-labelledby="shelfName" hidden>
+      <a class="back-link" href="./" data-internal>← 광장으로</a>
+      <div class="shelf-head" id="shelfHead">
+        <div>
+          <p class="kicker">서재</p>
+          <h2 id="shelfName">서재</h2>
+          <p class="shelf-meta" id="shelfMeta"></p>
+        </div>
+        <a class="btn-primary" id="shelfCta" href="https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform" target="_blank" rel="noopener">이 서재에 책 올리기 <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div id="shelfLoading" class="book-grid skeleton" aria-hidden="true"></div>
+      <div id="shelfError" class="empty-state" hidden>
+        <p class="empty-kicker">연결이 잠시 끊겼어요</p>
+        <h3 class="empty-title">서재를 불러오지 못했어요</h3>
+        <p class="empty-body">인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>
+        <div class="empty-actions">
+          <button class="btn-outline" id="shelfRetryBtn" type="button">다시 시도</button>
+        </div>
+      </div>
+      <div id="shelfNotFound" class="empty-state" hidden>
+        <p class="empty-kicker">아직 없는 서재</p>
+        <h3 class="empty-title" id="notFoundTitle">이 이름의 서재는 아직 없어요</h3>
+        <p class="empty-body">이 이름으로 올라온 책이 없습니다. 첫 책을 올리면 이 이름의 서재가 열립니다.</p>
+        <div class="empty-actions">
+          <a class="btn-primary" id="notFoundCta" href="https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform" target="_blank" rel="noopener">이 이름으로 책 올리기 <span aria-hidden="true">→</span></a>
+          <a class="btn-outline" href="./" data-internal>광장 보기</a>
+        </div>
+      </div>
+      <div id="shelfGrid" class="book-grid" role="list" aria-label="서재에 꽂힌 책"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>한국액션러닝센터 독서 클럽 · 올린 책은 응답 시트에 저장되어 이 페이지에 바로 보입니다.</p>
+    <div class="foot-links">
+      <a href="./" data-internal>광장</a>
+      <a href="./#people" data-internal>참여자 서재</a>
+      <a id="footCta" href="https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform" target="_blank" rel="noopener">책 올리기</a>
+      <a href="https://kalc.kr/" target="_blank" rel="noopener">한국액션러닝센터 홈페이지 →</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 책 상세 모달 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="닫기">✕</button>
+    <div class="modal-grid">
+      <figure class="modal-cover" id="modalCover"></figure>
+      <div class="modal-body">
+        <span class="modal-tag" id="modalTag" hidden>예시</span>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-author" id="modalAuthor"></p>
+        <p class="modal-meta" id="modalMeta"></p>
+        <section class="modal-section" id="modalReviewWrap">
+          <h3>소감</h3>
+          <p class="modal-review" id="modalReview"></p>
+        </section>
+        <section class="modal-section modal-quote" id="modalQuoteWrap" hidden>
+          <h3>기억하고 싶은 문장</h3>
+          <div class="quote-box"><blockquote id="modalQuote"></blockquote></div>
+        </section>
+        <div class="modal-actions">
+          <a class="btn-outline" id="modalShelfLink" href="./">이 서재 보기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===================== 설정 ===================== */
+
+  // 구글폼 '독서 클럽 · 책 올리기'에 연결된 응답 시트의 '설문지 응답 시트1'을 gviz JSONP로 읽는다.
+  //  · 시트 1행은 머리글(타임스탬프 | 이름 (서재 이름) | 책 제목 | 지은이 | 표지 사진 주소 (선택) | 소감·리뷰 | 기억하고 싶은 문장 (선택))
+  //  · &headers=1: 1행을 항상 머리글로 지정 — 응답이 0건일 때 머리글 줄이 데이터 1건으로 내려오는 것을 막는다.
+  var SHEET_ID = "1bQFNgMXEcxqMuO43B_MXQOIkQk_2K34SWfsjbqtHVuA";
+  var SHEET_NAME = "설문지 응답 시트1";
+  var GVIZ_URL = "./sample-headeronly.jsonp?";
+
+  // 구글폼 '독서 클럽 · 책 올리기' (비로그인 응답 가능)
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform";
+  var FORM_NAME_ENTRY = "1203333667";   // ① '이름 (서재 이름)' 문항의 entry 번호 — 서재에서 열면 이름을 미리 채운다
+
+  var FETCH_TIMEOUT_MS = 12000;
+  var REFRESH_AFTER_MS = 60000;         // 화면으로 다시 돌아왔을 때 이 시간이 지났으면 새로 불러온다
+
+  /* ===== 예시 데이터: 실제 응답이 0건일 때만 '예시' 표시와 함께 보여 준다 (시트에는 저장되지 않음) ===== */
+  var EXAMPLES = [
+    {
+      id: "example-1", example: true,
+      name: "김주현",
+      title: "인생의 짧음에 대하여",
+      author: "루키우스 안나이우스 세네카 · 박문재 옮김",
+      coverUrl: "https://image.aladin.co.kr/product/36868/43/cover500/k632030507_1.jpg",
+      review: "시간이 부족하다고 늘 아쉬워하면서도 정작 하루는 남의 일과 작은 일들에 내주고 살았다는 대목에서 멈춰 서게 됩니다. 세네카는 인생이 짧은 것이 아니라 우리가 인생을 짧게 쓰고 있다고 말합니다. 이 문장 하나로도 이 책을 읽을 이유는 충분합니다.",
+      quote: "인생은 충분히 길다. 문제는 우리가 제대로 살고 있지 않다는 것이다."
+    },
+    {
+      id: "example-2", example: true,
+      name: "김주현",
+      title: "미움받을 용기",
+      author: "기시미 이치로 · 고가 후미타케",
+      coverUrl: "",
+      review: "‘지금의 나’가 아니라 ‘앞으로의 나’가 무엇을 택할 것인가의 문제로 이어진다는 점이 좋았습니다. 타인의 기대가 아니라 내가 세운 목표를 향해 움직여도 괜찮다는 말이 오래 남습니다.",
+      quote: ""
+    },
+    {
+      id: "example-3", example: true,
+      name: "독서 친구",
+      title: "아주 작은 습관의 힘",
+      author: "제임스 클리어",
+      coverUrl: "",
+      review: "목표보다 시스템, 동기보다 환경이라는 말이 오래 남았습니다. 작게 시작해서 꾸준히 이어 가는 방법을 구체적으로 알려 주는 책이었습니다.",
+      quote: "당신은 당신의 목표만큼 향상되지 않는다. 당신은 당신의 시스템만큼 향상된다."
+    }
+  ];
+
+  /* ===================== 상태 ===================== */
+
+  var state = {
+    items: null,        // null이면 아직 불러오지 않음
+    people: [],
+    byId: {},
+    view: "plaza",      // plaza | people | shelf
+    shelfName: null,
+    loading: false,
+    error: false,
+    lastFetch: 0,
+    fetchedAt: null
+  };
+
+  var el = {};
+  function $(id) { return document.getElementById(id); }
+
+  /* ===================== 작은 도우미 ===================== */
+
+  function make(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function cleanText(v) {
+    return String(v == null ? "" : v).replace(/\r\n?/g, "\n").trim();
+  }
+
+  function hashString(s) {
+    var h = 0, i;
+    s = String(s || "");
+    for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+
+  function toneFor(item) { return "tone-" + (hashString(item.title + "|" + item.author) % 6 + 1); }
+
+  function lenClass(title) {
+    var n = String(title || "").length;
+    if (n <= 10) return "len-s";
+    if (n <= 20) return "len-m";
+    return "len-l";
+  }
+
+  function avatarChar(name) { return String(name || "?").trim().charAt(0) || "?"; }
+
+  function shelfHref(name) { return "./?name=" + encodeURIComponent(name); }
+
+  function formUrlFor(name) {
+    if (!name) return FORM_URL;
+    return FORM_URL + "?usp=pp_url&entry." + FORM_NAME_ENTRY + "=" + encodeURIComponent(name);
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Seoul" })
+        .format(d).replace(/\s+/g, "").replace(/\.$/, "");
+    } catch (e) { return ""; }
+  }
+
+  function fmtClock(date) {
+    try {
+      return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Seoul" }).format(date);
+    } catch (e) { return ""; }
+  }
+
+  /* ===================== 표지 ===================== */
+
+  // 참여자가 붙여넣은 '표지 사진 주소'를 정리한다.
+  //  · 글 안에 섞여 있어도 첫 번째 http(s) 주소를 꺼낸다
+  //  · http:// → https:// (혼합 콘텐츠 차단 방지)
+  //  · 알라딘 작은 썸네일(cover150 등) → 큰 표지(cover500)
+  //  · 구글 드라이브 파일 링크 → 썸네일 주소 (공개 공유된 파일만 보임)
+  function coverUrl(raw) {
+    var s = cleanText(raw);
+    if (!s) return "";
+    var u = null;
+    var m = s.match(/(https?:\/\/[^\s<>"']+)/i);
+    if (m) u = m[1];
+    else { m = s.match(/\/\/(?:image\.)?[^\s<>"']+/); if (m) u = "https:" + m[0]; }
+    if (!u) return "";
+    u = u.replace(/^http:\/\//i, "https://");
+    u = u.replace(/^(https:\/\/image\.aladin\.co\.kr\/.*\/)cover\d+(\/.*)$/i, "$1cover500$2");
+    if (/^https:\/\/drive\.google\.com\//i.test(u)) {
+      var dm = u.match(/[?&]id=([A-Za-z0-9_-]{20,})/) || u.match(/\/file\/d\/([A-Za-z0-9_-]{20,})/);
+      if (dm) u = "https://drive.google.com/thumbnail?id=" + dm[1] + "&sz=w800";
+    }
+    return u;
+  }
+
+  // 기본 표지: 제목과 지은이로 만든다 (사진이 없거나 깨졌을 때)
+  function fallbackCover(item) {
+    var f = make("div", "cover-fallback " + toneFor(item));
+    f.appendChild(make("span", "cf-mark", "독서 클럽"));
+    f.appendChild(make("span", "cf-title " + lenClass(item.title), item.title || "제목 없음"));
+    if (item.author) f.appendChild(make("span", "cf-author", item.author));
+    return f;
+  }
+
+  function buildCover(item) {
+    var cover = make("div", "cover");
+    var url = coverUrl(item.coverUrl);
+    if (url) {
+      var img = document.createElement("img");
+      img.alt = (item.title || "") + " 표지";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", function () {
+        if (img.parentNode) img.parentNode.removeChild(img);
+        cover.classList.add("is-fallback");
+        cover.appendChild(fallbackCover(item));
+      });
+      img.src = url;
+      cover.appendChild(img);
+    } else {
+      cover.classList.add("is-fallback");
+      cover.appendChild(fallbackCover(item));
+    }
+    if (item.example) cover.appendChild(make("span", "cover-flag", "예시"));
+    return cover;
+  }
+
+  /* ===================== 응답 읽기 (gviz JSONP) ===================== */
+
+  // gviz 시각 셀 → ISO 문자열 ("Date(2026,11,23,10,15,0)" — 시트 시간대 Asia/Seoul 기준)
+  function gvizTimeToISO(cell) {
+    if (!cell) return "";
+    if (typeof cell.v === "string") {
+      var m = cell.v.match(/^Date\((\d+),(\d+),(\d+),(\d+),(\d+)(?:,(\d+))?\)$/);
+      if (m) {
+        var d = new Date(Date.UTC(+m[1], +m[2], +m[3], +m[4] - 9, +m[5], +(m[6] || 0)));
+        return d.toISOString();
+      }
+    }
+    return "";
+  }
+
+  function itemFrom(r) {
+    var title = cleanText(r.title);
+    var review = cleanText(r.review);
+    if (!title && !review) return null;
+    var name = cleanText(r.name).replace(/\s+/g, " ") || "이름 없음";
+    var iso = r.iso || "";
+    return {
+      id: [iso, name, title, review.slice(0, 24)].join("|"),
+      name: name,
+      title: title || "(제목 없음)",
+      author: cleanText(r.author),
+      coverUrl: cleanText(r.cover),
+      review: review,
+      quote: cleanText(r.quote),
+      iso: iso,
+      _t: iso ? Date.parse(iso) : NaN,
+      _order: r.order || 0,
+      example: false
+    };
+  }
+
+  function sortItems(items) {
+    return items.slice().sort(function (a, b) {
+      var ta = isNaN(a._t) ? null : a._t;
+      var tb = isNaN(b._t) ? null : b._t;
+      if (ta !== null && tb !== null && ta !== tb) return tb - ta;
+      if (ta !== null && tb === null) return -1;
+      if (ta === null && tb !== null) return 1;
+      return (b._order || 0) - (a._order || 0);
+    });
+  }
+
+  function groupPeople(items) {
+    var map = {}, order = [];
+    items.forEach(function (it) {
+      if (!map[it.name]) { map[it.name] = { name: it.name, items: [] }; order.push(it.name); }
+      map[it.name].items.push(it);
+    });
+    var people = order.map(function (n) {
+      var p = map[n];
+      p.count = p.items.length;
+      p.latestAt = p.items[0] ? p.items[0]._t : NaN;
+      return p;
+    });
+    people.sort(function (a, b) {
+      var la = isNaN(a.latestAt) ? 0 : a.latestAt;
+      var lb = isNaN(b.latestAt) ? 0 : b.latestAt;
+      if (lb !== la) return lb - la;
+      return b.count - a.count;
+    });
+    return people;
+  }
+
+  function findPerson(data, name) {
+    var target = cleanText(name).replace(/\s+/g, " ").toLowerCase();
+    if (!target) return null;
+    var compact = target.replace(/\s+/g, "");
+    for (var i = 0; i < data.people.length; i++) {
+      var p = data.people[i];
+      var pn = p.name.replace(/\s+/g, " ").toLowerCase();
+      if (pn === target || pn.replace(/\s+/g, "") === compact) return p;
+    }
+    return null;
+  }
+
+  function parseGviz(resp) {
+    if (!resp || resp.status !== "ok" || !resp.table || !Array.isArray(resp.table.rows)) {
+      throw new Error("gviz status " + (resp && resp.status));
+    }
+    var cols = resp.table.cols || [];
+    var labels = cols.map(function (c) { return String((c && (c.label || c.id)) || "").replace(/\s+/g, ""); });
+    function find(keys, fb) {
+      for (var k = 0; k < keys.length; k++) {
+        for (var i = 0; i < labels.length; i++) {
+          if (labels[i].indexOf(keys[k]) >= 0) return i;
+        }
+      }
+      return fb;
+    }
+    var col = {
+      time: find(["타임스탬프"], 0),
+      name: find(["서재", "이름"], 1),
+      title: find(["책제목", "제목"], 2),
+      author: find(["지은이", "저자"], 3),
+      cover: find(["표지"], 4),
+      review: find(["소감", "리뷰"], 5),
+      quote: find(["문장"], 6)
+    };
+    // 머리글 줄 방어: 응답이 0건일 때 gviz가 1행(머리글)을 데이터로 내려보내도 책으로 세지 않는다
+    var HEADER_TEXTS = ["타임스탬프", "이름(서재이름)", "책제목", "지은이", "표지사진주소(선택)", "소감·리뷰", "기억하고싶은문장(선택)"];
+    var items = [];
+    resp.table.rows.forEach(function (row, idx) {
+      var cells = (row && row.c) || [];
+      function text(i) {
+        var c = cells[i];
+        if (!c) return "";
+        if (c.v == null) return c.f == null ? "" : String(c.f);
+        return String(c.v);
+      }
+      var timeNorm = String(text(col.time)).replace(/\s+/g, "");
+      var nameNorm = String(text(col.name)).replace(/\s+/g, "");
+      var titleNorm = String(text(col.title)).replace(/\s+/g, "");
+      if (timeNorm === "타임스탬프" || nameNorm === "이름(서재이름)" || titleNorm === "책제목") return;
+      var isHeader = false;
+      for (var k = 0; k < HEADER_TEXTS.length; k++) {
+        if (nameNorm === HEADER_TEXTS[k] || titleNorm === HEADER_TEXTS[k]) { isHeader = true; break; }
+      }
+      if (isHeader) return;
+      var it = itemFrom({
+        name: text(col.name),
+        title: text(col.title),
+        author: text(col.author),
+        cover: text(col.cover),
+        review: text(col.review),
+        quote: text(col.quote),
+        iso: gvizTimeToISO(cells[col.time]),
+        order: idx
+      });
+      if (it) items.push(it);
+    });
+    return sortItems(items);
+  }
+
+  function fetchGvizJson() {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      var settled = false;
+      var timer = setTimeout(function () { finish(new Error("timeout")); }, FETCH_TIMEOUT_MS);
+
+      function finish(err, resp) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (script.parentNode) script.parentNode.removeChild(script);
+        if (err) reject(err); else resolve(resp);
+      }
+
+      window.google = window.google || {};
+      window.google.visualization = window.google.visualization || {};
+      window.google.visualization.Query = window.google.visualization.Query || {};
+      window.google.visualization.Query.setResponse = function (resp) { finish(null, resp); };
+
+      script.onload = function () { finish(new Error("no gviz response")); };
+      script.onerror = function () { finish(new Error("script error")); };
+      script.src = GVIZ_URL + "&_t=" + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+
+  /* ===================== 그리기 ===================== */
+
+  function skeletonGrid(container, n) {
+    container.textContent = "";
+    for (var i = 0; i < n; i++) {
+      var card = make("div", "book");
+      card.appendChild(make("div", "cover"));
+      card.appendChild(make("div", "sk-line"));
+      card.appendChild(make("div", "sk-line short"));
+      container.appendChild(card);
+    }
+  }
+
+  function makeOwnerChip(name) {
+    var a = make("a", "owner-chip");
+    a.href = shelfHref(name);
+    a.setAttribute("data-internal", "");
+    a.setAttribute("aria-label", name + " 서재 보기");
+    a.appendChild(make("span", "owner-avatar", avatarChar(name)));
+    a.appendChild(make("span", "owner-name", name));
+    return a;
+  }
+
+  function makeBookCard(item, opts) {
+    opts = opts || {};
+    var card = make("article", "book");
+    card.setAttribute("role", "listitem");
+    card.setAttribute("data-id", item.id);
+
+    var coverBtn = make("button", "book-cover-btn");
+    coverBtn.type = "button";
+    coverBtn.setAttribute("aria-label", "『" + item.title + "』 자세히 보기");
+    coverBtn.appendChild(buildCover(item));
+    card.appendChild(coverBtn);
+
+    var meta = make("div", "book-meta");
+    var h3 = make("h3", "book-title");
+    var titleBtn = make("button", "book-title-btn", item.title);
+    titleBtn.type = "button";
+    titleBtn.setAttribute("aria-label", "『" + item.title + "』 자세히 보기");
+    h3.appendChild(titleBtn);
+    meta.appendChild(h3);
+
+    if (item.author) meta.appendChild(make("p", "book-author", item.author));
+
+    var ownerLine = make("p", "book-owner");
+    if (opts.showOwner === false) {
+      var d = fmtDate(item.iso);
+      if (d) ownerLine.appendChild(make("span", "book-date", d));
+    } else {
+      ownerLine.appendChild(makeOwnerChip(item.name));
+    }
+    meta.appendChild(ownerLine);
+    card.appendChild(meta);
+    return card;
+  }
+
+  function makeMiniCover(item) {
+    var m = make("span", "mini-cover");
+    var url = coverUrl(item.coverUrl);
+    if (url) {
+      var img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", function () {
+        if (img.parentNode) img.parentNode.removeChild(img);
+        m.appendChild(fallbackCover(item));
+      });
+      img.src = url;
+      m.appendChild(img);
+    } else {
+      m.appendChild(fallbackCover(item));
+    }
+    return m;
+  }
+
+  function renderPeopleStrip() {
+    var strip = el.peopleStrip;
+    strip.textContent = "";
+    if (!state.items || state.items.length === 0) { strip.hidden = true; return; }
+    strip.hidden = false;
+
+    var total = make("a", "person-chip is-active");
+    total.href = "./";
+    total.setAttribute("data-internal", "");
+    total.setAttribute("aria-current", "page");
+    total.appendChild(make("span", "", "전체"));
+    total.appendChild(make("b", "", String(state.items.length)));
+    strip.appendChild(total);
+
+    state.people.forEach(function (p) {
+      var a = make("a", "person-chip");
+      a.href = shelfHref(p.name);
+      a.setAttribute("data-internal", "");
+      a.appendChild(make("span", "chip-avatar", avatarChar(p.name)));
+      a.appendChild(make("span", "", p.name));
+      a.appendChild(make("b", "", String(p.count)));
+      strip.appendChild(a);
+    });
+  }
+
+  function renderPlaza() {
+    var hasData = state.items !== null;
+    var items = state.items || [];
+    var isEmpty = hasData && items.length === 0;
+    var isError = state.error && !hasData;
+
+    el.plazaLoading.hidden = hasData;
+    if (!hasData) skeletonGrid(el.plazaLoading, 6);
+    el.plazaEmpty.hidden = !isEmpty;
+    el.plazaError.hidden = !isError;
+    el.plazaGrid.hidden = !hasData || isEmpty;
+    el.examples.hidden = !(isEmpty && !state.error);
+
+    renderPeopleStrip();
+
+    el.plazaGrid.textContent = "";
+    items.forEach(function (it) { el.plazaGrid.appendChild(makeBookCard(it, { showOwner: true })); });
+
+    if (isEmpty && !state.error) {
+      el.examplesGrid.textContent = "";
+      EXAMPLES.forEach(function (it) { el.examplesGrid.appendChild(makeBookCard(it, { showOwner: true })); });
+    }
+  }
+
+  function renderPeople() {
+    var hasData = state.items !== null;
+    var people = state.people || [];
+    var isEmpty = hasData && people.length === 0;
+    var isError = state.error && !hasData;
+
+    el.peopleLoading.hidden = hasData;
+    if (!hasData) skeletonGrid(el.peopleLoading, 4);
+    el.peopleEmpty.hidden = !isEmpty;
+    el.peopleError.hidden = !isError;
+    el.shelfList.hidden = !hasData || isEmpty;
+
+    el.shelfList.textContent = "";
+    people.forEach(function (p) {
+      var li = document.createElement("li");
+      var a = make("a", "shelf-card");
+      a.href = shelfHref(p.name);
+      a.setAttribute("data-internal", "");
+
+      var thumbs = make("span", "shelf-thumbs");
+      p.items.slice(0, 3).forEach(function (it) { thumbs.appendChild(makeMiniCover(it)); });
+      a.appendChild(thumbs);
+
+      var main = make("span", "shelf-main");
+      main.appendChild(make("span", "shelf-name", p.name));
+      var latest = fmtDate(p.items[0] ? p.items[0].iso : "");
+      main.appendChild(make("span", "shelf-meta", "책 " + p.count + "권" + (latest ? " · 최근 " + latest : "")));
+      var sample = p.items.slice(0, 3).map(function (it) { return "『" + it.title + "』"; }).join(", ");
+      main.appendChild(make("span", "shelf-sample", sample));
+      a.appendChild(main);
+      a.appendChild(make("span", "shelf-arrow", "→")).setAttribute("aria-hidden", "true");
+      li.appendChild(a);
+      el.shelfList.appendChild(li);
+    });
+  }
+
+  function renderShelf() {
+    var name = state.shelfName || "";
+    var hasData = state.items !== null;
+    var isError = state.error && !hasData;
+
+    el.shelfName.textContent = name || "서재";
+    el.shelfMeta.textContent = "";
+    el.shelfCta.href = formUrlFor(name);
+    el.shelfHead.hidden = false;
+
+    el.shelfLoading.hidden = hasData;
+    if (!hasData) skeletonGrid(el.shelfLoading, 4);
+    el.shelfError.hidden = !isError;
+    el.shelfNotFound.hidden = true;
+    el.shelfGrid.hidden = true;
+    el.shelfGrid.textContent = "";
+
+    if (!hasData) return;
+
+    var person = findPerson(state, name);
+    if (!person) {
+      el.shelfGrid.hidden = true;
+      el.shelfNotFound.hidden = false;
+      el.notFoundTitle.textContent = "‘" + name + "’ 서재는 아직 없어요";
+      el.notFoundCta.href = formUrlFor(name);
+      el.notFoundCta.setAttribute("aria-label", "‘" + name + "’ 이름으로 책 올리기");
+      return;
+    }
+
+    el.shelfName.textContent = person.name;
+    var latest = fmtDate(person.items[0] ? person.items[0].iso : "");
+    el.shelfMeta.textContent = "책 " + person.count + "권" + (latest ? " · 최근 올린 날 " + latest : "");
+    el.shelfCta.href = formUrlFor(person.name);
+
+    el.shelfGrid.hidden = false;
+    person.items.forEach(function (it) { el.shelfGrid.appendChild(makeBookCard(it, { showOwner: false })); });
+  }
+
+  function updateNav() {
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      var nav = a.getAttribute("data-nav");
+      if (nav === state.view || (state.view === "shelf" && nav === "people")) {
+        // 개인 서재는 '참여자'에 속한다
+        if (state.view === "shelf" && nav === "plaza") a.removeAttribute("aria-current");
+        else a.setAttribute("aria-current", "page");
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+    // 헤더·히어로 CTA: 서재에 있을 때는 그 이름으로 미리 채운 폼을 연다
+    var prefill = state.view === "shelf" ? state.shelfName : "";
+    var url = formUrlFor(prefill);
+    el.headerCta.href = url;
+    el.heroCta.href = url;
+    el.footCta.href = url;
+  }
+
+  function updateStatus() {
+    var body = document.body;
+    body.classList.remove("is-loading", "is-error");
+    var total = state.items ? state.items.length : 0;
+    var peopleN = state.people ? state.people.length : 0;
+    el.tabCntAll.textContent = String(total);
+    el.tabCntPeople.textContent = String(peopleN);
+
+    if (state.loading && !state.fetchedAt) {
+      el.statusText.textContent = "불러오는 중";
+      body.classList.add("is-loading");
+    } else if (state.error && !state.fetchedAt) {
+      el.statusText.textContent = "불러오지 못했어요";
+      body.classList.add("is-error");
+    } else if (state.error) {
+      el.statusText.textContent = "연결이 잠시 끊겼어요" + (state.fetchedAt ? " · " + fmtClock(state.fetchedAt) + " 기준" : "");
+      body.classList.add("is-error");
+    } else if (state.fetchedAt) {
+      el.statusText.textContent = fmtClock(state.fetchedAt) + " 기준 · 책 " + total + "권 · 서재 " + peopleN + "곳";
+    } else {
+      el.statusText.textContent = "불러오는 중";
+      body.classList.add("is-loading");
+    }
+  }
+
+  function renderView() {
+    updateNav();
+    updateStatus();
+    if (state.view === "plaza") renderPlaza();
+    else if (state.view === "people") renderPeople();
+    else renderShelf();
+  }
+
+  /* ===================== 라우팅 ===================== */
+
+  function viewIdFor(view) {
+    return view === "plaza" ? "viewPlaza" : view === "people" ? "viewPeople" : "viewShelf";
+  }
+
+  function handleRoute(scrollTop) {
+    var params = new URLSearchParams(location.search);
+    var name = (params.get("name") || "").trim();
+    state.view = name ? "shelf" : (location.hash === "#people" ? "people" : "plaza");
+    state.shelfName = name || null;
+
+    document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
+    $(viewIdFor(state.view)).hidden = false;
+
+    renderView();
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest ? ev.target.closest("a[data-internal]") : null;
+    if (!a) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+    ev.preventDefault();
+    var href = a.getAttribute("href");
+    if (location.pathname + location.search + location.hash === new URL(href, location.href).pathname + new URL(href, location.href).search + new URL(href, location.href).hash) {
+      handleRoute(true);
+      return;
+    }
+    history.pushState(null, "", href);
+    handleRoute(true);
+  });
+
+  window.addEventListener("popstate", function () { handleRoute(true); });
+
+  /* ===================== 책 상세 모달 ===================== */
+
+  var lastFocus = null;
+
+  function itemById(id) {
+    if (state.byId[id]) return state.byId[id];
+    for (var i = 0; i < EXAMPLES.length; i++) if (EXAMPLES[i].id === id) return EXAMPLES[i];
+    return null;
+  }
+
+  function openModal(item) {
+    lastFocus = document.activeElement;
+    el.modalTag.hidden = !item.example;
+    el.modalTitle.textContent = item.title;
+    el.modalAuthor.textContent = item.author || "";
+    el.modalAuthor.hidden = !item.author;
+
+    // 메타: 올린 사람 + 날짜 (예시는 안내 문구)
+    el.modalMeta.textContent = "";
+    if (item.example) {
+      el.modalMeta.appendChild(make("span", "", "예시 미리보기 — 실제로 올라온 글이 아닙니다."));
+    } else {
+      var owner = make("span", "modal-owner");
+      owner.appendChild(make("span", "owner-avatar", avatarChar(item.name)));
+      owner.appendChild(make("span", "", item.name));
+      el.modalMeta.appendChild(owner);
+      var d = fmtDate(item.iso);
+      if (d) el.modalMeta.appendChild(make("span", "", "· " + d + " 올림"));
+    }
+
+    el.modalCover.textContent = "";
+    el.modalCover.appendChild(buildCover(item));
+
+    el.modalReviewWrap.hidden = !item.review;
+    el.modalReview.textContent = item.review || "";
+
+    el.modalQuoteWrap.hidden = !item.quote;
+    el.modalQuote.textContent = item.quote || "";
+
+    if (item.example) {
+      el.modalShelfLink.hidden = true;
+    } else {
+      el.modalShelfLink.hidden = false;
+      el.modalShelfLink.href = shelfHref(item.name);
+      el.modalShelfLink.textContent = "‘" + item.name + "’ 서재 보기";
+      el.modalShelfLink.setAttribute("data-internal", "");
+    }
+
+    el.modal.hidden = false;
+    document.body.classList.add("modal-open");
+    el.modalClose.focus();
+  }
+
+  function closeModal() {
+    if (el.modal.hidden) return;
+    el.modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    // 책 카드 클릭 → 상세
+    var opener = ev.target.closest ? ev.target.closest(".book-cover-btn, .book-title-btn") : null;
+    if (opener) {
+      var card = opener.closest(".book[data-id]");
+      if (card) {
+        var it = itemById(card.getAttribute("data-id"));
+        if (it) { openModal(it); return; }
+      }
+    }
+    // 모달 닫기
+    if (ev.target.closest && ev.target.closest("[data-modal-close]")) { closeModal(); return; }
+    if (ev.target.closest && ev.target.closest("#modalClose")) { closeModal(); return; }
+    // 모달 안 '서재 보기' 링크
+    var link = ev.target.closest ? ev.target.closest("#modalShelfLink[data-internal]") : null;
+    if (link) {
+      // 아래의 내부 링크 처리(click 이벤트)가 이어서 라우팅한다 — 모달만 닫는다
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !el.modal.hidden) { closeModal(); return; }
+    if (ev.key === "Tab" && !el.modal.hidden) {
+      var focusables = el.modal.querySelectorAll("button, a[href]");
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ===================== 불러오기 ===================== */
+
+  function setRefreshBusy(busy) {
+    el.refreshBtn.disabled = busy;
+    el.refreshBtn.textContent = busy ? "불러오는 중…" : "새로고침";
+  }
+
+  function fetchNow(manual) {
+    if (state.loading) return;
+    state.loading = true;
+    if (manual) setRefreshBusy(true);
+    updateStatus();
+
+    fetchGvizJson()
+      .then(function (resp) {
+        var items = parseGviz(resp);
+        state.items = items;
+        state.people = groupPeople(items);
+        state.byId = {};
+        items.forEach(function (it) { state.byId[it.id] = it; });
+        state.fetchedAt = new Date();
+        state.lastFetch = Date.now();
+        state.error = false;
+      })
+      .catch(function () {
+        state.error = true;
+        if (state.items === null) state.items = null;
+      })
+      .then(function () {
+        state.loading = false;
+        setRefreshBusy(false);
+        renderView();
+      });
+  }
+
+  el.refreshBtn.addEventListener("click", function () { fetchNow(true); });
+  el.retryBtn.addEventListener("click", function () { fetchNow(true); });
+  el.peopleRetryBtn.addEventListener("click", function () { fetchNow(true); });
+  el.shelfRetryBtn.addEventListener("click", function () { fetchNow(true); });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && state.lastFetch && Date.now() - state.lastFetch > REFRESH_AFTER_MS) {
+      fetchNow(false);
+    }
+  });
+
+  /* ===================== 시작 ===================== */
+
+  function init() {
+    el.plazaLoading = $("plazaLoading");
+    el.plazaEmpty = $("plazaEmpty");
+    el.plazaError = $("plazaError");
+    el.plazaGrid = $("plazaGrid");
+    el.examples = $("examples");
+    el.examplesGrid = $("examplesGrid");
+    el.peopleStrip = $("peopleStrip");
+    el.peopleLoading = $("peopleLoading");
+    el.peopleEmpty = $("peopleEmpty");
+    el.peopleError = $("peopleError");
+    el.shelfList = $("shelfList");
+    el.shelfLoading = $("shelfLoading");
+    el.shelfError = $("shelfError");
+    el.shelfNotFound = $("shelfNotFound");
+    el.shelfGrid = $("shelfGrid");
+    el.shelfHead = $("shelfHead");
+    el.shelfName = $("shelfName");
+    el.shelfMeta = $("shelfMeta");
+    el.shelfCta = $("shelfCta");
+    el.notFoundTitle = $("notFoundTitle");
+    el.notFoundCta = $("notFoundCta");
+    el.statusText = $("statusText");
+    el.refreshBtn = $("refreshBtn");
+    el.retryBtn = $("retryBtn");
+    el.peopleRetryBtn = $("peopleRetryBtn");
+    el.shelfRetryBtn = $("shelfRetryBtn");
+    el.tabCntAll = $("tabCntAll");
+    el.tabCntPeople = $("tabCntPeople");
+    el.headerCta = $("headerCta");
+    el.heroCta = $("heroCta");
+    el.footCta = $("footCta");
+    el.modal = $("modal");
+    el.modalClose = $("modalClose");
+    el.modalTag = $("modalTag");
+    el.modalTitle = $("modalTitle");
+    el.modalAuthor = $("modalAuthor");
+    el.modalMeta = $("modalMeta");
+    el.modalCover = $("modalCover");
+    el.modalReviewWrap = $("modalReviewWrap");
+    el.modalReview = $("modalReview");
+    el.modalQuoteWrap = $("modalQuoteWrap");
+    el.modalQuote = $("modalQuote");
+    el.modalShelfLink = $("modalShelfLink");
+
+    skeletonGrid(el.plazaLoading, 6);
+    skeletonGrid(el.peopleLoading, 4);
+    skeletonGrid(el.shelfLoading, 4);
+
+    handleRoute(false);
+    fetchNow(false);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
