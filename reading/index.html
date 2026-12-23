@@ -159,15 +159,23 @@ button{font:inherit}
 .tabs a[aria-current="page"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,30,70,.14)}
 .tabs a[aria-current="page"] .cnt{color:var(--blue);opacity:1}
 .viewbar-right{display:flex;align-items:center;gap:8px;min-width:0}
-.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap;min-width:0;overflow:hidden}
+.status #statusText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .status .dot{width:8px;height:8px;border-radius:50%;background:#2FA36B;flex:none}
 body.is-loading .status .dot{background:#B7C3D3}
 body.is-error .status .dot{background:#D18A19}
-@media (max-width:520px){ .status .status-long{display:none;} }
+@media (max-width:560px){
+  .status .status-long{display:none;}
+  .tabs a{padding:0 10px;font-size:13.5px}
+  .viewbar-inner{gap:6px}
+}
 @media (min-width:760px){
   .tabs a{height:38px;padding:0 18px;font-size:14.5px}
   .status{font-size:12.5px}
 }
+/* 개인 서재로 들어가면 히어로를 접어 서재에 바로 집중한다 */
+body[data-view="shelf"] .hero{display:none}
+body[data-view="shelf"] .view{padding-top:22px}
 
 /* ---------- 뷰 공통 ---------- */
 main{padding-bottom:20px}
@@ -1159,6 +1167,10 @@ body.modal-open{overflow:hidden}
     el.footCta.href = url;
   }
 
+  function isNarrow() {
+    try { return window.matchMedia("(max-width: 620px)").matches; } catch (e) { return false; }
+  }
+
   function updateStatus() {
     var body = document.body;
     body.classList.remove("is-loading", "is-error");
@@ -1174,10 +1186,14 @@ body.modal-open{overflow:hidden}
       el.statusText.textContent = "불러오지 못했어요";
       body.classList.add("is-error");
     } else if (state.error) {
-      el.statusText.textContent = "연결이 잠시 끊겼어요" + (state.fetchedAt ? " · " + fmtClock(state.fetchedAt) + " 기준" : "");
+      var clockErr = state.fetchedAt ? fmtClock(state.fetchedAt) : "";
+      el.statusText.textContent = isNarrow() ? ("연결 끊김" + (clockErr ? " · " + clockErr : "")) : ("연결이 잠시 끊겼어요" + (clockErr ? " · " + clockErr + " 기준" : ""));
       body.classList.add("is-error");
     } else if (state.fetchedAt) {
-      el.statusText.textContent = fmtClock(state.fetchedAt) + " 기준 · 책 " + total + "권 · 서재 " + peopleN + "곳";
+      var clock = fmtClock(state.fetchedAt);
+      el.statusText.textContent = isNarrow()
+        ? (clock + " 기준")
+        : (clock + " 기준 · 책 " + total + "권 · 서재 " + peopleN + "곳");
     } else {
       el.statusText.textContent = "불러오는 중";
       body.classList.add("is-loading");
@@ -1206,6 +1222,7 @@ body.modal-open{overflow:hidden}
 
     document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
     $(viewIdFor(state.view)).hidden = false;
+    document.body.setAttribute("data-view", state.view);
 
     renderView();
     if (scrollTop) window.scrollTo(0, 0);
@@ -1360,6 +1377,8 @@ body.modal-open{overflow:hidden}
       fetchNow(false);
     }
   });
+
+  window.addEventListener("resize", function () { updateStatus(); });
 
   /* ===================== 시작 ===================== */
 
