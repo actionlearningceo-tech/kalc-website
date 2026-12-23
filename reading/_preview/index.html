@@ -1355,11 +1355,6 @@ body.modal-open{overflow:hidden}
       });
   }
 
-  el.refreshBtn.addEventListener("click", function () { fetchNow(true); });
-  el.retryBtn.addEventListener("click", function () { fetchNow(true); });
-  el.peopleRetryBtn.addEventListener("click", function () { fetchNow(true); });
-  el.shelfRetryBtn.addEventListener("click", function () { fetchNow(true); });
-
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible" && state.lastFetch && Date.now() - state.lastFetch > REFRESH_AFTER_MS) {
       fetchNow(false);
@@ -1412,6 +1407,11 @@ body.modal-open{overflow:hidden}
     el.modalQuoteWrap = $("modalQuoteWrap");
     el.modalQuote = $("modalQuote");
     el.modalShelfLink = $("modalShelfLink");
+
+    el.refreshBtn.addEventListener("click", function () { fetchNow(true); });
+    el.retryBtn.addEventListener("click", function () { fetchNow(true); });
+    el.peopleRetryBtn.addEventListener("click", function () { fetchNow(true); });
+    el.shelfRetryBtn.addEventListener("click", function () { fetchNow(true); });
 
     skeletonGrid(el.plazaLoading, 6);
     skeletonGrid(el.peopleLoading, 4);
