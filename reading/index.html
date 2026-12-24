@@ -118,9 +118,19 @@ button{font:inherit}
   line-height:1.26;letter-spacing:-0.035em;text-wrap:balance;
 }
 .hero h1 .hl{color:var(--blue)}
+/* 히어로 모토 — 제목 바로 아래 한 줄 */
+.hero-motto{
+  margin-top:12px;display:flex;align-items:flex-start;gap:10px;
+  font-size:clamp(15px,1.7vw,17.5px);font-weight:600;line-height:1.55;
+  color:var(--navy);letter-spacing:-0.015em;text-wrap:balance;
+}
+.hero-motto::before{content:"";flex:none;width:18px;height:2px;margin-top:.66em;border-radius:2px;background:var(--teal)}
 .lead{margin-top:14px;max-width:640px;font-size:15.5px;line-height:1.75;color:var(--text)}
+.hero-motto + .lead{margin-top:12px}
 @media (min-width:760px){ .lead{font-size:16.5px} }
 .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:none}
+/* 버튼 아래 한 줄 — 차분하고 따뜻한 톤 */
+.hero-belief{max-width:330px;font-size:13.5px;font-weight:600;line-height:1.6;color:#8A5A24;letter-spacing:-0.005em;text-wrap:balance}
 .hero-hint{font-size:12.5px;line-height:1.55;color:var(--muted);max-width:330px}
 
 .btn-primary{
@@ -436,10 +446,12 @@ body.modal-open{overflow:hidden}
       <div class="hero-copy">
         <p class="kicker">한국액션러닝센터 · 독심클럽</p>
         <h1 id="heroTitle">한 사람의 서재가 모여, <span class="hl">모두의 책장</span>이 됩니다.</h1>
+        <p class="hero-motto">남기는 책 읽기가 아니라 즐기는 독서를 향하여</p>
         <p class="lead">책 한 권을 읽고 들려주고 싶은 이야기와 문장을 남깁니다. 올린 책은 내 서재에 꽂히고, 모두의 책장에 함께 걸립니다. 로그인 없이 누구나 올릴 수 있습니다.</p>
       </div>
       <div class="hero-actions">
         <a class="btn-primary" id="heroCta" href="./write/">책 올리기 <span aria-hidden="true">→</span></a>
+        <p class="hero-belief">스치듯 만난 세상이 모여 우주임을 믿으며</p>
         <p class="hero-hint">표지 사진은 교보문고에서 책을 찾아 표지 이미지 주소를 붙여넣거나 비워 두세요. 비워 두면 제목과 지은이로 기본 표지를 만들어 겁니다.</p>
       </div>
     </div>

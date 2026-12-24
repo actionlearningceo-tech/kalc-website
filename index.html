@@ -471,6 +471,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .hero a:focus-visible,.contact a:focus-visible,.site-footer a:focus-visible,.fab:focus-visible{outline-color:#A9C7F0}
 
 /* ---------- responsive ---------- */
+@media (min-width:1081px) and (max-width:1200px){
+  .nav{gap:20px}
+}
 @media (max-width:1080px){
   .wrap,.header-inner{width:calc(100% - 56px)}
   .nav{gap:14px}
@@ -487,6 +490,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .footer-top{grid-template-columns:1.4fr 1fr 1fr;row-gap:28px}
   .footer-top .f-brand{grid-column:1 / -1}
   .fab{display:none}
+}
+@media (max-width:940px){
+  /* 독심클럽 메뉴가 더해져 861~940px 구간에서 한 줄이 넘치므로 이 구간부터 햄버거 메뉴로 접는다 */
+  :root{--header-h:68px}
+  .nav,.header-cta.desktop{display:none}
+  .nav-toggle{display:inline-flex}
 }
 @media (max-width:860px){
   :root{--header-h:68px}
@@ -560,6 +569,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <a href="#about">기관 소개</a>
       <a href="#history">출강 이력</a>
       <a href="#media">영상 · 인터뷰</a>
+      <a href="/reading/">독심클럽</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="header-cta desktop" href="#contact">교육 문의 <span aria-hidden="true">→</span></a>
@@ -574,6 +584,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <a href="#about">기관 소개</a>
   <a href="#history">출강 이력</a>
   <a href="#media">영상 · 인터뷰</a>
+  <a href="/reading/">독심클럽</a>
   <a href="#faq">FAQ</a>
   <a class="header-cta" href="#contact">교육 문의 <span aria-hidden="true">→</span></a>
 </div>
@@ -1155,6 +1166,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
       <div class="f-col">
         <h4>채널</h4>
+        <a href="/reading/">독심클럽</a>
         <a href="https://blog.naver.com/peace0122" target="_blank" rel="noopener">네이버 블로그</a>
         <a href="https://www.instagram.com/enoughsentence/" target="_blank" rel="noopener">인스타그램 @enoughsentence</a>
       </div>
