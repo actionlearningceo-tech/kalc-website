@@ -1,10 +1,10 @@
-# 한국액션러닝센터 독서 클럽 — 광장 · 참여자 서재 · 개인 서재 · 글쓰기 보드
+# 한국액션러닝센터 독심클럽 — 모두의 책장 · 참여자 서재 · 개인 서재 · 글쓰기 보드
 
-`kalc-website` 저장소(kalc.kr)의 하위 폴더 `reading/`으로 배포한 **독서 클럽**입니다.
+`kalc-website` 저장소(kalc.kr)의 하위 폴더 `reading/`으로 배포한 **독심클럽**입니다.
 기존 `kalc.kr` 홈페이지(`index.html`·메뉴·`sitemap.xml`·`llms.txt`)와 `pyeongtaek-cheer-board/`는 건드리지 않았습니다.
 이 페이지는 `noindex`이며 사이트맵에 넣지 않았습니다(비공개 링크 상태).
 
-- 광장·서재: **https://kalc.kr/reading/** (`reading/index.html`)
+- 모두의 책장·서재: **https://kalc.kr/reading/** (`reading/index.html`)
 - 글쓰기 보드: **https://kalc.kr/reading/write/** (`reading/write/index.html`)
 - 원본 구글폼(백업·직접 응답용): https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform
 - 파일: `reading/index.html`, `reading/write/index.html` 두 개로 끝(빌드·서버 없음). 글꼴 Pretendard(jsDelivr CDN).
@@ -13,7 +13,7 @@
 
 | 보기 | 주소 | 내용 |
 | --- | --- | --- |
-| **광장** (기본) | `/reading/` | 모든 사람이 올린 책을 표지 카드로 한 번에. 표지 밑에 올린 사람 이름(누르면 그 서재로). 위쪽 칩으로 사람별로 걸러 볼 수 있음 |
+| **모두의 책장** (기본) | `/reading/` | 모든 사람이 올린 책을 표지 카드로 한 번에. 표지 밑에 올린 사람 이름(누르면 그 서재로). 위쪽 칩으로 사람별로 걸러 볼 수 있음 |
 | **참여자 서재** | `/reading/#people` | 참여자 이름 목록(이름·책 권수·최근 날짜·작은 표지). 이름을 누르면 개인 서재로 |
 | **개인 서재** | `/reading/?name=김주현` | 그 사람이 올린 책과 글 모아 보기. "이 서재에 책 올리기"는 이름을 미리 채운 글쓰기 보드(`/reading/write/?name=김주현`)를 연다 |
 | **글쓰기 보드** | `/reading/write/` | 이름·책 제목·지은이·표지 사진 주소·들려주고 싶은 이야기·들려주고 싶은 문장을 넓은 네모 칸에 써서 올린다. `?name=`으로 이름 미리 채움 |
@@ -21,13 +21,13 @@
 - 책 카드를 누르면 상세(모달): 큰 표지·제목·지은이·올린 사람·날짜·**들려주고 싶은 이야기**·**들려주고 싶은 문장**.
 - 표지가 없으면 제목·지은이로 만든 **기본 표지**(네이비·블루·틸 계열 6가지 무드)가 걸린다. 이미지 주소가 깨져도 기본 표지로 떨어진다.
 - 응답이 0건이면 "아직 첫 책이 없어요" 안내 + **예시 미리보기 3장**(카드와 모달에 '예시' 표시, `index.html`의 `EXAMPLES` 배열에만 있고 시트에는 저장되지 않음).
-- 광장·서재의 모든 CTA(`글 올리기`, `책 올리기`, `첫 책 올리기`, `이 서재에 책 올리기`, `이 이름으로 책 올리기`)는 같은 탭에서 `./write/`로 이동한다(개인 서재에서는 `./write/?name=이름`).
+- 모두의 책장·서재의 모든 CTA(`글 올리기`, `책 올리기`, `첫 책 올리기`, `이 서재에 책 올리기`, `이 이름으로 책 올리기`)는 같은 탭에서 `./write/`로 이동한다(개인 서재에서는 `./write/?name=이름`).
 
 ## 데이터 흐름
 
 1. 참여자가 **글쓰기 보드**(`/reading/write/`)에서 올린다. 보드의 `<form>`은 숨김 `iframe`을 대상으로
    구글폼 `formResponse`에 `entry.*` 필드를 그대로 `POST`한다(로그인 없음, CORS 없음, 별도 서버 없음).
-   - 폼 이름 `독서 클럽 · 책 올리기`, formId `1MgT95f_NIya2w_qRYoPzBhAUXEnjGt0EeVVsoByc7fU`
+   - 폼 이름 `독심클럽 · 책 올리기`, formId `1MgT95f_NIya2w_qRYoPzBhAUXEnjGt0EeVVsoByc7fU`
    - 응답 링크 https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform
    - 제출 주소 https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/formResponse
    - 문항(순서대로)과 entry 번호 (**문항 제목을 바꿔도 entry 번호는 그대로**):
@@ -44,9 +44,9 @@
    - 5·6번의 예전 제목은 `소감·리뷰`, `기억하고 싶은 문장 (선택)`이었다. `parseGviz()`의 라벨 탐색이
      두 이름 모두를 찾는다(`이야기`/`소감`/`리뷰`, `문장`).
    - 글쓰기 보드의 표지 미리보기는 `coverUrl()` 규칙(알라딘 `cover150→cover500`, 드라이브 링크→썸네일, `http→https`)을
-     광장 페이지와 똑같이 쓴다. 표지 주소 입력칸 옆 **교보문고 책 검색 바로가기**는
+     모두의 책장 페이지와 똑같이 쓴다. 표지 주소 입력칸 옆 **교보문고 책 검색 바로가기**는
      `https://search.kyobobook.co.kr/search?keyword=책제목`(책 제목을 입력하면 그 제목으로, 비어 있으면 `https://search.kyobobook.co.kr/`).
-2. 응답은 연결된 스프레드시트 **`독서 클럽 · 책 올리기(응답)`** (`1bQFNgMXEcxqMuO43B_MXQOIkQk_2K34SWfsjbqtHVuA`)의 `설문지 응답 시트1`에 한 줄씩 쌓인다.
+2. 응답은 연결된 스프레드시트 **`독심클럽 · 책 올리기(응답)`** (`1bQFNgMXEcxqMuO43B_MXQOIkQk_2K34SWfsjbqtHVuA`)의 `설문지 응답 시트1`에 한 줄씩 쌓인다.
    - 머리글(1행): `타임스탬프 | 이름 (서재 이름) | 책 제목 | 지은이 | 표지 사진 주소 (선택) | 들려주고 싶은 이야기 | 들려주고 싶은 문장 (선택)`
    - 시트는 구글폼이 만든 `Form_Responses` 테이블(머리글 1행 + 데이터 행)이다. 응답은 테이블의 다음 빈 행에 쌓인다.
 3. `reading/index.html`은 이 시트를 **gviz JSONP**로 읽는다(시트는 "링크가 있는 모든 사용자 → 뷰어"로 공유).
