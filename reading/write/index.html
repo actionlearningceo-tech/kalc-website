@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>책 올리기 | 독서 클럽 | 한국액션러닝센터</title>
+<meta name="description" content="한국액션러닝센터 독서 클럽 — 읽은 책 한 권을 광장과 내 서재에 올리는 글쓰기 보드.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#00316B">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+/* ============================================================
+   한국액션러닝센터 독서 클럽 — 책 올리기 (글쓰기 보드)
+   · 색: 로고 컬러 네이비 #00316B · 액션블루 #0058A7 · 틸 #0086B1
+   · 글꼴: Pretendard
+   · 제출: 구글폼 '독서 클럽 · 책 올리기'의 formResponse 로 entry.* 를 POST
+           (숨김 iframe 대상 — CORS 없이, 로그인 없이, 서버 없음)
+   ============================================================ */
+:root{
+  --navy:#00316B;
+  --navy-deep:#001E45;
+  --blue:#0058A7;
+  --blue-hover:#00447F;
+  --blue-100:#E7F0FA;
+  --teal:#0086B1;
+  --ink:#0B1B30;
+  --text:#3C4B60;
+  --muted:#66768A;
+  --line:#E1E8F2;
+  --line-soft:#EEF3F9;
+  --bg:#FFFFFF;
+  --bg-soft:#F5F9FD;
+  --field-line:#C9D5E5;
+  --error:#C0392B;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+  --serif:'Nanum Myeongjo','Noto Serif KR','Noto Serif CJK KR','AppleMyungjo',Batang,Georgia,'Times New Roman',serif;
+  --header-h:60px;
+  --wrap:860px;
+}
+@media (min-width:760px){ :root{ --header-h:72px; } }
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg-soft);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.72;font-weight:400;
+  letter-spacing:-0.008em;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure{margin:0}
+button{font:inherit}
+::selection{background:rgba(0,88,167,.16)}
+[hidden]{display:none !important}
+.wrap{width:min(var(--wrap),100% - 36px);margin-inline:auto}
+@media (min-width:760px){ .wrap{width:min(var(--wrap),100% - 64px);} }
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- 헤더 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);
+  backdrop-filter:saturate(150%) blur(12px);-webkit-backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  width:min(1180px,100% - 36px);margin-inline:auto;height:var(--header-h);
+  display:flex;align-items:center;gap:14px;
+}
+@media (min-width:760px){ .header-inner{width:min(1180px,100% - 80px);gap:28px;} }
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:5px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(145deg,#0058A7,#00316B);color:#fff;
+  font-size:16px;font-weight:800;letter-spacing:-.02em;
+}
+.brand-text{display:flex;flex-direction:column;gap:1px;line-height:1.15;min-width:0}
+.brand-name{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;white-space:nowrap}
+.brand-sub{font-size:11px;font-weight:600;color:var(--teal);letter-spacing:.02em;white-space:nowrap}
+.top-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.top-nav a{
+  display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:6px;
+  font-size:14.5px;font-weight:600;color:var(--text);white-space:nowrap;
+  transition:color .16s ease,background-color .16s ease;
+}
+.top-nav a:hover{color:var(--navy);background:var(--bg-soft)}
+.back-cta{
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;flex:none;
+  border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:5px;
+  font-size:13.5px;font-weight:700;white-space:nowrap;
+  transition:border-color .18s ease,background-color .18s ease;
+}
+.back-cta:hover{border-color:var(--blue);background:var(--bg-soft)}
+@media (min-width:760px){
+  .brand-mark{width:38px;height:38px;font-size:17px}
+  .brand-name{font-size:16.5px}
+  .brand-sub{font-size:11.5px}
+  .top-nav{gap:10px}
+  .top-nav a{padding:0 16px;font-size:15px}
+  .back-cta{height:44px;padding:0 20px;font-size:14.5px}
+}
+@media (max-width:620px){
+  .top-nav{display:none}
+  .back-cta{margin-left:auto}
+}
+
+/* ---------- 히어로 ---------- */
+.hero{
+  padding:30px 0 26px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#F6FAFE 0%,#F5F9FD 100%);
+}
+@media (min-width:760px){ .hero{padding:46px 0 34px;} }
+.hero-inner{display:flex;flex-direction:column;gap:10px}
+.kicker{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.02em}
+.hero h1{
+  font-size:clamp(26px,4.8vw,40px);font-weight:800;color:var(--ink);
+  line-height:1.26;letter-spacing:-0.035em;text-wrap:balance;
+}
+.hero h1 .hl{color:var(--blue)}
+.hero .lead{max-width:640px;font-size:15px;line-height:1.72;color:var(--text)}
+@media (min-width:760px){ .hero .lead{font-size:16px} }
+.hero-back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue);margin-bottom:2px}
+.hero-back:hover{text-decoration:underline}
+
+/* ---------- 글쓰기 보드 카드 ---------- */
+main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
+@media (min-width:760px){ main{padding:36px 0 60px} }
+.paper{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:22px 18px 24px;
+  box-shadow:0 26px 50px -40px rgba(0,49,107,.35),0 1px 0 rgba(0,32,72,.03);
+}
+@media (min-width:760px){ .paper{padding:36px 38px 36px;} }
+
+.field{padding:0 0 26px;margin:0 0 26px;border-bottom:1px solid var(--line-soft)}
+.field:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.field-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.field-label{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+@media (min-width:760px){ .field-label{font-size:16.5px} }
+.req{color:var(--blue);font-weight:700;font-size:13px}
+.opt{color:var(--muted);font-weight:600;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;line-height:1.5}
+.field-guide{margin-top:5px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.field-guide .em{color:var(--text);font-weight:600}
+
+.input{
+  display:block;width:100%;height:50px;margin-top:10px;padding:0 14px;
+  border:1px solid var(--field-line);border-radius:8px;background:#fff;color:var(--ink);
+  font-family:inherit;font-size:16px;font-weight:500;letter-spacing:-0.01em;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.input::placeholder{color:#9AA8BA;font-weight:400}
+.input:hover{border-color:#AFC0D6}
+.input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,88,167,.13)}
+.input.is-invalid{border-color:var(--error);box-shadow:0 0 0 3px rgba(192,57,43,.10)}
+.input-row{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:640px){
+  .input-row{grid-template-columns:1fr 1fr;gap:0 16px}
+  .input-row .field{margin:0}
+}
+.field-error{margin-top:6px;font-size:13px;font-weight:600;color:var(--error)}
+
+/* ---------- 표지 ---------- */
+.cover-top{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+@media (min-width:760px){ .cover-top{flex-direction:row;align-items:center} }
+.cover-top .input{margin-top:0;flex:1 1 auto;min-width:0}
+.kyobo-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+  height:50px;padding:0 16px;border-radius:8px;border:1px solid var(--blue);
+  background:var(--blue-100);color:var(--navy);font-size:14px;font-weight:700;white-space:nowrap;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.kyobo-btn:hover{background:#D9E8F8;border-color:var(--blue-hover)}
+@media (max-width:759px){ .kyobo-btn{height:44px} }
+.copy-guide{
+  margin-top:10px;padding:11px 14px;border-radius:8px;background:var(--bg-soft);
+  border:1px solid var(--line-soft);font-size:13px;line-height:1.7;color:var(--text);
+}
+.copy-guide b{color:var(--navy);font-weight:700}
+.copy-guide .sep{color:#B5C2D3;padding:0 4px}
+.cover-live{display:flex;align-items:flex-start;gap:16px;margin-top:14px}
+.cover-preview{width:112px;flex:none}
+@media (min-width:760px){ .cover-preview{width:132px} }
+.cover{
+  position:relative;width:100%;aspect-ratio:2/3;border-radius:6px;overflow:hidden;
+  background:#EAF0F7;border:1px solid var(--line);
+  box-shadow:0 16px 26px -22px rgba(0,32,72,.55),0 1px 0 rgba(0,32,72,.06);
+}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;z-index:1}
+.cover .cover-fallback{z-index:0}
+.cover.has-img .cover-fallback{visibility:hidden}
+.cover-fallback{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding:9px 9px 9px 12px;color:#fff;text-align:left;
+  border-left:4px solid rgba(255,255,255,.24);
+}
+.cf-mark{font-size:8px;font-weight:700;letter-spacing:.16em;opacity:.78;white-space:nowrap}
+.cf-title{
+  font-family:var(--serif);font-weight:700;line-height:1.34;letter-spacing:-0.01em;font-size:15px;
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;
+}
+.cf-title.len-s{font-size:17px}
+.cf-title.len-l{font-size:13px}
+.cf-author{font-size:9.5px;font-weight:500;line-height:1.4;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tone-1{background:linear-gradient(155deg,#00316B 0%,#0058A7 100%)}
+.tone-2{background:linear-gradient(155deg,#00566F 0%,#0086B1 100%)}
+.tone-3{background:linear-gradient(155deg,#12233F 0%,#2D4B74 100%)}
+.tone-4{background:linear-gradient(155deg,#00447F 0%,#0086B1 100%)}
+.tone-5{background:linear-gradient(155deg,#1B2C62 0%,#3E60A8 100%)}
+.tone-6{background:linear-gradient(155deg,#0C3B5E 0%,#21708F 100%)}
+.cover-note{min-width:0;padding-top:4px;display:flex;flex-direction:column;gap:4px}
+.cover-note .ct{font-size:12.5px;font-weight:700;color:var(--teal);letter-spacing:.06em}
+.cover-status{font-size:13.5px;line-height:1.65;color:var(--text)}
+.cover-status.is-error{color:#B5531A}
+.cover-status.is-ok{color:var(--blue);font-weight:600}
+
+/* ---------- 글쓰기 보드 (큰 네모 칸) ---------- */
+.board-wrap{position:relative;margin-top:10px}
+.board{
+  display:block;width:100%;min-height:280px;padding:16px 16px 34px;
+  border:1px solid var(--field-line);border-radius:12px;background:#fff;color:var(--ink);
+  font-family:inherit;font-size:16.5px;line-height:1.9;font-weight:400;letter-spacing:-0.006em;
+  resize:vertical;overflow:auto;max-height:78vh;
+  box-shadow:inset 0 1px 3px rgba(11,27,48,.05);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.board::placeholder{color:#9AA8BA}
+.board:hover{border-color:#AFC0D6}
+.board:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,88,167,.13),inset 0 1px 3px rgba(11,27,48,.04)}
+.board.is-invalid{border-color:var(--error);box-shadow:0 0 0 3px rgba(192,57,43,.10)}
+.board-sm{min-height:170px}
+@media (min-width:760px){
+  .board{min-height:300px;padding:20px 20px 36px;font-size:17px}
+  .board-sm{min-height:170px}
+}
+.board-count{
+  position:absolute;right:14px;bottom:10px;font-size:12px;font-weight:600;color:var(--muted);
+  font-variant-numeric:tabular-nums;pointer-events:none;background:#fff;padding:0 4px;border-radius:4px;
+}
+.board-handle{position:absolute;right:8px;bottom:8px;width:14px;height:14px;pointer-events:none;opacity:.35;
+  background:linear-gradient(135deg,transparent 45%,#9AA8BA 45%,#9AA8BA 55%,transparent 55%,transparent 78%,#9AA8BA 78%,#9AA8BA 88%,transparent 88%);border-radius:2px}
+
+/* ---------- 제출 ---------- */
+.submit-row{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+@media (min-width:640px){ .submit-row{flex-direction:row;align-items:center;justify-content:space-between} }
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;
+  border:0;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer;
+  font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  transition:background .16s ease,transform .16s ease,opacity .16s ease;
+}
+.btn-primary:hover{background:var(--blue-hover);transform:translateY(-1px)}
+.btn-primary[disabled]{opacity:.62;cursor:default;transform:none}
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 18px;
+  border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer;
+  font-size:14.5px;font-weight:600;white-space:nowrap;transition:border-color .16s ease,background-color .16s ease;
+}
+.btn-outline:hover{border-color:var(--blue);background:var(--bg-soft)}
+.back-text{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue);white-space:nowrap}
+.back-text:hover{text-decoration:underline}
+.form-note{margin-top:14px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.form-error{
+  margin-top:18px;padding:12px 14px;border-radius:8px;background:#FDF3EC;border:1px solid #F3D6C2;
+  font-size:13.5px;font-weight:600;line-height:1.6;color:#9C4A17;
+}
+
+/* ---------- 완료 화면 ---------- */
+.done{padding:18px 4px 8px;text-align:center}
+@media (min-width:760px){ .done{padding:26px 10px 14px} }
+.done-mark{
+  width:64px;height:64px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+  background:linear-gradient(145deg,#0086B1,#0058A7);color:#fff;font-size:30px;font-weight:800;
+  box-shadow:0 18px 34px -20px rgba(0,49,107,.6);
+}
+.done h2{margin-top:18px;font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;line-height:1.32;text-wrap:balance}
+@media (min-width:760px){ .done h2{font-size:30px} }
+.done-sub{margin:12px auto 0;max-width:480px;font-size:14.5px;line-height:1.75;color:var(--text)}
+.done-book{margin:22px auto 0;max-width:460px;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft)}
+.done-book .cover-preview{width:56px}
+.done-book .cf-title{font-size:11px}
+.done-book .cf-author{font-size:7.5px}
+.done-book .cf-mark{font-size:6px}
+.done-book-meta{min-width:0}
+.done-book-title{font-size:16px;font-weight:700;color:var(--ink);line-height:1.4}
+.done-book-author{font-size:13px;color:var(--muted)}
+.done-book-owner{margin-top:4px;font-size:12.5px;color:var(--blue);font-weight:600}
+.done-actions{margin-top:24px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.done-links{margin-top:14px;font-size:13px;color:var(--muted)}
+.done-links a{color:var(--blue);font-weight:600}
+.done-links a:hover{text-decoration:underline}
+
+/* ---------- 바닥글 ---------- */
+.site-foot{border-top:1px solid var(--line);background:#fff;padding:24px 0 calc(32px + env(safe-area-inset-bottom))}
+.foot-inner{display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot-links a{color:var(--blue);font-weight:600}
+.foot-links a:hover{text-decoration:underline}
+@media (min-width:760px){ .foot-inner{flex-direction:row;align-items:center;justify-content:space-between} }
+.site-foot .wrap{width:min(1180px,100% - 36px)}
+@media (min-width:760px){ .site-foot .wrap{width:min(1180px,100% - 80px)} }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="독서 클럽 광장으로">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-text">
+        <span class="brand-name">한국액션러닝센터</span>
+        <span class="brand-sub">독서 클럽 · 책 올리기</span>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="독서 클럽 메뉴">
+      <a href="../">광장</a>
+      <a href="../#people">참여자 서재</a>
+    </nav>
+    <a class="back-cta" href="../">← 광장으로 돌아가기</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <a class="hero-back" href="../">← 독서 클럽으로 돌아가기</a>
+      <p class="kicker">한국액션러닝센터 · 독서 클럽</p>
+      <h1 id="heroTitle">읽은 책 한 권을, <span class="hl">광장</span>에 올려 주세요.</h1>
+      <p class="lead">책 제목과 지은이, 들려주고 싶은 이야기와 문장을 적어 주세요. 올린 책은 내 서재에 꽂히고 모두의 광장에 함께 걸립니다. 로그인 없이 누구나 올릴 수 있습니다.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- ============ 글쓰기 보드 (입력) ============ -->
+    <section class="paper" id="writePanel" aria-label="책 올리기 글쓰기 보드">
+      <form id="writeForm" action="https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/formResponse" method="POST" target="respSink" accept-charset="UTF-8" novalidate>
+        <!-- 숨김 iframe: 구글폼 응답 페이지가 여기로 열려 CORS 없이 제출된다 -->
+        <iframe name="respSink" id="respSink" title="제출 응답" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px;border:0"></iframe>
+
+        <!-- 1. 이름 -->
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="fName">이름 <span class="req" aria-hidden="true">(서재 이름)</span></label>
+            <span class="req" aria-hidden="true">*</span>
+          </div>
+          <p class="field-guide" id="fNameGuide">서재에 보일 이름입니다. 예: 김주현</p>
+          <input class="input" id="fName" name="entry.1203333667" type="text" autocomplete="name" maxlength="40" placeholder="이름 (서재 이름)" aria-describedby="fNameGuide fNameErr" required>
+          <p class="field-error" id="fNameErr" role="alert" hidden></p>
+        </div>
+
+        <!-- 2·3. 책 제목 · 지은이 -->
+        <div class="input-row">
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="fTitle">책 제목</label>
+              <span class="req" aria-hidden="true">*</span>
+            </div>
+            <input class="input" id="fTitle" name="entry.2132646534" type="text" maxlength="120" placeholder="예: 듣기의 기술" aria-describedby="fTitleErr" required>
+            <p class="field-error" id="fTitleErr" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="fAuthor">지은이</label>
+              <span class="req" aria-hidden="true">*</span>
+            </div>
+            <input class="input" id="fAuthor" name="entry.1091783603" type="text" maxlength="120" placeholder="예: 에리히 프롬 · 김석 옮김" aria-describedby="fAuthorErr" required>
+            <p class="field-error" id="fAuthorErr" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <!-- 4. 표지 사진 주소 -->
+        <div class="field" style="margin-top:26px">
+          <div class="field-head">
+            <label class="field-label" for="fCover">표지 사진 주소</label>
+            <span class="opt">선택</span>
+          </div>
+          <p class="field-guide"><span class="em">책 표지 링크를 복사해서 올리세요.</span> 교보문고에서 책을 찾아 표지 주소를 복사한 뒤 아래에 붙여넣으면 표지가 바로 보여요.</p>
+          <div class="cover-top">
+            <input class="input" id="fCover" name="entry.1997370032" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://... (표지 이미지 주소)" aria-describedby="copyGuide coverStatus">
+            <a class="kyobo-btn" id="kyoboLink" href="https://search.kyobobook.co.kr/" target="_blank" rel="noopener">교보문고 책 검색 바로가기 <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="copy-guide" id="copyGuide">
+            <b>복사 방법</b><span class="sep">·</span>PC: 표지 우클릭 → ‘이미지 주소 복사’ <span class="sep">/</span> 폰: 표지 길게 누르기 → ‘이미지 주소 복사’
+            <br>비워 두면 제목과 지은이로 기본 표지를 만듭니다.
+          </p>
+          <div class="cover-live">
+            <figure class="cover-preview" id="coverPreview" aria-label="표지 미리보기"></figure>
+            <div class="cover-note">
+              <span class="ct">표지 미리보기</span>
+              <p class="cover-status" id="coverStatus" aria-live="polite">주소를 붙여넣으면 여기에 표지가 보여요.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 들려주고 싶은 이야기 -->
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="fStory">들려주고 싶은 이야기</label>
+            <span class="req" aria-hidden="true">*</span>
+          </div>
+          <p class="field-guide" id="fStoryGuide">이 책을 읽으며 스친 생각이나 나누고 싶은 이야기를 편하게 적어 주세요.</p>
+          <div class="board-wrap">
+            <textarea class="board" id="fStory" name="entry.1950400442" placeholder="이 책을 읽으며 떠오른 생각을 편하게 적어 주세요." aria-describedby="fStoryGuide fStoryErr" required></textarea>
+            <span class="board-count" id="storyCount" aria-hidden="true">0자</span>
+          </div>
+          <p class="field-error" id="fStoryErr" role="alert" hidden></p>
+        </div>
+
+        <!-- 6. 들려주고 싶은 문장 -->
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="fQuote">들려주고 싶은 문장</label>
+            <span class="opt">선택</span>
+          </div>
+          <p class="field-guide" id="fQuoteGuide">책 속에서 오래 남은 문장을 그대로 옮겨 적어 주세요. (쪽수도 함께 적으면 좋아요)</p>
+          <div class="board-wrap">
+            <textarea class="board board-sm" id="fQuote" name="entry.1086784836" placeholder="책 속에서 오래 남은 문장을 그대로 옮겨 적어 주세요. (쪽수도 함께 적으면 좋아요)" aria-describedby="fQuoteGuide"></textarea>
+            <span class="board-count" id="quoteCount" aria-hidden="true">0자</span>
+          </div>
+        </div>
+
+        <div class="form-error" id="formError" role="alert" hidden></div>
+
+        <div class="submit-row">
+          <button class="btn-primary" id="submitBtn" type="submit">광장과 서재에 올리기 <span aria-hidden="true">→</span></button>
+          <a class="back-text" href="../">← 독서 클럽으로 돌아가기</a>
+        </div>
+        <p class="form-note">올린 글은 응답 시트에 저장되어 광장과 서재에 바로 보입니다. 이름은 사람마다 하나로 이어지니 같은 이름으로 올려 주세요.</p>
+      </form>
+    </section>
+
+    <!-- ============ 완료 화면 ============ -->
+    <section class="paper" id="donePanel" aria-labelledby="doneTitle" hidden>
+      <div class="done">
+        <div class="done-mark" aria-hidden="true">✓</div>
+        <h2 id="doneTitle">광장과 서재에 책을 올렸어요!</h2>
+        <p class="done-sub">잠시 뒤 광장과 내 서재에 책이 걸립니다.<br>광장으로 돌아가 새로고침해 보세요.</p>
+        <div class="done-book" id="doneBook" hidden>
+          <figure class="cover-preview" id="doneCover"></figure>
+          <div class="done-book-meta">
+            <p class="done-book-title" id="doneTitleText"></p>
+            <p class="done-book-author" id="doneAuthorText"></p>
+            <p class="done-book-owner" id="doneOwnerText"></p>
+          </div>
+        </div>
+        <div class="done-actions">
+          <a class="btn-primary" id="donePlazaLink" href="../">광장으로 돌아가기 <span aria-hidden="true">→</span></a>
+          <button class="btn-outline" id="moreBtn" type="button">다른 책 더 올리기</button>
+        </div>
+        <p class="done-links" id="doneLinks" hidden></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>한국액션러닝센터 독서 클럽 · 올린 책은 응답 시트에 저장되어 광장과 서재에 바로 보입니다.</p>
+    <div class="foot-links">
+      <a href="../">← 독서 클럽 광장으로 돌아가기</a>
+      <a href="../#people">참여자 서재</a>
+      <a href="https://kalc.kr/" target="_blank" rel="noopener">한국액션러닝센터 홈페이지 →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===================== 설정 ===================== */
+  // 구글폼 '독서 클럽 · 책 올리기' — 문항별 entry 번호는 폼 원본(viewform)의 문항 순서와 1:1
+  var FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/formResponse";
+  var KYOBO_SEARCH = "https://search.kyobobook.co.kr/search?keyword=";
+  var KYOBO_HOME = "https://search.kyobobook.co.kr/";
+  var SUBMIT_TIMEOUT_MS = 25000;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {};
+  var state = { submitting: false, timer: null, done: false };
+
+  /* ===================== 작은 도우미 ===================== */
+  function cleanText(v) {
+    return String(v == null ? "" : v).replace(/\r\n?/g, "\n").trim();
+  }
+  function hashString(s) {
+    var h = 0, i;
+    s = String(s || "");
+    for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+  function toneFor(title, author) { return "tone-" + (hashString((title || "") + "|" + (author || "")) % 6 + 1); }
+  function lenClass(title) {
+    var n = String(title || "").length;
+    if (n <= 10) return "len-s";
+    if (n > 20) return "len-l";
+    return "";
+  }
+
+  // 표지 사진 주소 정리(광장 페이지와 같은 규칙):
+  //  · 글 안에 섞여 있어도 첫 http(s) 주소를 꺼낸다 · http → https
+  //  · 알라딘 작은 썸네일(cover150 등) → 큰 표지(cover500)
+  //  · 구글 드라이브 파일 링크 → 썸네일 주소
+  function coverUrl(raw) {
+    var s = cleanText(raw);
+    if (!s) return "";
+    var u = null;
+    var m = s.match(/(https?:\/\/[^\s<>"']+)/i);
+    if (m) u = m[1];
+    else { m = s.match(/\/\/(?:image\.)?[^\s<>"']+/); if (m) u = "https:" + m[0]; }
+    if (!u) return "";
+    u = u.replace(/^http:\/\//i, "https://");
+    u = u.replace(/^(https:\/\/image\.aladin\.co\.kr\/.*\/)cover\d+(\/.*)$/i, "$1cover500$2");
+    if (/^https:\/\/drive\.google\.com\//i.test(u)) {
+      var dm = u.match(/[?&]id=([A-Za-z0-9_-]{20,})/) || u.match(/\/file\/d\/([A-Za-z0-9_-]{20,})/);
+      if (dm) u = "https://drive.google.com/thumbnail?id=" + dm[1] + "&sz=800";
+    }
+    return u;
+  }
+
+  function makeFallback(title, author) {
+    var f = document.createElement("div");
+    f.className = "cover-fallback " + toneFor(title, author);
+    var mark = document.createElement("span");
+    mark.className = "cf-mark";
+    mark.textContent = "독서 클럽";
+    f.appendChild(mark);
+    var t = document.createElement("span");
+    t.className = "cf-title " + lenClass(title);
+    t.textContent = title || "제목을 적어 주세요";
+    f.appendChild(t);
+    if (author) {
+      var a = document.createElement("span");
+      a.className = "cf-author";
+      a.textContent = author;
+      f.appendChild(a);
+    }
+    return f;
+  }
+
+  /* ===================== 표지 미리보기 ===================== */
+  var previewSeq = 0;
+
+  function renderCoverPreview() {
+    var box = els.coverPreview;
+    var title = cleanText(els.fTitle.value);
+    var author = cleanText(els.fAuthor.value);
+    var url = coverUrl(els.fCover.value);
+    var seq = ++previewSeq;
+
+    box.textContent = "";
+    var cover = document.createElement("div");
+    cover.className = "cover";
+    cover.appendChild(makeFallback(title, author));
+    box.appendChild(cover);
+
+    if (!url) {
+      setCoverStatus(title ? "표지 주소를 비워 두면, 제목과 지은이로 기본 표지를 만듭니다." : "제목과 지은이를 적으면 기본 표지가 여기에 보여요.", "");
+      return;
+    }
+
+    var img = document.createElement("img");
+    img.alt = (title || "책") + " 표지 미리보기";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("load", function () {
+      if (seq !== previewSeq) return;
+      cover.classList.add("has-img");
+      setCoverStatus("표지가 잘 보여요. 이대로 올리면 광장에 이 표지가 걸립니다.", "is-ok");
+    });
+    img.addEventListener("error", function () {
+      if (seq !== previewSeq) return;
+      if (img.parentNode) img.parentNode.removeChild(img);
+      setCoverStatus("이 이미지 주소로는 표지를 불러오지 못했어요. 주소를 다시 확인하거나 비워 두면 기본 표지로 올라갑니다.", "is-error");
+    });
+    img.src = url;
+    cover.appendChild(img);
+    setCoverStatus("표지를 불러오는 중…", "");
+  }
+
+  function setCoverStatus(text, cls) {
+    els.coverStatus.textContent = text;
+    els.coverStatus.className = "cover-status" + (cls ? " " + cls : "");
+  }
+
+  function updateKyoboLink() {
+    var q = cleanText(els.fTitle.value);
+    els.kyoboLink.href = q ? (KYOBO_SEARCH + encodeURIComponent(q)) : KYOBO_HOME;
+  }
+
+  /* ===================== 글자 수 · 자동 높이 ===================== */
+  function grow(ta) {
+    ta.style.height = "auto";
+    var h = ta.scrollHeight;
+    ta.style.height = h + "px";
+  }
+  function updateCount(ta, countEl) {
+    var n = ta.value.replace(/\s/g, "").length;
+    countEl.textContent = n.toLocaleString("ko-KR") + "자";
+  }
+
+  /* ===================== 검증 ===================== */
+  function setError(input, errEl, msg) {
+    if (msg) {
+      input.classList.add("is-invalid");
+      input.setAttribute("aria-invalid", "true");
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    } else {
+      input.classList.remove("is-invalid");
+      input.removeAttribute("aria-invalid");
+      errEl.textContent = "";
+      errEl.hidden = true;
+    }
+  }
+
+  function validate() {
+    var firstBad = null;
+    var name = cleanText(els.fName.value);
+    var title = cleanText(els.fTitle.value);
+    var author = cleanText(els.fAuthor.value);
+    var story = cleanText(els.fStory.value);
+
+    if (!name) { setError(els.fName, els.fNameErr, "서재에 보일 이름을 적어 주세요."); firstBad = firstBad || els.fName; }
+    else setError(els.fName, els.fNameErr, "");
+
+    if (!title) { setError(els.fTitle, els.fTitleErr, "책 제목을 적어 주세요."); firstBad = firstBad || els.fTitle; }
+    else setError(els.fTitle, els.fTitleErr, "");
+
+    if (!author) { setError(els.fAuthor, els.fAuthorErr, "지은이를 적어 주세요."); firstBad = firstBad || els.fAuthor; }
+    else setError(els.fAuthor, els.fAuthorErr, "");
+
+    if (!story) { setError(els.fStory, els.fStoryErr, "들려주고 싶은 이야기를 적어 주세요."); firstBad = firstBad || els.fStory; }
+    else setError(els.fStory, els.fStoryErr, "");
+
+    if (firstBad) {
+      firstBad.focus();
+      try { firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { firstBad.scrollIntoView(); }
+      return false;
+    }
+    return true;
+  }
+
+  /* ===================== 제출 ===================== */
+  function setBusy(busy) {
+    els.submitBtn.disabled = busy;
+    els.submitBtn.innerHTML = busy ? "올리는 중..." : '광장과 서재에 올리기 <span aria-hidden="true">→</span>';
+  }
+
+  function showFormError(msg) {
+    els.formError.textContent = msg || "";
+    els.formError.hidden = !msg;
+  }
+
+  function onSubmit(ev) {
+    if (state.submitting) { ev.preventDefault(); return; }
+    showFormError("");
+    if (!validate()) { ev.preventDefault(); return; }
+
+    // 기본 제출(숨김 iframe 대상 POST)을 그대로 보낸다.
+    state.submitting = true;
+    setBusy(true);
+    clearTimeout(state.timer);
+    state.timer = setTimeout(function () {
+      if (!state.submitting) return;
+      state.submitting = false;
+      setBusy(false);
+      showFormError("응답을 보내는 데 시간이 걸리고 있어요. 잠시 뒤 광장에서 책이 올라갔는지 확인해 주세요.");
+    }, SUBMIT_TIMEOUT_MS);
+  }
+
+  function onSinkLoad() {
+    if (!state.submitting) return;   // 처음 iframe이 about:blank를 불러올 때는 무시
+    clearTimeout(state.timer);
+    state.submitting = false;
+    state.done = true;
+    setBusy(false);
+    showDone();
+  }
+
+  function showDone() {
+    var name = cleanText(els.fName.value);
+    var title = cleanText(els.fTitle.value);
+    var author = cleanText(els.fAuthor.value);
+    var coverRaw = els.fCover.value;
+
+    // 완료 화면의 작은 책 카드
+    var box = els.doneCover;
+    box.textContent = "";
+    var cover = document.createElement("div");
+    cover.className = "cover";
+    cover.appendChild(makeFallback(title, author));
+    var url = coverUrl(coverRaw);
+    if (url) {
+      var img = document.createElement("img");
+      img.alt = ""; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+      img.addEventListener("load", function () { cover.classList.add("has-img"); });
+      img.addEventListener("error", function () { if (img.parentNode) img.parentNode.removeChild(img); });
+      img.src = url;
+      cover.appendChild(img);
+    }
+    box.appendChild(cover);
+
+    els.doneTitleText.textContent = title || "";
+    els.doneAuthorText.textContent = author || "";
+    els.doneOwnerText.textContent = name ? ("‘" + name + "’ 서재에 꽂힘") : "";
+    els.doneBook.hidden = !title;
+
+    var links = [];
+    if (name) links.push('<a href="../?name=' + encodeURIComponent(name) + '">‘' + escapeHtml(name) + "’ 서재 보기</a>");
+    links.push('<a href="../">광장 보기</a>');
+    els.doneLinks.innerHTML = links.join(" · ");
+    els.doneLinks.hidden = false;
+
+    els.writePanel.hidden = true;
+    els.donePanel.hidden = false;
+    window.scrollTo(0, 0);
+    try { els.donePanel.focus(); } catch (e) {}
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function resetForm() {
+    els.writeForm.reset();
+    state.done = false;
+    state.submitting = false;
+    showFormError("");
+    ["fName", "fTitle", "fAuthor", "fStory"].forEach(function (id) { setError(els[id], els[id + "Err"], ""); });
+    try { els.fCover.setAttribute("aria-invalid", "false"); } catch (e) {}
+
+    // ?name= 이 있으면 이름은 남겨 둔다 (같은 서재에 이어 올리도록)
+    var pre = new URLSearchParams(location.search).get("name");
+    if (pre) els.fName.value = pre.trim();
+
+    updateKyoboLink();
+    renderCoverPreview();
+    grow(els.fStory); grow(els.fQuote);
+    updateCount(els.fStory, els.storyCount);
+    updateCount(els.fQuote, els.quoteCount);
+
+    els.donePanel.hidden = true;
+    els.writePanel.hidden = false;
+    window.scrollTo(0, 0);
+    els.fTitle.focus();
+  }
+
+  /* ===================== 시작 ===================== */
+  function init() {
+    els.writeForm = $("writeForm");
+    els.sink = $("respSink");
+    els.writePanel = $("writePanel");
+    els.donePanel = $("donePanel");
+    els.fName = $("fName");
+    els.fTitle = $("fTitle");
+    els.fAuthor = $("fAuthor");
+    els.fCover = $("fCover");
+    els.fStory = $("fStory");
+    els.fQuote = $("fQuote");
+    els.fNameErr = $("fNameErr");
+    els.fTitleErr = $("fTitleErr");
+    els.fAuthorErr = $("fAuthorErr");
+    els.fStoryErr = $("fStoryErr");
+    els.storyCount = $("storyCount");
+    els.quoteCount = $("quoteCount");
+    els.coverPreview = $("coverPreview");
+    els.coverStatus = $("coverStatus");
+    els.kyoboLink = $("kyoboLink");
+    els.submitBtn = $("submitBtn");
+    els.formError = $("formError");
+    els.doneCover = $("doneCover");
+    els.doneTitleText = $("doneTitleText");
+    els.doneAuthorText = $("doneAuthorText");
+    els.doneOwnerText = $("doneOwnerText");
+    els.doneBook = $("doneBook");
+    els.doneLinks = $("doneLinks");
+    els.moreBtn = $("moreBtn");
+
+    // ?name= 김주현 → 이름 자동 채움
+    var pre = (new URLSearchParams(location.search).get("name") || "").trim();
+    if (pre) els.fName.value = pre;
+
+    updateKyoboLink();
+    renderCoverPreview();
+    updateCount(els.fStory, els.storyCount);
+    updateCount(els.fQuote, els.quoteCount);
+
+    // 입력 칸이 바뀌면 검증 오류 지우기
+    [["fName", "fNameErr"], ["fTitle", "fTitleErr"], ["fAuthor", "fAuthorErr"], ["fStory", "fStoryErr"]].forEach(function (pair) {
+      els[pair[0]].addEventListener("input", function () {
+        if (els[pair[0]].classList.contains("is-invalid")) setError(els[pair[0]], els[pair[1]], "");
+      });
+    });
+
+    els.fTitle.addEventListener("input", function () { updateKyoboLink(); renderCoverPreview(); });
+    els.fAuthor.addEventListener("input", renderCoverPreview);
+    els.fCover.addEventListener("input", renderCoverPreview);
+
+    els.fStory.addEventListener("input", function () { grow(els.fStory); updateCount(els.fStory, els.storyCount); });
+    els.fQuote.addEventListener("input", function () { grow(els.fQuote); updateCount(els.fQuote, els.quoteCount); });
+
+    els.writeForm.addEventListener("submit", onSubmit);
+    els.sink.addEventListener("load", onSinkLoad);
+    els.moreBtn.addEventListener("click", resetForm);
+
+    renderCoverPreview();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
