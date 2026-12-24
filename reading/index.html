@@ -182,13 +182,20 @@ body.is-error .status .dot{background:#D18A19}
   .top-nav{display:none}
   .header-cta{margin-left:auto}
 }
+@media (max-width:680px){
+  /* 탭이 3개가 되어 한 줄에 들어가지 않는 좁은 화면: 탭을 한 줄 가득, 상태·새로고침을 아래 줄로 내린다 */
+  .viewbar-inner{flex-wrap:wrap;height:auto;padding:8px 0;row-gap:6px}
+  .tabs{width:100%}
+  .tabs a{flex:1;justify-content:center;padding:0 8px}
+  .viewbar-right{width:100%;justify-content:space-between}
+}
 @media (min-width:760px){
   .tabs a{height:38px;padding:0 18px;font-size:14.5px}
   .status{font-size:12.5px}
 }
 /* 개인 서재로 들어가면 히어로를 접어 서재에 바로 집중한다 */
-body[data-view="shelf"] .hero{display:none}
-body[data-view="shelf"] .view{padding-top:22px}
+body[data-view="shelf"] .hero,body[data-view="clubDetail"] .hero{display:none}
+body[data-view="shelf"] .view,body[data-view="clubDetail"] .view{padding-top:22px}
 
 /* ---------- 뷰 공통 ---------- */
 main{padding-bottom:20px}
@@ -361,6 +368,92 @@ main{padding-bottom:20px}
 @media (min-width:760px){ .shelf-head h2{font-size:40px} }
 .shelf-head .shelf-meta{margin-top:6px;font-size:13.5px}
 
+/* ---------- 독후모임 ---------- */
+.club-guide{
+  max-width:720px;margin:8px auto 0;padding:30px 22px 26px;text-align:center;
+  border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);
+}
+.club-steps{
+  margin:20px auto 0;max-width:540px;padding:14px 16px;text-align:left;list-style:none;
+  background:#fff;border:1px solid var(--line-soft);border-radius:10px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.club-steps li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.6;color:var(--text)}
+.club-steps .step-no{
+  flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blue-100);color:var(--navy);font-size:11.5px;font-weight:800;
+}
+.club-steps code{font-family:inherit;font-weight:700;color:var(--navy);background:var(--blue-100);border-radius:4px;padding:0 6px;font-size:13px;white-space:nowrap}
+@media (min-width:760px){ .club-steps li{font-size:14px} }
+
+.club-list{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:900px){ .club-list{grid-template-columns:1fr 1fr;gap:16px 18px} }
+.club-card{
+  display:flex;align-items:flex-start;gap:14px;padding:16px;min-height:92px;min-width:0;
+  border:1px solid var(--line);border-radius:10px;background:#fff;
+  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+a.club-card:hover{border-color:var(--blue);box-shadow:0 16px 26px -22px rgba(0,49,107,.45);transform:translateY(-1px)}
+.club-thumbs{display:flex;gap:4px;flex:none}
+.club-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.club-tag{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--teal);background:var(--bg-soft);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.club-name{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.32;overflow-wrap:anywhere}
+.club-meta{font-size:12.5px;color:var(--muted)}
+.club-people{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.club-people .owner-chip{font-size:11.5px;padding:2px 8px 2px 3px;cursor:default}
+.club-people .owner-chip:hover{background:var(--blue-100)}
+.club-people .owner-avatar{width:18px;height:18px;font-size:10px}
+.club-latest{margin-top:6px;font-size:13px;line-height:1.6;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.club-arrow{flex:none;color:var(--blue);font-size:18px;font-weight:600;padding-top:24px}
+
+/* 예시 모임 카드 (점선) */
+.club-card.is-example{
+  display:block;padding:0;border-style:dashed;border-color:#B9CBE3;overflow:hidden;
+  background:linear-gradient(180deg,#F8FBFF 0%,#FFFFFF 100%);
+}
+.club-ex-flag{
+  display:inline-block;margin:14px 18px 0;font-size:11px;font-weight:700;letter-spacing:.02em;
+  color:var(--navy);background:var(--blue-100);border-radius:4px;padding:2px 8px;
+}
+.club-ex-top{display:flex;gap:16px;align-items:flex-start;padding:14px 18px 16px}
+.club-ex-cover{flex:none;width:60px}
+.club-ex-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.club-previews{border-top:1px dashed #C9D8EA;padding:2px 18px 12px;display:grid;grid-template-columns:1fr}
+@media (min-width:760px){ .club-previews{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px} }
+.club-preview{padding:12px 0 4px;border-top:1px solid var(--line-soft);min-width:0}
+.club-preview:first-child{border-top:0}
+@media (min-width:760px){ .club-preview{border-top:0} .club-preview + .club-preview{border-left:1px solid var(--line-soft);padding-left:20px} }
+.club-preview-who{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--navy)}
+.club-preview-who .owner-avatar{width:20px;height:20px;font-size:10px}
+.club-preview-label{margin-top:8px;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--teal)}
+.club-preview-text{margin-top:2px;font-size:12.5px;line-height:1.65;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.club-preview-quote{margin-top:2px;font-family:var(--serif);font-size:13px;font-weight:700;line-height:1.55;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 독후모임 상세 */
+.club-detail-people{margin-bottom:18px;padding-bottom:0}
+.club-posts{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:900px){ .club-posts{grid-template-columns:1fr 1fr;gap:18px;align-items:start} }
+.club-post{
+  min-width:0;display:flex;flex-direction:column;gap:14px;padding:18px 16px;
+  border:1px solid var(--line);border-radius:12px;background:#fff;
+}
+@media (min-width:760px){ .club-post{padding:22px 22px 20px} }
+.club-post-head{display:flex;gap:14px;align-items:flex-start}
+.club-post-cover-btn{display:block;width:64px;flex:none;padding:0;border:0;background:none;cursor:pointer;border-radius:5px;text-align:left}
+.club-post-cover-btn:focus-visible{outline-offset:3px}
+.club-post-cover-btn .cover{box-shadow:0 12px 20px -16px rgba(0,32,72,.5)}
+.club-post-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.club-post-owner{font-size:12px;padding:2px 9px 2px 3px;cursor:default}
+.club-post-owner:hover{background:var(--blue-100)}
+.club-post-owner .owner-avatar{width:20px;height:20px;font-size:10px}
+.club-post-title{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.35;width:100%}
+.club-post-author{font-size:12.5px;color:var(--muted)}
+.club-post-section{padding-top:12px;border-top:1px solid var(--line-soft)}
+.club-post-section h4{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--teal);margin-bottom:6px}
+.club-post-review{font-size:14.5px;line-height:1.8;color:var(--text);white-space:pre-wrap}
+.club-post-quote .quote-box{padding:12px 14px;background:var(--bg-soft);border-left:3px solid var(--teal);border-radius:0 8px 8px 0}
+.club-post-quote blockquote{font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.65;color:var(--navy);letter-spacing:-0.01em;white-space:pre-wrap;overflow-wrap:anywhere}
+
 /* ---------- 불러오는 중 뼈대 ---------- */
 .skeleton .cover{background:linear-gradient(90deg,#EDF2F8 25%,#F6F9FC 37%,#EDF2F8 63%);background-size:400% 100%;animation:sk 1.4s ease infinite}
 .skeleton .sk-line{height:12px;border-radius:4px;margin-top:10px;background:#EDF2F8}
@@ -463,6 +556,7 @@ body.modal-open{overflow:hidden}
       <nav class="tabs" aria-label="보기 전환">
         <a href="./" data-internal data-nav="plaza" role="tab" aria-controls="viewPlaza">모두의 책장 <span class="cnt" id="tabCntAll">0</span></a>
         <a href="./#people" data-internal data-nav="people" role="tab" aria-controls="viewPeople">참여자 서재 <span class="cnt" id="tabCntPeople">0</span></a>
+        <a href="./#club" data-internal data-nav="club" role="tab" aria-controls="viewClub">독후모임 <span class="cnt" id="tabCntClub" hidden>0</span></a>
       </nav>
       <div class="viewbar-right">
         <span class="status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="statusText">불러오는 중</span></span>
@@ -543,6 +637,87 @@ body.modal-open{overflow:hidden}
       <ul class="shelf-list" id="shelfList" aria-label="참여자 서재 목록"></ul>
     </section>
 
+    <!-- ============ 독후모임 ============ -->
+    <section class="view" id="viewClub" aria-labelledby="clubTitle" hidden>
+      <div class="view-head">
+        <h2 id="clubTitle">독후모임</h2>
+        <p class="view-desc">같은 책을 함께 읽은 사람들의 글을 모임별로 묶어 봅니다. 응답 시트의 <b>H열(독후모임)</b>에 같은 모임 이름을 적은 글만 이곳에 나옵니다.</p>
+      </div>
+
+      <div id="clubLoading" class="book-grid skeleton" aria-hidden="true"></div>
+
+      <!-- 묶인 모임이 0개일 때: 안내 + 사용법 -->
+      <div id="clubGuide" class="club-guide" hidden>
+        <p class="empty-kicker">아직 묶인 모임이 없어요</p>
+        <h3 class="empty-title">함께 읽은 책을 한 모임으로 묶어 보세요</h3>
+        <p class="empty-body">응답 시트에서 <b>H열(독후모임)</b>에 모임 이름을 적은 행만 이곳에 묶입니다. H열이 비어 있으면 책 제목이 같아도 모임에 나오지 않습니다.</p>
+        <div class="empty-actions">
+          <a class="btn-primary" id="clubSheetLink" href="https://docs.google.com/spreadsheets/d/1bQFNgMXEcxqMuO43B_MXQOIkQk_2K34SWfsjbqtHVuA/edit" target="_blank" rel="noopener">응답 시트 열기 <span aria-hidden="true">→</span></a>
+        </div>
+        <ol class="club-steps">
+          <li><span class="step-no" aria-hidden="true">1</span><span>위 <b>응답 시트 열기</b>로 시트를 엽니다</span></li>
+          <li><span class="step-no" aria-hidden="true">2</span><span>묶고 싶은 글의 <b>H열(독후모임)</b>에 같은 모임 이름 적기 (예: <code>1기 · 듣기의 기술</code>)</span></li>
+          <li><span class="step-no" aria-hidden="true">3</span><span><b>새로고침</b>하면 그 글과 사람만 여기에 묶여요!</span></li>
+        </ol>
+      </div>
+
+      <!-- 불러오지 못했을 때 -->
+      <div id="clubError" class="empty-state" hidden>
+        <p class="empty-kicker">연결이 잠시 끊겼어요</p>
+        <h3 class="empty-title">모임을 불러오지 못했어요</h3>
+        <p class="empty-body">인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>
+        <div class="empty-actions">
+          <button class="btn-outline" id="clubRetryBtn" type="button">다시 시도</button>
+        </div>
+      </div>
+
+      <div id="clubList" class="club-list" aria-label="묶인 독후모임"></div>
+
+      <!-- 0개일 때만 보이는 예시 -->
+      <section class="examples club-examples" id="clubExamples" aria-labelledby="clubExTitle" hidden>
+        <div class="examples-head">
+          <h3 id="clubExTitle">이렇게 보여요 <span class="tag">예시</span></h3>
+          <p>실제로 묶인 모임이 생기면 이 예시는 사라지고, 위 자리에 모임 카드가 나타납니다. 카드를 누르면 모임 사람들의 글을 나란히 모아 읽을 수 있습니다.</p>
+        </div>
+        <div id="clubExampleCard"></div>
+      </section>
+    </section>
+
+    <!-- ============ 독후모임 상세 ============ -->
+    <section class="view" id="viewClubDetail" aria-labelledby="clubDetailName" hidden>
+      <a class="back-link" href="./#club" data-internal>← 독후모임으로</a>
+      <div class="shelf-head" id="clubDetailHead">
+        <div>
+          <p class="kicker">독후모임</p>
+          <h2 id="clubDetailName">독후모임</h2>
+          <p class="shelf-meta" id="clubDetailMeta"></p>
+        </div>
+        <a class="btn-outline" href="https://docs.google.com/spreadsheets/d/1bQFNgMXEcxqMuO43B_MXQOIkQk_2K34SWfsjbqtHVuA/edit" target="_blank" rel="noopener">응답 시트에서 모임 고치기</a>
+      </div>
+
+      <div id="clubDetailLoading" class="book-grid skeleton" aria-hidden="true"></div>
+      <div id="clubDetailError" class="empty-state" hidden>
+        <p class="empty-kicker">연결이 잠시 끊겼어요</p>
+        <h3 class="empty-title">모임을 불러오지 못했어요</h3>
+        <p class="empty-body">인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>
+        <div class="empty-actions">
+          <button class="btn-outline" id="clubDetailRetryBtn" type="button">다시 시도</button>
+        </div>
+      </div>
+      <div id="clubDetailNotFound" class="empty-state" hidden>
+        <p class="empty-kicker">아직 없는 모임</p>
+        <h3 class="empty-title">이 이름의 독후모임은 아직 없어요</h3>
+        <p class="empty-body">응답 시트의 H열(독후모임)에 이 이름이 적힌 글이 없습니다. H열에 같은 이름을 적고 새로고침하면 이곳에 모입니다.</p>
+        <div class="empty-actions">
+          <a class="btn-outline" href="./#club" data-internal>독후모임 보기</a>
+        </div>
+      </div>
+      <div id="clubDetailBody" hidden>
+        <nav class="people-strip club-detail-people" id="clubDetailPeople" aria-label="이 모임의 사람들"></nav>
+        <div id="clubDetailPosts" class="club-posts" role="list" aria-label="이 모임에 묶인 글"></div>
+      </div>
+    </section>
+
     <!-- ============ 개인 서재 ============ -->
     <section class="view" id="viewShelf" aria-labelledby="shelfName" hidden>
       <a class="back-link" href="./" data-internal>← 모두의 책장으로</a>
@@ -585,6 +760,7 @@ body.modal-open{overflow:hidden}
     <div class="foot-links">
       <a href="./" data-internal>모두의 책장</a>
       <a href="./#people" data-internal>참여자 서재</a>
+      <a href="./#club" data-internal>독후모임</a>
       <a id="footCta" href="./write/">책 올리기</a>
       <a href="https://kalc.kr/" target="_blank" rel="noopener">한국액션러닝센터 홈페이지 →</a>
     </div>
@@ -669,14 +845,44 @@ body.modal-open{overflow:hidden}
     }
   ];
 
+  /* ===== 독후모임 예시: 응답 시트 H열(독후모임)에 모임 이름이 적힌 글이 하나도 없을 때만 보여 준다 =====
+     실제 모임이 하나라도 생기면 이 예시는 숨기고 실제 모임 카드만 그린다. */
+  var CLUB_EXAMPLE = {
+    group: "1기 · 듣기의 기술",
+    book: {
+      title: "듣기의 기술",
+      author: "에리히 프롬",
+      coverUrl: "https://contents.kyobobook.co.kr/sih/fit-in/400x0/pdt/9791199849303.jpg?t=2996834"
+    },
+    people: [
+      {
+        name: "김주현",
+        review: "책을 읽고 나면 늘 ‘내가 무엇을 들었나’를 되묻게 됩니다. 듣는 일은 조용히 참는 것이 아니라, 상대의 말을 판단 없이 받아들이는 연습이라는 생각이 들었습니다.",
+        quote: "들어 주는 것만으로도 사람은 조금씩 풀어집니다."
+      },
+      {
+        name: "독서 친구 A",
+        review: "대화에서 내가 얼마나 다음에 할 말을 준비하고 있었는지 돌아보게 되었습니다. 같은 책을 함께 읽으니 이야기가 더 오래 남습니다.",
+        quote: "잘 듣는 사람은 대답을 서두르지 않습니다."
+      },
+      {
+        name: "독서 친구 B",
+        review: "혼자 읽을 때는 지나쳤던 문장이 다른 사람의 이야기를 듣고 나니 새롭게 다가왔습니다.",
+        quote: ""
+      }
+    ]
+  };
+
   /* ===================== 상태 ===================== */
 
   var state = {
     items: null,        // null이면 아직 불러오지 않음
     people: [],
     byId: {},
-    view: "plaza",      // plaza | people | shelf
+    view: "plaza",      // plaza | people | shelf | club | clubDetail
     shelfName: null,
+    clubName: null,
+    clubs: [],          // H열(독후모임)에 이름이 적힌 글을 모임별로 묶은 목록
     loading: false,
     error: false,
     lastFetch: 0,
@@ -718,6 +924,19 @@ body.modal-open{overflow:hidden}
   function avatarChar(name) { return String(name || "?").trim().charAt(0) || "?"; }
 
   function shelfHref(name) { return "./?name=" + encodeURIComponent(name); }
+
+  // 독후모임: 응답 시트 H열(독후모임)의 모임 이름으로 묶는다.
+  //  · H열이 비어 있는 글은 책 제목이 같아도 절대 모임에 넣지 않는다
+  //  · 모임 이름은 앞뒤 공백만 정리하고, 같은 모임인지는 공백·대소문자를 무시하고 본다
+  function clubHref(name) { return "./?club=" + encodeURIComponent(name); }
+
+  function normKey(s) { return cleanText(s).replace(/\s+/g, " ").toLowerCase(); }
+
+  function excerpt(text, max) {
+    var s = cleanText(text).replace(/\s+/g, " ");
+    if (!s) return "";
+    return s.length > max ? s.slice(0, max - 1) + "…" : s;
+  }
 
   function writeUrlFor(name) {
     if (!name) return WRITE_URL;
@@ -824,6 +1043,7 @@ body.modal-open{overflow:hidden}
       title: title || "(제목 없음)",
       author: cleanText(r.author),
       coverUrl: cleanText(r.cover),
+      group: cleanText(r.group).replace(/\s+/g, " "),
       review: review,
       quote: cleanText(r.quote),
       iso: iso,
@@ -877,6 +1097,43 @@ body.modal-open{overflow:hidden}
     return null;
   }
 
+  // H열(독후모임)에 이름이 적힌 글만 모임별로 묶는다. H열이 빈 글은 어느 모임에도 넣지 않는다.
+  function groupClubs(items) {
+    var map = {}, order = [];
+    items.forEach(function (it) {
+      var g = cleanText(it.group).replace(/\s+/g, " ");
+      if (!g) return;
+      var key = g.toLowerCase();
+      if (!map[key]) { map[key] = { name: g, items: [], people: [], seen: {} }; order.push(key); }
+      var c = map[key];
+      c.items.push(it);
+      if (!c.seen[it.name]) { c.seen[it.name] = true; c.people.push(it.name); }
+    });
+    var clubs = order.map(function (key) {
+      var c = map[key];
+      c.count = c.items.length;
+      c.peopleCount = c.people.length;
+      c.latestAt = c.items[0] ? c.items[0]._t : NaN;
+      return c;
+    });
+    clubs.sort(function (a, b) {
+      var la = isNaN(a.latestAt) ? 0 : a.latestAt;
+      var lb = isNaN(b.latestAt) ? 0 : b.latestAt;
+      if (lb !== la) return lb - la;
+      return b.count - a.count;
+    });
+    return clubs;
+  }
+
+  function findClub(clubs, name) {
+    var key = normKey(name);
+    if (!key) return null;
+    for (var i = 0; i < clubs.length; i++) {
+      if (normKey(clubs[i].name) === key) return clubs[i];
+    }
+    return null;
+  }
+
   function parseGviz(resp) {
     if (!resp || resp.status !== "ok" || !resp.table || !Array.isArray(resp.table.rows)) {
       throw new Error("gviz status " + (resp && resp.status));
@@ -898,7 +1155,8 @@ body.modal-open{overflow:hidden}
       author: find(["지은이", "저자"], 3),
       cover: find(["표지"], 4),
       review: find(["이야기", "소감", "리뷰"], 5),
-      quote: find(["문장"], 6)
+      quote: find(["문장"], 6),
+      group: find(["독후모임"], -1)   // H열 머리글 '독후모임'. 없으면 -1 → group은 항상 빈 값
     };
     // 머리글 줄 방어: 응답이 0건일 때 gviz가 1행(머리글)을 데이터로 내려보내도 책으로 세지 않는다
     var HEADER_TEXTS = ["타임스탬프", "이름(서재이름)", "책제목", "지은이", "표지사진주소(선택)", "들려주고싶은이야기", "들려주고싶은문장(선택)", "소감·리뷰", "기억하고싶은문장(선택)"];
@@ -927,6 +1185,7 @@ body.modal-open{overflow:hidden}
         cover: text(col.cover),
         review: text(col.review),
         quote: text(col.quote),
+        group: col.group >= 0 ? text(col.group) : "",
         iso: gvizTimeToISO(cells[col.time]),
         order: idx
       });
@@ -1163,11 +1422,191 @@ body.modal-open{overflow:hidden}
     person.items.forEach(function (it) { el.shelfGrid.appendChild(makeBookCard(it, { showOwner: false })); });
   }
 
+  /* ===================== 독후모임 그리기 ===================== */
+
+  function makeClubStaticChip(name) {
+    var s = make("span", "owner-chip");
+    s.appendChild(make("span", "owner-avatar", avatarChar(name)));
+    s.appendChild(make("span", "owner-name", name));
+    return s;
+  }
+
+  function makeClubCard(c) {
+    var a = make("a", "club-card");
+    a.href = clubHref(c.name);
+    a.setAttribute("data-internal", "");
+    a.setAttribute("aria-label", "독후모임 ‘" + c.name + "’ 보기");
+
+    var thumbs = make("span", "club-thumbs");
+    c.items.slice(0, 3).forEach(function (it) { thumbs.appendChild(makeMiniCover(it)); });
+    a.appendChild(thumbs);
+
+    var main = make("span", "club-main");
+    main.appendChild(make("span", "club-tag", "독후모임"));
+    main.appendChild(make("span", "club-name", c.name));
+    main.appendChild(make("span", "club-meta", "이야기 " + c.count + "편 · 함께 읽은 사람 " + c.peopleCount + "명"));
+    var ppl = make("span", "club-people");
+    c.people.forEach(function (n) { ppl.appendChild(makeClubStaticChip(n)); });
+    main.appendChild(ppl);
+    var latest = c.items[0];
+    if (latest && latest.review) main.appendChild(make("span", "club-latest", "“" + excerpt(latest.review, 72) + "”"));
+    a.appendChild(main);
+    a.appendChild(make("span", "club-arrow", "→")).setAttribute("aria-hidden", "true");
+    return a;
+  }
+
+  // 모임이 하나도 없을 때만 보여 주는 ‘이렇게 보여요’ 예시 카드 (시트에는 저장되지 않음)
+  function makeClubExample() {
+    var ex = CLUB_EXAMPLE;
+    var card = make("div", "club-card is-example");
+    card.appendChild(make("span", "club-ex-flag", "예시 · 실제 등록 전"));
+
+    var top = make("div", "club-ex-top");
+    var cover = make("span", "club-ex-cover");
+    cover.appendChild(buildCover({ title: ex.book.title, author: ex.book.author, coverUrl: ex.book.coverUrl }));
+    top.appendChild(cover);
+
+    var info = make("div", "club-ex-info");
+    info.appendChild(make("span", "club-tag", "독후모임"));
+    info.appendChild(make("p", "club-name", ex.group));
+    info.appendChild(make("p", "club-meta", "책 1권 · 함께 읽은 사람 " + ex.people.length + "명"));
+    var ppl = make("div", "club-people");
+    ex.people.forEach(function (p) { ppl.appendChild(makeClubStaticChip(p.name)); });
+    info.appendChild(ppl);
+    top.appendChild(info);
+    card.appendChild(top);
+
+    var previews = make("div", "club-previews");
+    ex.people.forEach(function (p) {
+      var pr = make("div", "club-preview");
+      var who = make("p", "club-preview-who");
+      who.appendChild(make("span", "owner-avatar", avatarChar(p.name)));
+      who.appendChild(make("span", "", p.name));
+      pr.appendChild(who);
+      if (p.review) {
+        pr.appendChild(make("p", "club-preview-label", "들려주고 싶은 이야기"));
+        pr.appendChild(make("p", "club-preview-text", p.review));
+      }
+      if (p.quote) {
+        pr.appendChild(make("p", "club-preview-label", "들려주고 싶은 문장"));
+        pr.appendChild(make("p", "club-preview-quote", "“" + p.quote + "”"));
+      }
+      previews.appendChild(pr);
+    });
+    card.appendChild(previews);
+    return card;
+  }
+
+  function renderClub() {
+    var hasData = state.items !== null;
+    var clubs = state.clubs || [];
+    var isEmpty = hasData && clubs.length === 0;
+    var isError = state.error && !hasData;
+
+    el.clubLoading.hidden = hasData;
+    if (!hasData) skeletonGrid(el.clubLoading, 2);
+    el.clubError.hidden = !isError;
+    el.clubGuide.hidden = !isEmpty;
+    el.clubList.hidden = !(hasData && clubs.length > 0);
+    el.clubExamples.hidden = !(isEmpty && !state.error);
+
+    el.clubList.textContent = "";
+    clubs.forEach(function (c) { el.clubList.appendChild(makeClubCard(c)); });
+
+    if (isEmpty && !state.error && el.clubExampleCard.childNodes.length === 0) {
+      el.clubExampleCard.appendChild(makeClubExample());
+    }
+  }
+
+  function makeClubPost(item) {
+    var art = make("article", "club-post");
+    art.setAttribute("role", "listitem");
+    art.setAttribute("data-id", item.id);
+
+    var head = make("div", "club-post-head");
+    var coverBtn = make("button", "club-post-cover-btn");
+    coverBtn.type = "button";
+    coverBtn.setAttribute("aria-label", "『" + item.title + "』 자세히 보기");
+    coverBtn.appendChild(buildCover(item));
+    head.appendChild(coverBtn);
+
+    var info = make("div", "club-post-info");
+    var owner = make("span", "owner-chip club-post-owner");
+    owner.appendChild(make("span", "owner-avatar", avatarChar(item.name)));
+    owner.appendChild(make("span", "owner-name", item.name));
+    info.appendChild(owner);
+
+    var h3 = make("h3", "club-post-title");
+    var titleBtn = make("button", "book-title-btn club-post-title-btn", item.title);
+    titleBtn.type = "button";
+    titleBtn.setAttribute("aria-label", "『" + item.title + "』 자세히 보기");
+    h3.appendChild(titleBtn);
+    info.appendChild(h3);
+    if (item.author) info.appendChild(make("p", "club-post-author", item.author));
+    head.appendChild(info);
+    art.appendChild(head);
+
+    if (item.review) {
+      var sec = make("section", "club-post-section");
+      sec.appendChild(make("h4", "", "들려주고 싶은 이야기"));
+      sec.appendChild(make("p", "club-post-review", item.review));
+      art.appendChild(sec);
+    }
+    if (item.quote) {
+      var qsec = make("section", "club-post-section club-post-quote");
+      qsec.appendChild(make("h4", "", "들려주고 싶은 문장"));
+      var box = make("div", "quote-box");
+      box.appendChild(make("blockquote", "", item.quote));
+      qsec.appendChild(box);
+      art.appendChild(qsec);
+    }
+    return art;
+  }
+
+  function renderClubDetail() {
+    var name = state.clubName || "";
+    var hasData = state.items !== null;
+    var isError = state.error && !hasData;
+
+    el.clubDetailName.textContent = name || "독후모임";
+    el.clubDetailMeta.textContent = "";
+    el.clubDetailHead.hidden = false;
+
+    el.clubDetailLoading.hidden = hasData;
+    if (!hasData) skeletonGrid(el.clubDetailLoading, 2);
+    el.clubDetailError.hidden = !isError;
+    el.clubDetailNotFound.hidden = true;
+    el.clubDetailBody.hidden = true;
+    el.clubDetailPeople.textContent = "";
+    el.clubDetailPeople.hidden = true;
+    el.clubDetailPosts.textContent = "";
+
+    if (!hasData) return;
+
+    var club = findClub(state.clubs || [], name);
+    if (!club) {
+      el.clubDetailHead.hidden = true;
+      el.clubDetailNotFound.hidden = false;
+      return;
+    }
+
+    el.clubDetailName.textContent = club.name;
+    el.clubDetailMeta.textContent = "이야기 " + club.count + "편 · 함께 읽은 사람 " + club.peopleCount + "명";
+    el.clubDetailBody.hidden = false;
+
+    club.people.forEach(function (n) { el.clubDetailPeople.appendChild(makeOwnerChip(n)); });
+    el.clubDetailPeople.hidden = club.people.length === 0;
+    club.items.forEach(function (it) { el.clubDetailPosts.appendChild(makeClubPost(it)); });
+  }
+
   function updateNav() {
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       var nav = a.getAttribute("data-nav");
-      if (nav === state.view || (state.view === "shelf" && nav === "people")) {
-        // 개인 서재는 '참여자'에 속한다
+      // 개인 서재는 '참여자'에, 모임 상세는 '독후모임'에 속한다
+      var belongs = nav === state.view
+        || (state.view === "shelf" && nav === "people")
+        || (state.view === "clubDetail" && nav === "club");
+      if (belongs) {
         if (state.view === "shelf" && nav === "plaza") a.removeAttribute("aria-current");
         else a.setAttribute("aria-current", "page");
       } else {
@@ -1193,8 +1632,11 @@ body.modal-open{overflow:hidden}
     body.classList.remove("is-loading", "is-error");
     var total = state.items ? state.items.length : 0;
     var peopleN = state.people ? state.people.length : 0;
+    var clubN = state.clubs ? state.clubs.length : 0;
     el.tabCntAll.textContent = String(total);
     el.tabCntPeople.textContent = String(peopleN);
+    el.tabCntClub.textContent = String(clubN);
+    el.tabCntClub.hidden = clubN === 0;   // 모임이 없으면 숫자 배지 없이 깔끔하게
 
     if (state.loading && !state.fetchedAt) {
       el.statusText.textContent = "불러오는 중";
@@ -1210,7 +1652,7 @@ body.modal-open{overflow:hidden}
       var clock = fmtClock(state.fetchedAt);
       el.statusText.textContent = isNarrow()
         ? (clock + " 기준")
-        : (clock + " 기준 · 책 " + total + "권 · 서재 " + peopleN + "곳");
+        : (clock + " 기준 · 책 " + total + "권 · 서재 " + peopleN + "곳" + (clubN > 0 ? " · 모임 " + clubN + "개" : ""));
     } else {
       el.statusText.textContent = "불러오는 중";
       body.classList.add("is-loading");
@@ -1222,20 +1664,33 @@ body.modal-open{overflow:hidden}
     updateStatus();
     if (state.view === "plaza") renderPlaza();
     else if (state.view === "people") renderPeople();
+    else if (state.view === "club") renderClub();
+    else if (state.view === "clubDetail") renderClubDetail();
     else renderShelf();
   }
 
   /* ===================== 라우팅 ===================== */
 
   function viewIdFor(view) {
-    return view === "plaza" ? "viewPlaza" : view === "people" ? "viewPeople" : "viewShelf";
+    if (view === "plaza") return "viewPlaza";
+    if (view === "people") return "viewPeople";
+    if (view === "club") return "viewClub";
+    if (view === "clubDetail") return "viewClubDetail";
+    return "viewShelf";
   }
 
   function handleRoute(scrollTop) {
     var params = new URLSearchParams(location.search);
     var name = (params.get("name") || "").trim();
-    state.view = name ? "shelf" : (location.hash === "#people" ? "people" : "plaza");
+    var club = (params.get("club") || "").trim();
+    var hash = location.hash;
     state.shelfName = name || null;
+    state.clubName = club || null;
+    if (name) state.view = "shelf";
+    else if (club) state.view = "clubDetail";
+    else if (hash === "#people") state.view = "people";
+    else if (hash === "#club") state.view = "club";
+    else state.view = "plaza";
 
     document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
     $(viewIdFor(state.view)).hidden = false;
@@ -1323,10 +1778,10 @@ body.modal-open{overflow:hidden}
   }
 
   document.addEventListener("click", function (ev) {
-    // 책 카드 클릭 → 상세
-    var opener = ev.target.closest ? ev.target.closest(".book-cover-btn, .book-title-btn") : null;
+    // 책 카드·모임 글 클릭 → 상세
+    var opener = ev.target.closest ? ev.target.closest(".book-cover-btn, .book-title-btn, .club-post-cover-btn, .club-post-title-btn") : null;
     if (opener) {
-      var card = opener.closest(".book[data-id]");
+      var card = opener.closest("[data-id]");
       if (card) {
         var it = itemById(card.getAttribute("data-id"));
         if (it) { openModal(it); return; }
@@ -1372,6 +1827,7 @@ body.modal-open{overflow:hidden}
         var items = parseGviz(resp);
         state.items = items;
         state.people = groupPeople(items);
+        state.clubs = groupClubs(items);
         state.byId = {};
         items.forEach(function (it) { state.byId[it.id] = it; });
         state.fetchedAt = new Date();
@@ -1430,6 +1886,24 @@ body.modal-open{overflow:hidden}
     el.shelfRetryBtn = $("shelfRetryBtn");
     el.tabCntAll = $("tabCntAll");
     el.tabCntPeople = $("tabCntPeople");
+    el.tabCntClub = $("tabCntClub");
+    el.clubLoading = $("clubLoading");
+    el.clubError = $("clubError");
+    el.clubGuide = $("clubGuide");
+    el.clubList = $("clubList");
+    el.clubExamples = $("clubExamples");
+    el.clubExampleCard = $("clubExampleCard");
+    el.clubRetryBtn = $("clubRetryBtn");
+    el.clubDetailLoading = $("clubDetailLoading");
+    el.clubDetailError = $("clubDetailError");
+    el.clubDetailNotFound = $("clubDetailNotFound");
+    el.clubDetailHead = $("clubDetailHead");
+    el.clubDetailName = $("clubDetailName");
+    el.clubDetailMeta = $("clubDetailMeta");
+    el.clubDetailBody = $("clubDetailBody");
+    el.clubDetailPeople = $("clubDetailPeople");
+    el.clubDetailPosts = $("clubDetailPosts");
+    el.clubDetailRetryBtn = $("clubDetailRetryBtn");
     el.headerCta = $("headerCta");
     el.heroCta = $("heroCta");
     el.footCta = $("footCta");
@@ -1450,6 +1924,8 @@ body.modal-open{overflow:hidden}
     el.retryBtn.addEventListener("click", function () { fetchNow(true); });
     el.peopleRetryBtn.addEventListener("click", function () { fetchNow(true); });
     el.shelfRetryBtn.addEventListener("click", function () { fetchNow(true); });
+    el.clubRetryBtn.addEventListener("click", function () { fetchNow(true); });
+    el.clubDetailRetryBtn.addEventListener("click", function () { fetchNow(true); });
 
     skeletonGrid(el.plazaLoading, 6);
     skeletonGrid(el.peopleLoading, 4);
