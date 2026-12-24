@@ -168,6 +168,9 @@ body.is-error .status .dot{background:#D18A19}
   .status .status-long{display:none;}
   .tabs a{padding:0 10px;font-size:13.5px}
   .viewbar-inner{gap:6px}
+  /* 좁은 화면: 헤더 한 줄에 브랜드+글 올리기만 두어 가로 넘침을 막는다 (광장·참여자 전환은 아래 탭이 맡는다) */
+  .top-nav{display:none}
+  .header-cta{margin-left:auto}
 }
 @media (min-width:760px){
   .tabs a{height:38px;padding:0 18px;font-size:14.5px}
