@@ -358,8 +358,9 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
               <label class="field-label" for="fTitle">책 제목</label>
               <span class="req" aria-hidden="true">*</span>
             </div>
-            <input class="input" id="fTitle" name="entry.2132646534" type="text" maxlength="120" placeholder="예: 듣기의 기술" aria-describedby="fTitleErr" required>
+            <input class="input" id="fTitle" name="entry.2132646534" type="text" maxlength="120" placeholder="예: 듣기의 기술" aria-describedby="fTitleErr kyoboHint" required>
             <p class="field-error" id="fTitleErr" role="alert" hidden></p>
+            <p class="kyobo-tip" id="kyoboHint">제목을 먼저 적고 아래 교보문고 버튼을 누르면 바로 이 책이 검색돼요.</p>
           </div>
           <div class="field">
             <div class="field-head">
@@ -382,7 +383,6 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
             <input class="input" id="fCover" name="entry.1997370032" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://... (표지 이미지 주소)" aria-describedby="copyGuide coverStatus">
             <a class="kyobo-btn" id="kyoboLink" href="https://search.kyobobook.co.kr/" target="_blank" rel="noopener">교보문고 책 검색 바로가기 <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="kyobo-tip" id="kyoboHint">위 ‘책 제목’을 먼저 적은 뒤 누르면 교보문고에서 바로 그 책이 검색돼요.</p>
           <p class="copy-guide" id="copyGuide">
             <b>복사 방법</b><span class="sep">·</span>PC: 표지 우클릭 → ‘이미지 주소 복사’ <span class="sep">/</span> 폰: 표지 길게 누르기 → ‘이미지 주소 복사’
             <br>비워 두면 제목과 지은이로 기본 표지를 만듭니다.
