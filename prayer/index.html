@@ -145,6 +145,29 @@ body.is-paused .dial-time{opacity:.82}
 .dial-status{font-size:12px;letter-spacing:.18em;color:var(--muted);min-height:16px}
 body.is-running .dial-status{color:var(--mode)}
 
+/* ── 3단계 흐름: 준비 · 기도 · 마무리 ────────────── */
+body{--stage:#D6B26E}
+body[data-stage="prep"]{--stage:#DCC79A}
+body[data-stage="pray"]{--stage:#D6B26E}
+body[data-stage="close"]{--stage:#D9A07E}
+body[data-stage="done"]{--stage:#EDD097}
+body.is-praying .ring .prog{stroke:var(--stage)}
+body.is-praying .dial-status{color:var(--stage)}
+.stage-track{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 2px;font-size:12.5px;letter-spacing:.03em;color:var(--faint);white-space:nowrap}
+.stage-node{display:inline-flex;align-items:center;gap:5px;transition:color .3s ease}
+.stage-node .sdot{width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(214,178,110,.36);background:transparent;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.stage-node.is-done{color:var(--muted)}
+.stage-node.is-done .sdot{background:var(--gold);border-color:var(--gold);opacity:.7}
+.stage-node.is-active{color:var(--stage);font-weight:700}
+.stage-node.is-active .sdot{background:var(--stage);border-color:var(--stage);box-shadow:0 0 9px var(--stage)}
+.stage-node.is-skip{opacity:.45}
+.stage-node.is-skip .sdot{border-style:dashed}
+.stage-sep{width:14px;height:1px;background:linear-gradient(90deg,rgba(214,178,110,.34),rgba(214,178,110,.14));flex:none}
+.next-bell{margin:5px 0 0;text-align:center;font-size:12.5px;letter-spacing:.03em;color:var(--muted);min-height:18px;font-variant-numeric:tabular-nums}
+.next-bell b{color:var(--stage);font-weight:600}
+.flow-line{margin:9px 2px 0;text-align:center;font-size:12.5px;line-height:1.6;letter-spacing:.01em;color:var(--muted)}
+.flow-line b{color:var(--gold-hi);font-weight:600}
+
 /* ── 말씀 카드 ───────────────────────────────────── */
 .verse-card{position:relative;margin:2px 0 0;padding:14px 18px 14px 22px;border-radius:14px;border:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(242,236,225,.048),rgba(242,236,225,.022));overflow:hidden;cursor:pointer;transition:border-color .2s ease,background .2s ease;min-width:0}
 .verse-card::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--mode);opacity:.9;box-shadow:0 0 12px -2px var(--mode)}
@@ -182,6 +205,7 @@ body.is-running .dial-status{color:var(--mode)}
 .sec-note{font-size:12px;color:var(--faint);letter-spacing:.01em}
 
 .presets{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.presets.cols-6{grid-template-columns:repeat(6,1fr)}
 .preset{min-height:44px;padding:6px 2px;border-radius:11px;border:1px solid var(--line-soft);background:rgba(242,236,225,.026);color:var(--muted);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
 .preset.is-active{color:#1B140B;background:linear-gradient(180deg,#E8CC93,#D2AC66);border-color:var(--gold);font-weight:700;box-shadow:0 6px 18px -8px rgba(214,178,110,.6)}
 .preset:active{transform:scale(.97)}
@@ -199,18 +223,15 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
 .fine-scale{display:flex;justify-content:space-between;align-items:center;margin-top:-4px;font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
 .fine-val{font-size:13px;font-weight:600;color:var(--cream);letter-spacing:.02em}
 
-.bell-list{display:flex;flex-direction:column;gap:8px}
-.bell-row{display:flex;align-items:stretch;gap:8px;min-width:0}
-.bell-pick{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 12px 9px 14px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(242,236,225,.026);cursor:pointer;transition:border-color .18s ease,background .18s ease}
-.bell-pick.is-active{border-color:rgba(214,178,110,.55);background:rgba(214,178,110,.085)}
-.bell-pick input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.bell-dot{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(214,178,110,.45);position:relative;transition:border-color .18s ease,background .18s ease}
-.bell-pick.is-active .bell-dot{border-color:var(--gold);background:radial-gradient(circle,var(--gold-hi) 0 3.4px,rgba(0,0,0,0) 4px)}
-.bell-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+/* ── 종소리 (싱잉볼 하나) ───────────────────────── */
+.bell-one{display:flex;align-items:center;gap:11px;min-height:60px;padding:9px 10px 9px 14px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(242,236,225,.026)}
+.bell-ico{flex:none;width:22px;height:22px;color:var(--gold);display:block}
+.bell-ico svg,.bell-ico path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bell-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .bell-text strong{font-size:15px;font-weight:600;color:var(--cream);letter-spacing:.02em}
 .bell-text em{font-style:normal;font-size:12px;color:var(--muted);line-height:1.4}
-.bell-play{flex:none;min-width:66px;min-height:56px;padding:6px 8px;border-radius:12px;border:1px solid rgba(214,178,110,.3);background:rgba(214,178,110,.05);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.04em;cursor:pointer}
-.bell-play svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.bell-play{flex:none;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid rgba(214,178,110,.3);background:rgba(214,178,110,.05);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:600;letter-spacing:.03em;cursor:pointer;white-space:nowrap}
+.bell-play svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .bell-play:active{background:rgba(214,178,110,.18)}
 .bell-play.is-playing{background:rgba(214,178,110,.2);color:var(--gold-hi)}
 .bell-play.is-playing svg{animation:chime 1s ease-in-out infinite}
@@ -228,7 +249,7 @@ body.is-praying .masthead,body.is-praying .tabs-bar,body.is-praying .site-foot{d
 body.is-praying main{padding-top:calc(20px + env(safe-area-inset-top))}
 body.is-praying .setup-only{display:none !important}
 .active-only{margin-top:2px}
-.active-text{max-height:36dvh;overflow-y:auto;padding:2px 4px;text-align:center;-webkit-overflow-scrolling:touch}
+.active-text{max-height:31dvh;overflow-y:auto;padding:2px 4px;text-align:center;-webkit-overflow-scrolling:touch}
 .active-label{margin:0 0 8px;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--mode)}
 .active-quote{margin:0;font-family:var(--font-serif);font-size:17px;line-height:1.9;letter-spacing:.005em;color:var(--cream);white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
 .active-ref{margin:8px 0 0;font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--gold)}
@@ -280,6 +301,7 @@ body.is-praying .setup-only{display:none !important}
 .log-mode[data-mode="lords"]{color:#E3B190;border-color:rgba(204,142,104,.45);background:rgba(204,142,104,.09)}
 .log-mode[data-mode="thanks"]{color:#F0DBAD;border-color:rgba(227,201,143,.45);background:rgba(227,201,143,.09)}
 .log-ref{font-family:var(--font-serif);font-size:13px;color:var(--gold);letter-spacing:.03em}
+.log-flow{font-size:12px;color:var(--faint);letter-spacing:.01em}
 .log-note{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--cream);word-break:keep-all;overflow-wrap:anywhere}
 .log-note::before{content:'“';color:var(--gold-lo);margin-right:1px}
 .log-note::after{content:'”';color:var(--gold-lo);margin-left:1px}
@@ -314,6 +336,7 @@ body.is-praying .setup-only{display:none !important}
 .modal-meta{margin:8px 0 0;text-align:center;font-size:13px;color:var(--muted);letter-spacing:.02em}
 .modal-meta strong{font-size:17px;font-weight:700;color:var(--gold-hi);font-variant-numeric:tabular-nums;margin-right:4px}
 .modal-meta .dot{margin:0 7px;color:var(--gold-lo)}
+.modal-flow{margin:7px 0 0;text-align:center;font-size:12px;color:var(--faint);letter-spacing:.02em}
 .modal-quote{margin:16px 0 0;padding:12px 14px;border-left:2px solid rgba(214,178,110,.5);border-radius:0 12px 12px 0;background:rgba(242,236,225,.035);max-height:24dvh;overflow-y:auto}
 .modal-verse{margin:0;font-family:var(--font-serif);font-size:15px;line-height:1.8;color:var(--cream);white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
 .modal-ref{margin:6px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--gold);text-align:right}
@@ -420,9 +443,23 @@ body.is-praying .setup-only{display:none !important}
         <span>기도 시작</span>
         <span class="start-sub" id="startSub">10분</span>
       </button>
+      <p class="flow-line" id="flowLine"></p>
+
+      <section class="sec" aria-labelledby="secPrep">
+        <div class="sec-head"><h2 class="sec-title" id="secPrep">준비 시간</h2><span class="sec-note">끝나면 종이 울리고 기도가 시작됩니다</span></div>
+        <div class="presets cols-6" id="prepPresets" role="group" aria-label="준비 시간 프리셋"></div>
+        <div class="fine">
+          <button type="button" class="step" id="prepMinus" aria-label="준비 시간 1초 줄이기">−</button>
+          <div class="fine-mid">
+            <input type="range" id="prepRange" min="0" max="300" step="1" value="10" aria-label="준비 시간 (초)">
+            <div class="fine-scale"><span>0초</span><span class="fine-val" id="prepVal">10초</span><span>5분</span></div>
+          </div>
+          <button type="button" class="step" id="prepPlus" aria-label="준비 시간 1초 늘리기">+</button>
+        </div>
+      </section>
 
       <section class="sec" aria-labelledby="secTime">
-        <div class="sec-head"><h2 class="sec-title" id="secTime">시간</h2><span class="sec-note">1분에서 120분까지</span></div>
+        <div class="sec-head"><h2 class="sec-title" id="secTime">기도 시간</h2><span class="sec-note">1분에서 120분까지</span></div>
         <div class="presets" id="presets" role="group" aria-label="기도 시간 프리셋 (분)"></div>
         <div class="fine">
           <button type="button" class="step" id="minusBtn" aria-label="1분 줄이기">−</button>
@@ -434,15 +471,42 @@ body.is-praying .setup-only{display:none !important}
         </div>
       </section>
 
+      <section class="sec" aria-labelledby="secClose">
+        <div class="sec-head"><h2 class="sec-title" id="secClose">마무리 시간</h2><span class="sec-note">기도 종 뒤 여운, 끝나면 전체 종료 종</span></div>
+        <div class="presets cols-6" id="closePresets" role="group" aria-label="마무리 시간 프리셋"></div>
+        <div class="fine">
+          <button type="button" class="step" id="closeMinus" aria-label="마무리 시간 1초 줄이기">−</button>
+          <div class="fine-mid">
+            <input type="range" id="closeRange" min="0" max="600" step="1" value="60" aria-label="마무리 시간 (초)">
+            <div class="fine-scale"><span>0초</span><span class="fine-val" id="closeVal">1분</span><span>10분</span></div>
+          </div>
+          <button type="button" class="step" id="closePlus" aria-label="마무리 시간 1초 늘리기">+</button>
+        </div>
+      </section>
+
       <section class="sec" aria-labelledby="secBell">
-        <div class="sec-head"><h2 class="sec-title" id="secBell">종소리</h2><span class="sec-note">시작·중간·마침에 울립니다</span></div>
-        <div class="bell-list" id="bellList" role="radiogroup" aria-label="종소리 선택"></div>
-        <div class="sub-head"><span class="sub-title">중간 종 간격</span></div>
+        <div class="sec-head"><h2 class="sec-title" id="secBell">종소리</h2><span class="sec-note">준비 끝 · 기도 끝 · 전체 종료에 울립니다</span></div>
+        <div class="bell-one">
+          <svg class="bell-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 8.2c.9-1.5 2-2.3 3-2.3s2.1.8 3 2.3"/><path d="M12 2.5v2"/></svg>
+          <span class="bell-text"><strong>싱잉볼</strong><em>SlapAlert · CC0</em></span>
+          <button type="button" class="bell-play" id="bellPreview" aria-label="싱잉볼 미리 듣기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>미리 듣기</span>
+          </button>
+        </div>
+        <div class="sub-head"><span class="sub-title">중간 종 간격 · 기도 시간에만 울립니다</span></div>
         <div class="intervals" id="intervals" role="group" aria-label="중간 종 간격"></div>
       </section>
     </div>
 
     <div class="active-only" id="activePanel" hidden>
+      <div class="stage-track" id="stageTrack" aria-label="진행 단계">
+        <span class="stage-node" data-stage="prep"><span class="sdot" aria-hidden="true"></span>준비</span>
+        <span class="stage-sep" aria-hidden="true"></span>
+        <span class="stage-node" data-stage="pray"><span class="sdot" aria-hidden="true"></span>기도</span>
+        <span class="stage-sep" aria-hidden="true"></span>
+        <span class="stage-node" data-stage="close"><span class="sdot" aria-hidden="true"></span>마무리</span>
+      </div>
+      <p class="next-bell" id="nextBell"></p>
       <div class="active-text" id="activeText">
         <p class="active-label" id="activeLabel">지금 읽는 말씀</p>
         <blockquote class="active-quote" id="activeQuote"></blockquote>
@@ -468,11 +532,11 @@ body.is-praying .setup-only{display:none !important}
 
     <div class="sec-head spaced"><h2 class="sec-title">사용 안내</h2></div>
     <ol class="howto">
-      <li><span class="how-n">1</span><span>기도 방식을 고르고 시간을 정한 뒤 <b>기도 시작</b>을 누릅니다.</span></li>
-      <li><span class="how-n">2</span><span>시작·중간·마침에 종이 울리고, 기도 중에는 고른 말씀이 화면 가운데 머뭅니다.</span></li>
+      <li><span class="how-n">1</span><span>기도 방식과 <b>준비 · 기도 · 마무리</b> 시간을 정한 뒤 <b>기도 시작</b>을 누릅니다.</span></li>
+      <li><span class="how-n">2</span><span><b>준비 시간</b>이 끝나면 종이 울리고 기도가 시작됩니다. <b>기도 시간</b>이 끝나면 다시 종이 울리고, <b>마무리 시간</b>이 지나면 마지막 종과 함께 기도가 맙니다. 0초로 둔 단계는 건너뜁니다.</span></li>
       <li><span class="how-n">3</span><span>화면이 켜져 있는 동안 종소리가 가장 잘 울립니다. 소리를 켜 두고, 화면을 끄지 않은 채 기도해 주세요. (홈 화면에 추가한 앱은 기도 중 화면이 꺼지지 않도록 잡아 줍니다.)</span></li>
     </ol>
-    <p class="src-note">성경 본문 · 개역개정판 © 대한성서공회<br>종소리 녹음 · 기본 싱잉볼 SlapAlert (CC0) · 예배당 종 Work With Sounds (CC BY 4.0) · 차임 the_very_Real_Horst (CC0) · 싱잉볼 JAMBATI eu (CC BY 4.0) · 깊은 싱잉볼 JAMBATI (CC BY 4.0)</p>
+    <p class="src-note">성경 본문 · 개역개정판 © 대한성서공회<br>종소리 · SlapAlert 싱잉볼 (CC0)</p>
   </section>
 
   <!-- ③ 기록 -->
@@ -501,6 +565,7 @@ body.is-praying .setup-only{display:none !important}
     <svg class="modal-cross" viewBox="0 0 32 48" aria-hidden="true"><line x1="16" y1="2.5" x2="16" y2="45.5"/><line x1="4.5" y1="15.5" x2="27.5" y2="15.5"/></svg>
     <h2 class="modal-title" id="modalTitle">기도를 마치며</h2>
     <p class="modal-meta"><strong id="modalTime">10분</strong><span class="dot">·</span><span id="modalMode">침묵 기도</span></p>
+    <p class="modal-flow" id="modalFlow"></p>
     <div class="modal-quote">
       <p class="modal-verse" id="modalVerse"></p>
       <p class="modal-ref" id="modalRef"></p>
@@ -518,11 +583,7 @@ body.is-praying .setup-only{display:none !important}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sr-only" id="live" aria-live="polite"></div>
 
-<audio id="aud-user_bowl" data-bell="user_bowl" src="audio/user_singing_bowl.mp3" preload="auto"></audio>
-<audio id="aud-temple" data-bell="temple" src="audio/chapel_bell_real.mp3" preload="auto"></audio>
-<audio id="aud-chime" data-bell="chime" src="audio/chime_real.mp3" preload="auto"></audio>
-<audio id="aud-bowl" data-bell="bowl" src="audio/singing_bowl_real.mp3" preload="auto"></audio>
-<audio id="aud-sakya" data-bell="sakya" src="audio/sakya_style_bowl_real.mp3" preload="auto"></audio>
+<audio id="aud-bell" src="audio/user_singing_bowl.mp3" preload="auto"></audio>
 
 <script>
 (function(){
@@ -576,15 +637,11 @@ body.is-praying .setup-only{display:none !important}
     lords:'주님께서 가르쳐 주신 기도로 시작합니다.',
     thanks:'오늘 주신 세 가지를 떠올리며 감사로 시작합니다.'
   };
-  var BELL_DEFAULT = 'user_bowl';
-  var BELLS = {
-    user_bowl:{name:'내 싱잉볼 (기본)', desc:'직접 고르신 SlapAlert 싱잉볼', el:null},
-    temple:{name:'예배당 종', desc:'낮고 묵직하게 번지는 종소리', el:null},
-    chime:{name:'부드러운 차임', desc:'맑고 잔잔한 차임', el:null},
-    bowl:{name:'고요한 울림', desc:'길게 이어지는 깊은 울림', el:null},
-    sakya:{name:'깊은 싱잉볼 (사캬풍)', desc:'낮고 깊고 따뜻하게 길게 퍼지는 소리', el:null}
-  };
-  var BELL_KEYS = ['user_bowl','temple','chime','bowl','sakya'];
+  /* 종소리는 싱잉볼 하나뿐이다. (SlapAlert 싱잉볼, CC0 · audio/user_singing_bowl.mp3)
+     예전에 저장된 pref:bell · pref:bellDefault 값은 읽지 않고 안전하게 무시한다. */
+  var BELL_ID = 'user_bowl';
+  var STAGES = ['prep','pray','close'];
+  var STAGE_LABEL = { prep:'준비 중', pray:'기도 중', close:'마무리 · 여운', done:'기도 마침' };
   var INTERVALS = [
     {id:'none', name:'없음'},
     {id:'half', name:'절반'},
@@ -593,7 +650,12 @@ body.is-praying .setup-only{display:none !important}
     {id:'15', name:'15분'}
   ];
   var PRESETS = [5,10,15,20,30,45,60];
-  var PREFS = {minutes:'pref:minutes', bell:'pref:bell', bellDefault:'pref:bellDefault', interval:'pref:interval', mode:'pref:mode'};
+  var PREP_PRESETS = [0,5,10,15,30,60];
+  var CLOSE_PRESETS = [0,30,60,120,180,300];
+  var PREP_STEP = 1, PREP_MAX = 300;
+  var CLOSE_STEP = 1, CLOSE_MAX = 600;
+  var DEFAULT_PREP_SEC = 10, DEFAULT_CLOSE_SEC = 60;
+  var PREFS = {minutes:'pref:minutes', prepSec:'pref:prepSec', closeSec:'pref:closeSec', interval:'pref:interval', mode:'pref:mode'};
 
   var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>';
@@ -601,20 +663,24 @@ body.is-praying .setup-only{display:none !important}
 
   /* ─────────────── 상태 ─────────────── */
   var state = {
-    mode:'silence', minutes:10, bell:BELL_DEFAULT, interval:'none',
+    mode:'silence', minutes:10, prepSec:DEFAULT_PREP_SEC, closeSec:DEFAULT_CLOSE_SEC, interval:'none',
     verseIdx:0,
     tab:'pray',
     status:'idle',           /* idle | running | paused | finished */
-    totalSec:0, remainingSec:0, endAt:0, startedAt:0,
-    midMarks:[], midFired:[], endFired:false,
+    stage:'idle',            /* idle | prep | pray | close | done */
+    stageTotal:0, stageRemaining:0, stageEndAt:0,
+    prayTotalSec:0, prayRemainingSec:0,
+    startedAt:0,
+    midMarks:[], midFired:[],
     timer:null, wakeLock:null,
     confirmKey:null, previewTimer:null,
-    lastElapsed:0, completedNatural:false
+    lastPrayedSec:0, completedNatural:false
   };
 
   var R = 132;
   var C = 2 * Math.PI * R;
   var ringProg, ringDot, dialTime, dialStatus, dial, liveEl, toastEl, toastTimer = null;
+  var bellEl = null;
   var bellBusyUntil = 0;
   var audioUnlocked = false;
 
@@ -680,8 +746,6 @@ body.is-praying .setup-only{display:none !important}
     return storage.set(key, val);
   }
   function savePref(name, value){ writeLS(PREFS[name], String(value)); }
-  /* 종소리를 직접 고르면 그 선택을 새 기본값 위에 남긴다. 고른 적이 없으면 언제나 BELL_DEFAULT. */
-  function saveBell(key){ savePref('bell', key); writeLS(PREFS.bellDefault, BELL_DEFAULT); }
 
   function dailyIndex(){
     var now = new Date();
@@ -695,7 +759,15 @@ body.is-praying .setup-only{display:none !important}
     return pad2(Math.floor(sec/60)) + ':' + pad2(sec%60);
   }
   function fmtShort(sec){
-    sec = Math.max(1, Math.round(Number(sec) || 0));
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    if(sec < 60) return sec + '초';
+    var m = Math.floor(sec/60), s = sec % 60;
+    return s === 0 ? m + '분' : m + '분 ' + s + '초';
+  }
+  /* 시간 길이 표기 — 0은 '없음' (준비·마무리 시간에 0초를 두면 건너뜄다는 뜻) */
+  function fmtDur(sec){
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    if(sec === 0) return '없음';
     if(sec < 60) return sec + '초';
     var m = Math.floor(sec/60), s = sec % 60;
     return s === 0 ? m + '분' : m + '분 ' + s + '초';
@@ -733,51 +805,37 @@ body.is-praying .setup-only{display:none !important}
 
   /* ─────────────── 오디오 ─────────────── */
   function setupAudio(){
-    BELL_KEYS.forEach(function(k){
-      BELLS[k].el = document.getElementById('aud-' + k);
-    });
+    bellEl = document.getElementById('aud-bell');
   }
+  /* 「기도 시작」·미리 듣기 같은 제스처 안에서 한 번 불러, 이후 전환 때 종이 울리게 한다. */
   function unlockAudio(){
-    if(audioUnlocked) return;
+    if(audioUnlocked || !bellEl) return;
     audioUnlocked = true;
-    BELL_KEYS.forEach(function(k){
-      var a = BELLS[k].el;
-      if(!a) return;
-      try{
-        a.muted = true;
-        try{ a.load(); }catch(e){}
-        var p = a.play();
-        if(p && p.then){
-          p.then(function(){
-            if(Date.now() > bellBusyUntil){
-              try{ a.pause(); a.currentTime = 0; }catch(e){}
-            }
-            a.muted = false;
-          }).catch(function(){ a.muted = false; });
-        }else{
-          try{ a.pause(); a.currentTime = 0; }catch(e){}
-          a.muted = false;
-        }
-      }catch(e){ try{ a.muted = false; }catch(_){} }
-    });
+    try{
+      bellEl.muted = true;
+      try{ bellEl.load(); }catch(e){}
+      var p = bellEl.play();
+      if(p && p.then){
+        p.then(function(){
+          if(Date.now() > bellBusyUntil){
+            try{ bellEl.pause(); bellEl.currentTime = 0; }catch(e){}
+          }
+          bellEl.muted = false;
+        }).catch(function(){ bellEl.muted = false; audioUnlocked = false; });
+      }else{
+        if(Date.now() > bellBusyUntil){ try{ bellEl.pause(); bellEl.currentTime = 0; }catch(e){} }
+        bellEl.muted = false;
+      }
+    }catch(e){ try{ bellEl.muted = false; }catch(_){} audioUnlocked = false; }
   }
-  function stopOtherBells(except){
-    BELL_KEYS.forEach(function(k){
-      var a = BELLS[k].el;
-      if(a && a !== except){ try{ a.pause(); a.currentTime = 0; }catch(e){} }
-    });
-  }
-  function playBell(key, vol){
-    var b = BELLS[key] || BELLS[BELL_DEFAULT];
-    var a = b.el;
-    if(!a) return;
-    stopOtherBells(a);
+  function playBell(vol){
+    if(!bellEl) return;
     bellBusyUntil = Date.now() + 2200;
     try{
-      a.muted = false;
-      a.currentTime = 0;
-      a.volume = (typeof vol === 'number') ? vol : 0.9;
-      var p = a.play();
+      bellEl.muted = false;
+      bellEl.currentTime = 0;
+      bellEl.volume = (typeof vol === 'number') ? vol : 0.9;
+      var p = bellEl.play();
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
   }
@@ -802,8 +860,14 @@ body.is-praying .setup-only{display:none !important}
 
   function updateDial(){
     var isIdle = state.status === 'idle';
-    var total = isIdle ? state.minutes * 60 : (state.totalSec || state.minutes * 60);
-    var remain = isIdle ? total : (state.status === 'finished' ? 0 : state.remainingSec);
+    var total, remain;
+    if(isIdle){
+      total = state.minutes * 60;
+      remain = total;
+    }else{
+      total = state.stageTotal || 0;
+      remain = state.status === 'finished' ? 0 : state.stageRemaining;
+    }
     var p = total > 0 ? clamp(remain / total, 0, 1) : 0;
     ringProg.style.strokeDasharray = String(C);
     ringProg.style.strokeDashoffset = String(C * (1 - p));
@@ -812,11 +876,54 @@ body.is-praying .setup-only{display:none !important}
     dialTime.textContent = fmtClock(remain);
     var label;
     if(state.status === 'idle') label = MODE_NAME[state.mode] || '';
-    else if(state.status === 'running') label = '남은 시간';
-    else if(state.status === 'paused') label = '잠시 멈춤';
-    else label = '아멘';
+    else if(state.status === 'finished') label = STAGE_LABEL.done;
+    else label = STAGE_LABEL[state.stage] || '';
+    if(state.status === 'paused') label += ' · 멈춤';
     dialStatus.textContent = label;
     dial.setAttribute('aria-label', '기도 타이머, ' + label + ' ' + fmtClock(remain));
+  }
+
+  /* ─────────────── 단계 표시 (준비 → 기도 → 마무리) ─────────────── */
+  function updateStageUI(){
+    document.body.dataset.stage = state.status === 'idle' ? 'idle' : state.stage;
+    var nodes = $$('#stageTrack .stage-node');
+    if(!nodes.length) return;
+    var cur = state.stage === 'done' ? STAGES.length : STAGES.indexOf(state.stage);
+    var skip = { prep: state.prepSec <= 0, pray: false, close: state.closeSec <= 0 };
+    nodes.forEach(function(n){
+      var st = n.dataset.stage;
+      var i = STAGES.indexOf(st);
+      n.classList.remove('is-done', 'is-active', 'is-skip');
+      if(state.status === 'finished' || cur > i) n.classList.add('is-done');
+      else if(cur === i) n.classList.add('is-active');
+      if(skip[st] && !n.classList.contains('is-active')) n.classList.add('is-skip');
+    });
+    updateNextBell();
+  }
+  function updateNextBell(){
+    var el = $('#nextBell');
+    if(!el) return;
+    if(state.status === 'idle' || state.status === 'finished'){ el.textContent = ''; return; }
+    if(state.status === 'paused'){ el.textContent = '잠시 멈춤 · 계속하기를 누르면 이어집니다'; return; }
+    var txt = '';
+    if(state.stage === 'prep'){
+      txt = '다음 종 · ' + fmtShort(Math.max(1, state.stageRemaining)) + ' 후';
+    }else if(state.stage === 'pray'){
+      var elapsed = state.prayTotalSec - state.prayRemainingSec;
+      var nextMid = null;
+      for(var i = 0; i < state.midMarks.length; i++){
+        if(!state.midFired[i]){ nextMid = state.midMarks[i]; break; }
+      }
+      var toEnd = state.prayRemainingSec;
+      if(nextMid !== null && (nextMid - elapsed) > 0 && (nextMid - elapsed) < toEnd){
+        txt = '중간 종 · ' + fmtShort(nextMid - elapsed) + ' 후';
+      }else{
+        txt = '다음 종 · 기도 끝 ' + fmtClock(toEnd);
+      }
+    }else if(state.stage === 'close'){
+      txt = '전체 종료 종 · ' + fmtShort(Math.max(1, state.stageRemaining)) + ' 후';
+    }
+    el.textContent = txt;
   }
 
   /* ─────────────── 기도 방식 ─────────────── */
@@ -907,17 +1014,22 @@ body.is-praying .setup-only{display:none !important}
   }
 
   /* ─────────────── 시간 ─────────────── */
+  function makePreset(wrap, label, aria, onPick){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'preset';
+    b.textContent = label;
+    b.setAttribute('aria-label', aria || label);
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', onPick);
+    wrap.appendChild(b);
+    return b;
+  }
   function buildPresets(){
     var wrap = $('#presets');
     PRESETS.forEach(function(n){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'preset';
+      var b = makePreset(wrap, n + '분', n + '분', function(){ setMinutes(n, true); });
       b.dataset.min = String(n);
-      b.textContent = n + '분';
-      b.setAttribute('aria-label', n + '분');
-      b.addEventListener('click', function(){ setMinutes(n, true); });
-      wrap.appendChild(b);
     });
   }
   function setMinutes(n, save){
@@ -938,84 +1050,89 @@ body.is-praying .setup-only{display:none !important}
     }
     $('#minVal').textContent = state.minutes + '분';
     $('#startSub').textContent = state.minutes + '분';
+    updateFlowLine();
     updateDial();
   }
 
-  /* ─────────────── 종소리 ─────────────── */
-  function buildBells(){
-    var list = $('#bellList');
-    BELL_KEYS.forEach(function(key){
-      var b = BELLS[key];
-      var row = document.createElement('div');
-      row.className = 'bell-row';
-
-      var label = document.createElement('label');
-      label.className = 'bell-pick';
-      label.dataset.bell = key;
-
-      var input = document.createElement('input');
-      input.type = 'radio';
-      input.name = 'bell';
-      input.value = key;
-      input.addEventListener('change', function(){
-        if(input.checked){ state.bell = key; saveBell(key); syncBellUI(); }
-      });
-
-      var dot = document.createElement('span');
-      dot.className = 'bell-dot';
-      dot.setAttribute('aria-hidden', 'true');
-
-      var txt = document.createElement('span');
-      txt.className = 'bell-text';
-      var nm = document.createElement('strong');
-      nm.textContent = b.name;
-      var ds = document.createElement('em');
-      ds.textContent = b.desc;
-      txt.appendChild(nm);
-      txt.appendChild(ds);
-
-      label.appendChild(input);
-      label.appendChild(dot);
-      label.appendChild(txt);
-
-      var play = document.createElement('button');
-      play.type = 'button';
-      play.className = 'bell-play';
-      play.dataset.preview = key;
-      play.setAttribute('aria-label', b.name + ' 미리듣기');
-      play.innerHTML = ICON_PLAY + '<span>듣기</span>';
-      play.addEventListener('click', function(){ previewBell(key); });
-
-      row.appendChild(label);
-      row.appendChild(play);
-      list.appendChild(row);
+  /* 준비 시간 (기도 전) */
+  function buildPrepPresets(){
+    var wrap = $('#prepPresets');
+    PREP_PRESETS.forEach(function(n){
+      var b = makePreset(wrap, n === 0 ? '없음' : fmtDur(n), n === 0 ? '준비 시간 없음' : '준비 시간 ' + fmtDur(n), function(){ setPrepSec(n, true); });
+      b.dataset.sec = String(n);
     });
   }
-  function previewBell(key){
-    if(state.bell !== key){ state.bell = key; saveBell(key); syncBellUI(); }
-    playBell(key, 0.9);
-    var btn = document.querySelector('.bell-play[data-preview="' + key + '"]');
-    if(btn){
-      var sp = btn.querySelector('span');
-      $$('.bell-play').forEach(function(x){ if(x !== btn){ x.classList.remove('is-playing'); var s = x.querySelector('span'); if(s) s.textContent = '듣기'; } });
-      btn.classList.add('is-playing');
-      if(sp) sp.textContent = '울림';
-      if(state.previewTimer) clearTimeout(state.previewTimer);
-      state.previewTimer = setTimeout(function(){
-        btn.classList.remove('is-playing');
-        var s2 = btn.querySelector('span'); if(s2) s2.textContent = '듣기';
-      }, 1500);
+  function setPrepSec(sec, save){
+    state.prepSec = clamp(Math.round(Number(sec) / PREP_STEP) * PREP_STEP, 0, PREP_MAX);
+    syncPrepUI();
+    if(save) savePref('prepSec', state.prepSec);
+  }
+  function syncPrepUI(){
+    $$('#prepPresets .preset').forEach(function(b){
+      var on = Number(b.dataset.sec) === state.prepSec;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var range = $('#prepRange');
+    if(range){
+      if(Number(range.value) !== state.prepSec) range.value = state.prepSec;
+      range.style.setProperty('--fill', ((state.prepSec / PREP_MAX) * 100).toFixed(2) + '%');
     }
-  }
-  function syncBellUI(){
-    $$('#bellList .bell-pick').forEach(function(l){
-      var on = l.dataset.bell === state.bell;
-      l.classList.toggle('is-active', on);
-      var inp = l.querySelector('input');
-      if(inp) inp.checked = on;
-    });
+    $('#prepVal').textContent = fmtDur(state.prepSec);
+    updateFlowLine();
   }
 
+  /* 마무리 시간 (기도 종 뒤 → 전체 종료 종까지) */
+  function buildClosePresets(){
+    var wrap = $('#closePresets');
+    CLOSE_PRESETS.forEach(function(n){
+      var b = makePreset(wrap, n === 0 ? '없음' : fmtDur(n), n === 0 ? '마무리 시간 없음' : '마무리 시간 ' + fmtDur(n), function(){ setCloseSec(n, true); });
+      b.dataset.sec = String(n);
+    });
+  }
+  function setCloseSec(sec, save){
+    state.closeSec = clamp(Math.round(Number(sec) / CLOSE_STEP) * CLOSE_STEP, 0, CLOSE_MAX);
+    syncCloseUI();
+    if(save) savePref('closeSec', state.closeSec);
+  }
+  function syncCloseUI(){
+    $$('#closePresets .preset').forEach(function(b){
+      var on = Number(b.dataset.sec) === state.closeSec;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var range = $('#closeRange');
+    if(range){
+      if(Number(range.value) !== state.closeSec) range.value = state.closeSec;
+      range.style.setProperty('--fill', ((state.closeSec / CLOSE_MAX) * 100).toFixed(2) + '%');
+    }
+    $('#closeVal').textContent = fmtDur(state.closeSec);
+    updateFlowLine();
+  }
+
+  function flowText(prep, pray, close){
+    return '준비 ' + fmtDur(prep) + ' → 기도 ' + fmtDur(pray) + ' → 마무리 ' + fmtDur(close);
+  }
+  function updateFlowLine(){
+    var el = $('#flowLine');
+    if(!el) return;
+    el.textContent = flowText(state.prepSec, state.minutes * 60, state.closeSec) + ' · 종 ' + (2 + (state.closeSec > 0 ? 1 : 0)) + '회';
+  }
+
+  /* ─────────────── 종소리 (싱잉볼 하나) ─────────────── */
+  function previewBell(){
+    playBell(0.9);
+    var btn = $('#bellPreview');
+    if(!btn) return;
+    var sp = btn.querySelector('span');
+    btn.classList.add('is-playing');
+    if(sp) sp.textContent = '울림';
+    if(state.previewTimer) clearTimeout(state.previewTimer);
+    state.previewTimer = setTimeout(function(){
+      btn.classList.remove('is-playing');
+      if(sp) sp.textContent = '미리 듣기';
+    }, 1500);
+  }
   function buildIntervals(){
     var wrap = $('#intervals');
     INTERVALS.forEach(function(it){
@@ -1091,7 +1208,7 @@ body.is-praying .setup-only{display:none !important}
     showToast('이 말씀으로 기도할 준비가 되었습니다');
   }
 
-  /* ─────────────── 타이머 ─────────────── */
+  /* ─────────────── 타이머 (준비 → 기도 → 마무리) ─────────────── */
   function computeMidMarks(totalSec, interval){
     if(interval === 'none') return [];
     if(interval === 'half') return totalSec >= 120 ? [Math.round(totalSec / 2)] : [];
@@ -1102,17 +1219,30 @@ body.is-praying .setup-only{display:none !important}
     return arr;
   }
 
+  function enterStage(stage, now){
+    state.stage = stage;
+    state.stageTotal = stage === 'prep' ? state.prepSec : (stage === 'pray' ? state.prayTotalSec : state.closeSec);
+    state.stageRemaining = state.stageTotal;
+    state.stageEndAt = now + state.stageTotal * 1000;
+    updateStageUI();
+    updateDial();
+  }
+  function enterPrayStage(now){
+    state.midMarks = computeMidMarks(state.prayTotalSec, state.interval);
+    state.midFired = state.midMarks.map(function(){ return false; });
+    enterStage('pray', now);
+  }
+
   function startTimer(){
     if(state.status !== 'idle') return;
-    var total = state.minutes * 60;
-    state.totalSec = total;
-    state.remainingSec = total;
-    state.startedAt = Date.now();
-    state.endAt = state.startedAt + total * 1000;
-    state.midMarks = computeMidMarks(total, state.interval);
-    state.midFired = state.midMarks.map(function(){ return false; });
-    state.endFired = false;
+    unlockAudio();                        /* 「기도 시작」 제스처 안에서 오디오 잠금 해제 */
+    var now = Date.now();
+    state.prayTotalSec = state.minutes * 60;
+    state.prayRemainingSec = state.prayTotalSec;
+    state.midMarks = []; state.midFired = [];
+    state.startedAt = now;
     state.completedNatural = false;
+    state.lastPrayedSec = 0;
     state.status = 'running';
 
     document.body.classList.add('is-praying', 'is-running');
@@ -1121,10 +1251,15 @@ body.is-praying .setup-only{display:none !important}
     $('#setupWrap').hidden = true;
 
     updatePauseBtn();
-    updateDial();
     window.scrollTo(0, 0);
-    playBell(state.bell, 0.9);
     requestWake();
+
+    if(state.prepSec > 0){
+      enterStage('prep', now);              /* 준비 시간 → 끝나면 종 ① */
+    }else{
+      playBell(0.9);                        /* 준비 없음: 시작 직후 종 1회 */
+      enterPrayStage(now);
+    }
     startTick();
   }
 
@@ -1136,29 +1271,52 @@ body.is-praying .setup-only{display:none !important}
   function tick(){
     if(state.status !== 'running') return;
     var now = Date.now();
-    var remainMs = state.endAt - now;
+    var remainMs = state.stageEndAt - now;
     var rem = Math.max(0, Math.ceil(remainMs / 1000));
-    if(rem > state.totalSec) rem = state.totalSec;
-    if(rem !== state.remainingSec){
-      state.remainingSec = rem;
+    if(rem > state.stageTotal) rem = state.stageTotal;
+    if(rem !== state.stageRemaining){
+      state.stageRemaining = rem;
+      if(state.stage === 'pray') state.prayRemainingSec = rem;
       updateDial();
+      updateNextBell();
     }
-    var elapsed = state.totalSec - rem;
-    for(var i = 0; i < state.midMarks.length; i++){
-      if(!state.midFired[i] && elapsed >= state.midMarks[i]){
-        state.midFired[i] = true;
-        if(elapsed - state.midMarks[i] <= 4) playBell(state.bell, 0.82);
+    if(state.stage === 'pray'){
+      var elapsed = state.prayTotalSec - state.prayRemainingSec;
+      for(var i = 0; i < state.midMarks.length; i++){
+        if(!state.midFired[i] && elapsed >= state.midMarks[i]){
+          state.midFired[i] = true;
+          if(elapsed - state.midMarks[i] <= 4) playBell(0.82);   /* 중간 종: 기도 단계에서만 */
+        }
       }
     }
     if(remainMs <= 0){
-      state.remainingSec = 0;
-      finishSession(true);
+      state.stageRemaining = 0;
+      if(state.stage === 'pray') state.prayRemainingSec = 0;
+      advanceStage(now);
+    }
+  }
+
+  function advanceStage(now){
+    if(state.stage === 'prep'){
+      playBell(0.9);                        /* 종 ① 준비 끝 → 기도 시작 */
+      enterPrayStage(now);
+    }else if(state.stage === 'pray'){
+      playBell(0.9);                        /* 종 ② 기도 끝 */
+      if(state.closeSec > 0){
+        enterStage('close', now);
+      }else{
+        finishSession(true, true);          /* 마무리 없음: 이 종이 전체 종료 종 */
+      }
+    }else if(state.stage === 'close'){
+      playBell(0.9);                        /* 종 ③ 전체 종료 */
+      finishSession(true, true);
     }
   }
 
   function pauseTimer(){
     if(state.status !== 'running') return;
-    state.remainingSec = Math.max(0, Math.min(state.totalSec, Math.ceil((state.endAt - Date.now()) / 1000)));
+    state.stageRemaining = Math.max(0, Math.min(state.stageTotal, Math.ceil((state.stageEndAt - Date.now()) / 1000)));
+    if(state.stage === 'pray') state.prayRemainingSec = state.stageRemaining;
     state.status = 'paused';
     if(state.timer){ clearInterval(state.timer); state.timer = null; }
     releaseWake();
@@ -1166,16 +1324,18 @@ body.is-praying .setup-only{display:none !important}
     document.body.classList.add('is-paused');
     updatePauseBtn();
     updateDial();
+    updateStageUI();
   }
 
   function resumeTimer(){
     if(state.status !== 'paused') return;
-    state.endAt = Date.now() + state.remainingSec * 1000;
+    state.stageEndAt = Date.now() + state.stageRemaining * 1000;
     state.status = 'running';
     document.body.classList.remove('is-paused');
     document.body.classList.add('is-running');
     updatePauseBtn();
     updateDial();
+    updateStageUI();
     requestWake();
     startTick();
   }
@@ -1188,25 +1348,29 @@ body.is-praying .setup-only{display:none !important}
     b.setAttribute('aria-label', paused ? '기도 계속하기' : '기도 일시정지');
   }
 
-  function finishSession(natural){
+  function currentPrayedSec(){
+    if(state.stage === 'pray') return clamp(state.prayTotalSec - state.prayRemainingSec, 0, state.prayTotalSec);
+    if(state.stage === 'close' || state.stage === 'done') return state.prayTotalSec;
+    return 0;                               /* 준비 단계에서 마치면 기도 시간 0 */
+  }
+
+  function finishSession(natural, bellAlreadyRung){
     if(state.status !== 'running' && state.status !== 'paused') return;
-    if(state.status === 'running'){
-      state.remainingSec = clamp(Math.ceil((state.endAt - Date.now()) / 1000), 0, state.totalSec);
-    }
+    var prayed = currentPrayedSec();
     if(state.timer){ clearInterval(state.timer); state.timer = null; }
     releaseWake();
-    var elapsed = Math.max(1, state.totalSec - state.remainingSec);
-    state.lastElapsed = elapsed;
+    state.lastPrayedSec = clamp(Math.round(prayed), 0, state.prayTotalSec || 0);
     state.completedNatural = !!natural;
     state.status = 'finished';
+    state.stage = 'done';
+    state.stageTotal = 0;
+    state.stageRemaining = 0;
     document.body.classList.remove('is-running', 'is-paused');
     document.body.classList.add('is-finished');
-    if(!state.endFired){
-      state.endFired = true;
-      playBell(state.bell, 0.9);
-    }
+    if(!bellAlreadyRung) playBell(0.9);     /* 아멘(마침) 버튼: 마지막 종 한 번 */
+    updateStageUI();
     updateDial();
-    openAmenModal(elapsed);
+    openAmenModal(state.lastPrayedSec);
   }
 
   function requestWake(){
@@ -1228,9 +1392,10 @@ body.is-praying .setup-only{display:none !important}
 
   /* ─────────────── 완료 모달 ─────────────── */
   function openAmenModal(elapsed){
-    var sec = Math.max(1, elapsed);
+    var sec = Math.max(0, elapsed);
     $('#modalTime').textContent = fmtShort(sec);
     $('#modalMode').textContent = MODE_NAME[state.mode] || '';
+    $('#modalFlow').textContent = flowText(state.prepSec, state.prayTotalSec, state.closeSec);
     if(state.mode === 'lords'){
       $('#modalVerse').textContent = '하늘에 계신 우리 아버지여 …';
       $('#modalRef').textContent = '주기도문 · 마태복음 6:9-13';
@@ -1254,34 +1419,39 @@ body.is-praying .setup-only{display:none !important}
   }
   function resetToIdle(){
     state.status = 'idle';
-    state.totalSec = 0;
-    state.remainingSec = 0;
-    state.endAt = 0;
+    state.stage = 'idle';
+    state.stageTotal = 0;
+    state.stageRemaining = 0;
+    state.stageEndAt = 0;
+    state.prayTotalSec = 0;
+    state.prayRemainingSec = 0;
     state.startedAt = 0;
     state.midMarks = [];
     state.midFired = [];
-    state.endFired = false;
-    state.lastElapsed = 0;
+    state.lastPrayedSec = 0;
     state.completedNatural = false;
     document.body.classList.remove('is-praying', 'is-running', 'is-paused', 'is-finished');
     $('#activePanel').hidden = true;
     $('#setupWrap').hidden = false;
     updatePauseBtn();
+    updateStageUI();
     updateDial();
     window.scrollTo(0, 0);
   }
   function saveAmen(){
     var now = Date.now();
-    var elapsed = Math.max(1, state.lastElapsed || 1);
+    var elapsed = Math.max(0, Math.round(state.lastPrayedSec || 0));
     var note = ($('#noteInput').value || '').trim().slice(0, 200);
     var idx = ((state.verseIdx % VERSES.length) + VERSES.length) % VERSES.length;
     var rec = {
       at: now,
       startedAt: state.startedAt || (now - elapsed * 1000),
-      sec: elapsed,
-      planned: state.totalSec || elapsed,
+      sec: elapsed,                          /* 실제 기도 단계 시간 */
+      planned: state.prayTotalSec || elapsed,
+      prepSec: state.prepSec,                /* 참고: 준비·마무리 시간 */
+      closeSec: state.closeSec,
       mode: state.mode,
-      bell: state.bell,
+      bell: BELL_ID,
       verseRef: state.mode === 'lords' ? '주기도문' : VERSES[idx].ref,
       note: note,
       completed: !!state.completedNatural
@@ -1384,6 +1554,12 @@ body.is-praying .setup-only{display:none !important}
     ref.textContent = l.verseRef || '';
     meta.appendChild(mode);
     meta.appendChild(ref);
+    if(l.prepSec != null || l.closeSec != null){
+      var flow = document.createElement('span');
+      flow.className = 'log-flow';
+      flow.textContent = '준비 ' + fmtDur(Number(l.prepSec) || 0) + ' · 마무리 ' + fmtDur(Number(l.closeSec) || 0);
+      meta.appendChild(flow);
+    }
 
     art.appendChild(top);
     art.appendChild(meta);
@@ -1451,9 +1627,11 @@ body.is-praying .setup-only{display:none !important}
   function loadPrefs(){
     var mins = parseInt(readLS(PREFS.minutes), 10);
     if(Number.isFinite(mins) && mins >= 1 && mins <= 120) state.minutes = mins;
-    var bell = readLS(PREFS.bell);
-    if(readLS(PREFS.bellDefault) === BELL_DEFAULT && BELLS[bell]) state.bell = bell;
-    else state.bell = BELL_DEFAULT;
+    /* 예전 pref:bell · pref:bellDefault 저장값은 읽지 않고 무시한다(종소리는 싱잉볼 하나). */
+    var prep = parseInt(readLS(PREFS.prepSec), 10);
+    state.prepSec = Number.isFinite(prep) ? clamp(Math.round(prep / PREP_STEP) * PREP_STEP, 0, PREP_MAX) : DEFAULT_PREP_SEC;
+    var close = parseInt(readLS(PREFS.closeSec), 10);
+    state.closeSec = Number.isFinite(close) ? clamp(Math.round(close / CLOSE_STEP) * CLOSE_STEP, 0, CLOSE_MAX) : DEFAULT_CLOSE_SEC;
     var iv = readLS(PREFS.interval);
     if(INTERVALS.some(function(x){ return x.id === iv; })) state.interval = iv;
     var md = readLS(PREFS.mode);
@@ -1495,6 +1673,20 @@ body.is-praying .setup-only{display:none !important}
     var range = $('#minRange');
     range.addEventListener('input', function(){ setMinutes(Number(range.value), false); });
     range.addEventListener('change', function(){ savePref('minutes', state.minutes); });
+
+    $('#prepMinus').addEventListener('click', function(){ setPrepSec(state.prepSec - PREP_STEP, true); });
+    $('#prepPlus').addEventListener('click', function(){ setPrepSec(state.prepSec + PREP_STEP, true); });
+    var prepRange = $('#prepRange');
+    prepRange.addEventListener('input', function(){ setPrepSec(Number(prepRange.value), false); });
+    prepRange.addEventListener('change', function(){ savePref('prepSec', state.prepSec); });
+
+    $('#closeMinus').addEventListener('click', function(){ setCloseSec(state.closeSec - CLOSE_STEP, true); });
+    $('#closePlus').addEventListener('click', function(){ setCloseSec(state.closeSec + CLOSE_STEP, true); });
+    var closeRange = $('#closeRange');
+    closeRange.addEventListener('input', function(){ setCloseSec(Number(closeRange.value), false); });
+    closeRange.addEventListener('change', function(){ savePref('closeSec', state.closeSec); });
+
+    $('#bellPreview').addEventListener('click', previewBell);
 
     $('#useLords').addEventListener('click', function(){
       if(state.mode !== 'lords'){ setMode('lords'); savePref('mode', 'lords'); }
@@ -1547,7 +1739,8 @@ body.is-praying .setup-only{display:none !important}
     buildTicks();
     buildChips();
     buildPresets();
-    buildBells();
+    buildPrepPresets();
+    buildClosePresets();
     buildIntervals();
     buildGuide();
 
@@ -1555,9 +1748,11 @@ body.is-praying .setup-only{display:none !important}
 
     syncModeUI();
     syncTimeUI();
-    syncBellUI();
+    syncPrepUI();
+    syncCloseUI();
     syncIntervalUI();
     updatePauseBtn();
+    updateStageUI();
     renderRecords();
     bind();
     setTab('pray');
