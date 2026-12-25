@@ -1,0 +1,35 @@
+{
+  "id": "/prayer/",
+  "name": "기도 타이머",
+  "short_name": "기도 타이머",
+  "description": "침묵 기도·말씀 묵상·주기도문·감사 기도, 종소리와 함께하는 기도 타이머",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/prayer/",
+  "scope": "/prayer/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12100E",
+  "theme_color": "#12100E",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
