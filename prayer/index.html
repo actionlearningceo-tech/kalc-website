@@ -472,7 +472,7 @@ body.is-praying .setup-only{display:none !important}
       <li><span class="how-n">2</span><span>시작·중간·마침에 종이 울리고, 기도 중에는 고른 말씀이 화면 가운데 머뭅니다.</span></li>
       <li><span class="how-n">3</span><span>화면이 켜져 있는 동안 종소리가 가장 잘 울립니다. 소리를 켜 두고, 화면을 끄지 않은 채 기도해 주세요. (홈 화면에 추가한 앱은 기도 중 화면이 꺼지지 않도록 잡아 줍니다.)</span></li>
     </ol>
-    <p class="src-note">성경 본문 · 개역개정판 © 대한성서공회<br>종소리 녹음 · 예배당 종 Work With Sounds (CC BY 4.0) · 차임 the_very_Real_Horst (CC0) · 싱잉볼 JAMBATI eu (CC BY 4.0) · 깊은 싱잉볼 JAMBATI (CC BY 4.0)</p>
+    <p class="src-note">성경 본문 · 개역개정판 © 대한성서공회<br>종소리 녹음 · 기본 싱잉볼 SlapAlert (CC0) · 예배당 종 Work With Sounds (CC BY 4.0) · 차임 the_very_Real_Horst (CC0) · 싱잉볼 JAMBATI eu (CC BY 4.0) · 깊은 싱잉볼 JAMBATI (CC BY 4.0)</p>
   </section>
 
   <!-- ③ 기록 -->
@@ -518,6 +518,7 @@ body.is-praying .setup-only{display:none !important}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sr-only" id="live" aria-live="polite"></div>
 
+<audio id="aud-user_bowl" data-bell="user_bowl" src="audio/user_singing_bowl.mp3" preload="auto"></audio>
 <audio id="aud-temple" data-bell="temple" src="audio/chapel_bell_real.mp3" preload="auto"></audio>
 <audio id="aud-chime" data-bell="chime" src="audio/chime_real.mp3" preload="auto"></audio>
 <audio id="aud-bowl" data-bell="bowl" src="audio/singing_bowl_real.mp3" preload="auto"></audio>
@@ -575,13 +576,15 @@ body.is-praying .setup-only{display:none !important}
     lords:'주님께서 가르쳐 주신 기도로 시작합니다.',
     thanks:'오늘 주신 세 가지를 떠올리며 감사로 시작합니다.'
   };
+  var BELL_DEFAULT = 'user_bowl';
   var BELLS = {
+    user_bowl:{name:'내 싱잉볼 (기본)', desc:'직접 고르신 SlapAlert 싱잉볼', el:null},
     temple:{name:'예배당 종', desc:'낮고 묵직하게 번지는 종소리', el:null},
     chime:{name:'부드러운 차임', desc:'맑고 잔잔한 차임', el:null},
     bowl:{name:'고요한 울림', desc:'길게 이어지는 깊은 울림', el:null},
     sakya:{name:'깊은 싱잉볼 (사캬풍)', desc:'낮고 깊고 따뜻하게 길게 퍼지는 소리', el:null}
   };
-  var BELL_KEYS = ['temple','chime','bowl','sakya'];
+  var BELL_KEYS = ['user_bowl','temple','chime','bowl','sakya'];
   var INTERVALS = [
     {id:'none', name:'없음'},
     {id:'half', name:'절반'},
@@ -590,7 +593,7 @@ body.is-praying .setup-only{display:none !important}
     {id:'15', name:'15분'}
   ];
   var PRESETS = [5,10,15,20,30,45,60];
-  var PREFS = {minutes:'pref:minutes', bell:'pref:bell', interval:'pref:interval', mode:'pref:mode'};
+  var PREFS = {minutes:'pref:minutes', bell:'pref:bell', bellDefault:'pref:bellDefault', interval:'pref:interval', mode:'pref:mode'};
 
   var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>';
@@ -598,7 +601,7 @@ body.is-praying .setup-only{display:none !important}
 
   /* ─────────────── 상태 ─────────────── */
   var state = {
-    mode:'silence', minutes:10, bell:'temple', interval:'none',
+    mode:'silence', minutes:10, bell:BELL_DEFAULT, interval:'none',
     verseIdx:0,
     tab:'pray',
     status:'idle',           /* idle | running | paused | finished */
@@ -677,6 +680,8 @@ body.is-praying .setup-only{display:none !important}
     return storage.set(key, val);
   }
   function savePref(name, value){ writeLS(PREFS[name], String(value)); }
+  /* 종소리를 직접 고르면 그 선택을 새 기본값 위에 남긴다. 고른 적이 없으면 언제나 BELL_DEFAULT. */
+  function saveBell(key){ savePref('bell', key); writeLS(PREFS.bellDefault, BELL_DEFAULT); }
 
   function dailyIndex(){
     var now = new Date();
@@ -763,7 +768,7 @@ body.is-praying .setup-only{display:none !important}
     });
   }
   function playBell(key, vol){
-    var b = BELLS[key] || BELLS.temple;
+    var b = BELLS[key] || BELLS[BELL_DEFAULT];
     var a = b.el;
     if(!a) return;
     stopOtherBells(a);
@@ -953,7 +958,7 @@ body.is-praying .setup-only{display:none !important}
       input.name = 'bell';
       input.value = key;
       input.addEventListener('change', function(){
-        if(input.checked){ state.bell = key; savePref('bell', key); syncBellUI(); }
+        if(input.checked){ state.bell = key; saveBell(key); syncBellUI(); }
       });
 
       var dot = document.createElement('span');
@@ -987,7 +992,7 @@ body.is-praying .setup-only{display:none !important}
     });
   }
   function previewBell(key){
-    if(state.bell !== key){ state.bell = key; savePref('bell', key); syncBellUI(); }
+    if(state.bell !== key){ state.bell = key; saveBell(key); syncBellUI(); }
     playBell(key, 0.9);
     var btn = document.querySelector('.bell-play[data-preview="' + key + '"]');
     if(btn){
@@ -1447,7 +1452,8 @@ body.is-praying .setup-only{display:none !important}
     var mins = parseInt(readLS(PREFS.minutes), 10);
     if(Number.isFinite(mins) && mins >= 1 && mins <= 120) state.minutes = mins;
     var bell = readLS(PREFS.bell);
-    if(BELLS[bell]) state.bell = bell;
+    if(readLS(PREFS.bellDefault) === BELL_DEFAULT && BELLS[bell]) state.bell = bell;
+    else state.bell = BELL_DEFAULT;
     var iv = readLS(PREFS.interval);
     if(INTERVALS.some(function(x){ return x.id === iv; })) state.interval = iv;
     var md = readLS(PREFS.mode);
