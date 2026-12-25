@@ -222,11 +222,6 @@ main{padding-bottom:20px}
 .person-chip b{font-size:12px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
 .person-chip.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
 .person-chip.is-active b{color:#fff;opacity:.85}
-.person-chip .chip-avatar{
-  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;
-  background:var(--blue-100);color:var(--navy);font-size:11px;font-weight:700;
-}
-.person-chip.is-active .chip-avatar{background:rgba(255,255,255,.2);color:#fff}
 
 /* ---------- 책 카드 그리드 ---------- */
 .book-grid{
@@ -300,16 +295,12 @@ main{padding-bottom:20px}
 .book-author{margin-top:1px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .book-owner{margin-top:8px;display:flex;align-items:center;gap:6px;min-width:0}
 .owner-chip{
-  display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px 3px 4px;
+  display:inline-flex;align-items:center;max-width:100%;padding:3px 10px;
   border-radius:999px;background:var(--blue-100);color:var(--navy);
   font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   transition:background-color .15s ease;
 }
 .owner-chip:hover{background:#D6E5F7}
-.owner-avatar{
-  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;
-  background:var(--navy);color:#fff;font-size:11px;font-weight:700;
-}
 .book-date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 @media (min-width:760px){
   .book-title{font-size:16px}
@@ -400,9 +391,8 @@ a.club-card:hover{border-color:var(--blue);box-shadow:0 16px 26px -22px rgba(0,4
 .club-name{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.32;overflow-wrap:anywhere}
 .club-meta{font-size:12.5px;color:var(--muted)}
 .club-people{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.club-people .owner-chip{font-size:11.5px;padding:2px 8px 2px 3px;cursor:default}
+.club-people .owner-chip{font-size:11.5px;padding:2px 8px;cursor:default}
 .club-people .owner-chip:hover{background:var(--blue-100)}
-.club-people .owner-avatar{width:18px;height:18px;font-size:10px}
 .club-latest{margin-top:6px;font-size:13px;line-height:1.6;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .club-arrow{flex:none;color:var(--blue);font-size:18px;font-weight:600;padding-top:24px}
 
@@ -424,7 +414,6 @@ a.club-card:hover{border-color:var(--blue);box-shadow:0 16px 26px -22px rgba(0,4
 .club-preview:first-child{border-top:0}
 @media (min-width:760px){ .club-preview{border-top:0} .club-preview + .club-preview{border-left:1px solid var(--line-soft);padding-left:20px} }
 .club-preview-who{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--navy)}
-.club-preview-who .owner-avatar{width:20px;height:20px;font-size:10px}
 .club-preview-label{margin-top:8px;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--teal)}
 .club-preview-text{margin-top:2px;font-size:12.5px;line-height:1.65;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .club-preview-quote{margin-top:2px;font-family:var(--serif);font-size:13px;font-weight:700;line-height:1.55;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -443,9 +432,8 @@ a.club-card:hover{border-color:var(--blue);box-shadow:0 16px 26px -22px rgba(0,4
 .club-post-cover-btn:focus-visible{outline-offset:3px}
 .club-post-cover-btn .cover{box-shadow:0 12px 20px -16px rgba(0,32,72,.5)}
 .club-post-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
-.club-post-owner{font-size:12px;padding:2px 9px 2px 3px;cursor:default}
+.club-post-owner{font-size:12px;padding:2px 9px;cursor:default}
 .club-post-owner:hover{background:var(--blue-100)}
-.club-post-owner .owner-avatar{width:20px;height:20px;font-size:10px}
 .club-post-title{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.35;width:100%}
 .club-post-author{font-size:12.5px;color:var(--muted)}
 .club-post-section{padding-top:12px;border-top:1px solid var(--line-soft)}
@@ -526,7 +514,7 @@ body.modal-open{overflow:hidden}
     </a>
     <nav class="top-nav" aria-label="독심클럽 메뉴">
       <a href="./" data-internal data-nav="plaza">모두의 책장</a>
-      <a href="./#people" data-internal data-nav="people">참여자</a>
+      <a href="./#people" data-internal data-nav="people">나만의 책장</a>
     </nav>
     <a class="header-cta" id="headerCta" href="./write/">글 올리기 <span aria-hidden="true">→</span></a>
   </div>
@@ -919,8 +907,6 @@ body.modal-open{overflow:hidden}
     return "len-l";
   }
 
-  function avatarChar(name) { return String(name || "?").trim().charAt(0) || "?"; }
-
   function shelfHref(name) { return "./?name=" + encodeURIComponent(name); }
 
   // 독후모임: 응답 시트 H열(독후모임)의 모임 이름으로 묶는다.
@@ -1237,7 +1223,6 @@ body.modal-open{overflow:hidden}
     a.href = shelfHref(name);
     a.setAttribute("data-internal", "");
     a.setAttribute("aria-label", name + " 서재 보기");
-    a.appendChild(make("span", "owner-avatar", avatarChar(name)));
     a.appendChild(make("span", "owner-name", name));
     return a;
   }
@@ -1314,7 +1299,6 @@ body.modal-open{overflow:hidden}
       var a = make("a", "person-chip");
       a.href = shelfHref(p.name);
       a.setAttribute("data-internal", "");
-      a.appendChild(make("span", "chip-avatar", avatarChar(p.name)));
       a.appendChild(make("span", "", p.name));
       a.appendChild(make("b", "", String(p.count)));
       strip.appendChild(a);
@@ -1424,7 +1408,6 @@ body.modal-open{overflow:hidden}
 
   function makeClubStaticChip(name) {
     var s = make("span", "owner-chip");
-    s.appendChild(make("span", "owner-avatar", avatarChar(name)));
     s.appendChild(make("span", "owner-name", name));
     return s;
   }
@@ -1478,7 +1461,6 @@ body.modal-open{overflow:hidden}
     ex.people.forEach(function (p) {
       var pr = make("div", "club-preview");
       var who = make("p", "club-preview-who");
-      who.appendChild(make("span", "owner-avatar", avatarChar(p.name)));
       who.appendChild(make("span", "", p.name));
       pr.appendChild(who);
       if (p.review) {
@@ -1530,7 +1512,6 @@ body.modal-open{overflow:hidden}
 
     var info = make("div", "club-post-info");
     var owner = make("span", "owner-chip club-post-owner");
-    owner.appendChild(make("span", "owner-avatar", avatarChar(item.name)));
     owner.appendChild(make("span", "owner-name", item.name));
     info.appendChild(owner);
 
@@ -1755,7 +1736,6 @@ body.modal-open{overflow:hidden}
       el.modalMeta.appendChild(make("span", "", "예시 미리보기 — 실제로 올라온 글이 아닙니다."));
     } else {
       var owner = make("span", "modal-owner");
-      owner.appendChild(make("span", "owner-avatar", avatarChar(item.name)));
       owner.appendChild(make("span", "", item.name));
       el.modalMeta.appendChild(owner);
       var d = fmtDate(item.iso);
