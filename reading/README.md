@@ -6,8 +6,11 @@
 
 - 모두의 책장·서재: **https://kalc.kr/reading/** (`reading/index.html`)
 - 글쓰기 보드: **https://kalc.kr/reading/write/** (`reading/write/index.html`)
+- 비밀번호·수정·삭제 API(Google Apps Script 웹 앱): `reading/apps-script/Code.gs` · 배포 ID `AKfycbw56mrrJ08Juox89dkCOnZ-yZFEt_mtiNnaXsc1ujKmum3Ru5FmpJQtL88hKCK1Qnvb`
+  - URL: https://script.google.com/macros/s/AKfycbw56mrrJ08Juox89dkCOnZ-yZFEt_mtiNnaXsc1ujKmum3Ru5FmpJQtL88hKCK1Qnvb/exec
+  - 실행 계정 나(actionlearningceo@gmail.com) / 액세스 권한 모든 사용자
 - 원본 구글폼(백업·직접 응답용): https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform
-- 파일: `reading/index.html`, `reading/write/index.html` 두 개로 끝(빌드·서버 없음). 글꼴 Pretendard(jsDelivr CDN).
+- 파일: `reading/index.html`, `reading/write/index.html` 두 개(+ API 코드 `reading/apps-script/Code.gs`). 빌드·서버 없음. 글꼴 Pretendard(jsDelivr CDN).
 
 ## 보기 여섯 가지
 
@@ -27,11 +30,12 @@
 
 ## 데이터 흐름
 
-1. 참여자가 **글쓰기 보드**(`/reading/write/`)에서 올린다. 보드의 `<form>`은 숨김 `iframe`을 대상으로
-   구글폼 `formResponse`에 `entry.*` 필드를 그대로 `POST`한다(로그인 없음, CORS 없음, 별도 서버 없음).
+1. 참여자가 **글쓰기 보드**(`/reading/write/`)에서 이름·책 제목·지은이·표지 사진 주소·들려주고 싶은 이야기·들려주고 싶은 문장과 함께
+   **비밀번호(4자 이상, 필수)**를 적고 올린다. 보드는 JSON을 **Apps Script 웹 앱**(`API_URL`, `text/plain` POST — 사전 요청 없음)으로 보낸다.
+   - 응답 `{ok:true, id}` → 완료 화면. 실패하면 서버가 준 안내 문구를 그대로 보여 준다.
+   - 구글폼 `formResponse`로는 이제 제출하지 않는다(폼은 비밀번호를 비공개로 받을 수 없어서). 원본 구글폼은 백업·직접 응답용으로만 남아 있다.
+     폼으로 직접 올라온 글은 `글 ID`가 없어 "비밀번호 없이 올라간 글"이 된다.
    - 폼 이름 `독심클럽 · 책 올리기`, formId `1MgT95f_NIya2w_qRYoPzBhAUXEnjGt0EeVVsoByc7fU`
-   - 응답 링크 https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/viewform
-   - 제출 주소 https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/formResponse
    - 문항(순서대로)과 entry 번호 (**문항 제목을 바꿔도 entry 번호는 그대로**):
 
    | # | 문항(2026-12-24 문구 개편 후) | 형식 | 필수 | entry |
@@ -49,15 +53,34 @@
      모두의 책장 페이지와 똑같이 쓴다. 표지 주소 입력칸 옆 **교보문고 책 검색 바로가기**는
      `https://search.kyobobook.co.kr/search?keyword=책제목`(책 제목을 입력하면 그 제목으로, 비어 있으면 `https://search.kyobobook.co.kr/`).
 2. 응답은 연결된 스프레드시트 **`독심클럽 · 책 올리기(응답)`** (`1bQFNgMXEcxqMuO43B_MXQOIkQk_2K34SWfsjbqtHVuA`)의 `설문지 응답 시트1`에 한 줄씩 쌓인다.
-   - 머리글(1행): `타임스탬프 | 이름 (서재 이름) | 책 제목 | 지은이 | 표지 사진 주소 (선택) | 들려주고 싶은 이야기 | 들려주고 싶은 문장 (선택) | 독후모임`
+   - 머리글(1행): `타임스탬프 | 이름 (서재 이름) | 책 제목 | 지은이 | 표지 사진 주소 (선택) | 들려주고 싶은 이야기 | 들려주고 싶은 문장 (선택) | 독후모임 | 글 ID`
    - **H열 `독후모임`은 구글폼 문항이 아니라 사람이 직접 적는 칸**이다(2026-12-24 추가). 같은 모임 이름을 적은 행끼리 `독후모임` 탭에서 묶이고, H열이 비어 있으면 책 제목이 같아도 어느 모임에도 나오지 않는다. `parseGviz()`가 H열 머리글 `독후모임`을 찾아 `item.group`에 담는다.
-   - 시트는 구글폼이 만든 `Form_Responses` 테이블(머리글 1행 + 데이터 행)이다. 응답은 테이블의 다음 빈 행에 쌓인다.
+   - **I열 `글 ID`**는 2026-12-25 비밀번호 기능과 함께 추가된 칸이다. 글마다의 무작위 16자리 ID(예: `93404d5305e942c4`)만 적힌다.
+     **비밀번호 원문도 해시도 시트(공개 응답)에는 절대 저장하지 않는다.** 이 칸은 공개돼도 안전한 식별자다.
+     비밀번호는 Apps Script의 비공개 스크립트 속성(`PropertiesService`)에만 `rc_pw_<글ID> = {salt, hash: SHA-256(salt + ':' + 비밀번호)}`로 저장된다.
+     스크립트 속성은 구글 계정 소유자만 열 수 있다.
+   - 시트는 구글폼이 만든 `Form_Responses` 테이블(머리글 1행 + 데이터 행)이다. 새 글은 Apps Script가 마지막 행 다음에 한 줄 더 쓴다.
 3. `reading/index.html`은 이 시트를 **gviz JSONP**로 읽는다(시트는 "링크가 있는 모든 사용자 → 뷰어"로 공유).
    - `GVIZ_URL = https://docs.google.com/spreadsheets/d/1bQFNgMXEcxqMuO43B_MXQOIkQk_2K34SWfsjbqtHVuA/gviz/tq?tqx=out:json&headers=1&sheet=설문지 응답 시트1`
    - `&headers=1`: 1행을 항상 머리글로 지정(응답 0건일 때 머리글 줄이 책 1권처럼 내려오는 것을 막음). 코드에서도 머리글 행을 한 번 더 건너뛴다.
    - gviz는 CORS 헤더가 없어 `fetch` 대신 `<script>`(JSONP, `google.visualization.Query.setResponse(...)`)로 부른다. 응답 헤더가 no-store라 캐시 문제 없음.
    - 20초 자동 갱신은 하지 않는다(행사 보드가 아님). 화면에 다시 들어왔을 때 60초가 지났으면 한 번 다시 읽고, `새로고침` 버튼으로 바로 다시 읽는다.
    - **주의**: 시트 공유를 닫으면 페이지는 "서재를 불러오지 못했어요" 상태가 된다. 시트를 새로 만들면 `SHEET_ID`·`SHEET_NAME`을 바꾼다.
+
+## 비밀번호로 내 글 수정·삭제 (2026-12-25)
+
+- 책 상세 모달 아래 조용한 `수정` · `삭제` 버튼이 있다(예시 카드에는 없음).
+- `삭제` → 그 자리에 비밀번호 입력칸이 열리고, `{action:"delete", id, password}`를 API로 보낸다.
+  - 맞으면 시트에서 그 행을 지우고 스크립트 속성의 비밀번호 기록도 지운다. → 모달이 닫히고 `글을 삭제했어요.` 안내, 목록을 다시 읽는다.
+  - 틀리면 `비밀번호가 맞지 않아요.` / 이미 지워진 글이면 `글을 찾지 못했어요. 이미 삭제된 글일 수 있어요.`
+- `수정` → 제목·지은이·표지 주소·이야기·문장과 비밀번호를 넣는 칸이 열린다(이름 B열과 타임스탬프 A열은 바뀌지 않음).
+  같은 비밀번호로 `{action:"update", ...}` → 맞으면 `글을 수정했어요.`
+- **비밀번호 없이 올라간 기존 글**(I열 `글 ID`가 비어 있는 글: 2026-12-24 `듣기의 기술`, `레드북` 등)은 `삭제`를 누르면
+  `이 글은 비밀번호 없이 올라간 글이에요. 관리자에게 요청해 주세요.` 안내만 보여 준다. 지우려면 시트에서 직접 지우면 된다.
+- API(`reading/apps-script/Code.gs`): `doPost` 하나로 `action: post | update | delete`를 받는다. `post`는 시트에 한 줄 쓰고 비밀번호를 salt+해시로 저장, `update`·`delete`는 해시를 대조한 뒤에만 실행한다. 응답에는 salt·hash를 담지 않는다.
+- 서버가 내려갔거나 응답이 없으면 보드는 `글을 올리지 못했어요…` 안내를 보여 준다(구글폼으로 자동 우회하지 않는다 — 비밀번호가 저장되지 않으므로).
+- 웹 앱을 다시 배포(새 버전)해도 URL과 배포 ID는 그대로다. 새 프로젝트를 만들면 `API_URL`(두 HTML의 `var API_URL`)과 시트 I1의 `글 ID` 머리글을 함께 확인한다.
+- 로컬 검증: `work/reading-club/verify_password_feature.py`(Playwright), `work/reading-club/apps-script/test_local.js`(Code.gs 모의 테스트).
 
 ## 표지 사진에 대해 (중요)
 
@@ -75,6 +98,7 @@
 - 확정 문구(2026-12-24): 5번 칸 **들려주고 싶은 이야기** — "이 책을 읽으며 스친 생각이나 나누고 싶은 이야기를 편하게 적어 주세요." / 6번 칸 **들려주고 싶은 문장** — "책 속에서 오래 남은 문장을 그대로 옮겨 적어 주세요. (쪽수도 함께 적으면 좋아요)" / 표지 — "책 표지 링크를 복사해서 올리세요." + 복사 방법(PC: 표지 우클릭 → ‘이미지 주소 복사’ / 폰: 표지 길게 누르기 → ‘이미지 주소 복사’).
 - 0건일 때 보이는 예시는 `index.html`의 `EXAMPLES` 배열.
 - 색·글꼴은 `:root` 변수(`--navy:#00316B`, `--blue:#0058A7`, `--teal:#0086B1`, `--sans`, `--serif`).
-- 문항 제목을 바꾸면 `parseGviz()`의 라벨 탐색 키워드(`타임스탬프`, `서재`/`이름`, `책제목`/`제목`, `지은이`/`저자`, `표지`, `이야기`/`소감`/`리뷰`, `문장`)가 자동으로 찾는다. 문항을 더하거나 바꾸면 키워드·`HEADER_TEXTS`도 함께 손본다.
-- 글쓰기 보드의 `entry.*` 이름은 폼 문항에 붙은 번호라 **문항을 지우고 새로 만들면 번호가 바뀐다**. 문항을 새로 만들면 `write/index.html`의 `<input name="entry.…">`와 `reading/index.html`의 `parseGviz()` 열 매핑을 함께 손본다.
+- 문항 제목을 바꾸면 `parseGviz()`의 라벨 탐색 키워드(`타임스탬프`, `서재`/`이름`, `책제목`/`제목`, `지은이`/`저자`, `표지`, `이야기`/`소감`/`리뷰`, `문장`, `독후모임`, `글ID`)가 자동으로 찾는다. 문항을 더하거나 바꾸면 키워드·`HEADER_TEXTS`도 함께 손본다.
+- 글쓰기 보드의 `entry.*` 이름은 이제 구글폼에 제출하지 않아 쓰이지 않지만, 폼 문항 번호 기록으로 남겨 둔다. 문항을 지우고 새로 만들면 번호가 바뀐다.
+- 비밀번호 기능은 `reading/apps-script/Code.gs`의 머리글 주석과 `reading/README.md`의 '비밀번호로 내 글 수정·삭제' 절을 함께 본다. `Code.gs`를 고치면 Apps Script 편집기에서 저장 → [배포] → [배포 관리] → 연필(수정) → 버전 '새 버전' → [배포] 로 올린다(URL은 그대로).
 - 사람은 **이름 문자열**로 묶는다. 같은 사람이 이름을 다르게 적으면 다른 서재가 되고, 시트에서 이름을 고치면 페이지에도 반영된다.

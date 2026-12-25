@@ -16,7 +16,7 @@
    · 색: 로고 컬러 네이비 #00316B · 액션블루 #0058A7 · 틸 #0086B1
    · 글꼴: Pretendard (본문) / 책 제목 기본 표지에는 명조 계열
    · 데이터: 구글폼 '독심클럽 · 책 올리기' 응답 시트(설문지 응답 시트1)를
-            gviz JSONP 로 읽는다. 별도 서버 없음.
+            gviz JSONP 로 읽는다. 글 올리기·수정·삭제는 Apps Script 웹 앱(API_URL)으로 보낸다.
    ============================================================ */
 :root{
   --navy:#00316B;
@@ -492,6 +492,31 @@ body.modal-open{overflow:hidden}
 }
 .modal-actions{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
 
+/* ---------- 내 글 수정 · 삭제 (조용한 관리 버튼) ---------- */
+.modal-manage{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.modal-manage-row{display:flex;align-items:center;gap:2px;margin-left:-8px}
+.manage-link{appearance:none;border:0;background:none;padding:6px 8px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-radius:6px;letter-spacing:-0.01em}
+.manage-link:hover{color:var(--navy);background:var(--bg-soft)}
+.manage-box{width:100%;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);display:flex;flex-direction:column;gap:10px}
+.manage-label{margin:0;font-size:13.5px;color:var(--text);line-height:1.6}
+.manage-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.manage-input{min-width:0;width:100%;height:42px;padding:0 12px;border:1px solid #C9D5E5;border-radius:8px;background:#fff;font:inherit;font-size:15px;line-height:1.5;color:var(--ink)}
+.manage-line .manage-input{flex:1 1 160px;width:auto}
+.manage-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,88,167,.12)}
+.manage-textarea{flex:none;width:100%;height:auto;min-height:96px;padding:10px 12px;line-height:1.7;resize:vertical;font-size:14.5px}
+.manage-btn-primary{height:42px;padding:0 18px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.manage-btn-primary:hover{background:var(--blue-hover)}
+.manage-btn-primary:disabled{opacity:.6;cursor:default}
+.manage-btn-ghost{height:42px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.manage-btn-ghost:hover{color:var(--navy);background:var(--blue-100)}
+.manage-msg{margin:0;font-size:13.5px;font-weight:600;line-height:1.55;color:#C0392B}
+.manage-msg.is-ok{color:var(--teal)}
+.manage-note{margin:0;font-size:13.5px;color:var(--text);line-height:1.65}
+.manage-edit .manage-field{display:flex;flex-direction:column;gap:4px}
+.manage-edit label{font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:-0.01em}
+.manage-opt{margin-left:4px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:300;max-width:calc(100% - 40px);padding:11px 18px;border-radius:999px;background:rgba(0,49,107,.94);color:#fff;font-size:14px;font-weight:600;letter-spacing:-0.01em;text-align:center;box-shadow:0 12px 30px -12px rgba(0,18,45,.5)}
+
 /* ---------- 바닥글 ---------- */
 .site-foot{border-top:1px solid var(--line);background:#fff;padding:26px 0 calc(34px + env(safe-area-inset-bottom))}
 .foot-inner{display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.6}
@@ -776,6 +801,58 @@ body.modal-open{overflow:hidden}
         <div class="modal-actions">
           <a class="btn-outline" id="modalShelfLink" href="./">이 서재 보기</a>
         </div>
+        <div class="modal-manage" id="modalManage" hidden>
+          <div class="modal-manage-row">
+            <button class="manage-link" id="modalEditBtn" type="button">수정</button>
+            <button class="manage-link" id="modalDeleteBtn" type="button">삭제</button>
+          </div>
+
+          <!-- 삭제 확인 -->
+          <form class="manage-box" id="modalDeleteForm" hidden novalidate>
+            <p class="manage-label">삭제하려면 올릴 때 정한 비밀번호를 입력해 주세요.</p>
+            <div class="manage-line">
+              <input class="manage-input" id="modalDelPw" type="password" autocomplete="off" maxlength="100" placeholder="비밀번호" aria-label="삭제 비밀번호">
+              <button class="manage-btn-primary" id="modalDelSubmit" type="submit">삭제</button>
+              <button class="manage-btn-ghost" type="button" data-manage-cancel>취소</button>
+            </div>
+            <p class="manage-msg" id="modalDelMsg" role="alert" hidden></p>
+          </form>
+
+          <!-- 수정 -->
+          <form class="manage-box manage-edit" id="modalEditForm" hidden novalidate>
+            <div class="manage-field">
+              <label for="modalEditTitle">책 제목</label>
+              <input class="manage-input" id="modalEditTitle" type="text" maxlength="120">
+            </div>
+            <div class="manage-field">
+              <label for="modalEditAuthor">지은이</label>
+              <input class="manage-input" id="modalEditAuthor" type="text" maxlength="120">
+            </div>
+            <div class="manage-field">
+              <label for="modalEditCover">표지 사진 주소 <span class="manage-opt">선택</span></label>
+              <input class="manage-input" id="modalEditCover" type="url" inputmode="url" autocomplete="off" spellcheck="false" maxlength="1000" placeholder="https://... (비워 두면 기본 표지)">
+            </div>
+            <div class="manage-field">
+              <label for="modalEditStory">들려주고 싶은 이야기</label>
+              <textarea class="manage-input manage-textarea" id="modalEditStory" rows="4"></textarea>
+            </div>
+            <div class="manage-field">
+              <label for="modalEditQuote">들려주고 싶은 문장 <span class="manage-opt">선택</span></label>
+              <textarea class="manage-input manage-textarea" id="modalEditQuote" rows="2"></textarea>
+            </div>
+            <div class="manage-field">
+              <label for="modalEditPw">비밀번호</label>
+              <div class="manage-line">
+                <input class="manage-input" id="modalEditPw" type="password" autocomplete="off" maxlength="100" placeholder="올릴 때 정한 비밀번호">
+                <button class="manage-btn-primary" id="modalEditSubmit" type="submit">저장</button>
+                <button class="manage-btn-ghost" type="button" data-manage-cancel>취소</button>
+              </div>
+            </div>
+            <p class="manage-msg" id="modalEditMsg" role="alert" hidden></p>
+          </form>
+
+          <p class="manage-note" id="modalManageNote" hidden></p>
+        </div>
       </div>
     </div>
   </div>
@@ -794,8 +871,11 @@ body.modal-open{overflow:hidden}
   var SHEET_NAME = "설문지 응답 시트1";
   var GVIZ_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(SHEET_NAME);
 
-  // 글 올리기: 같은 독심클럽 안의 글쓰기 보드(reading/write/) — 구글폼 '독심클럽 · 책 올리기' 응답 시트로 제출한다
+  // 글 올리기: 같은 독심클럽 안의 글쓰기 보드(reading/write/)
   var WRITE_URL = "./write/";
+
+  // 내 글 수정·삭제 API (Google Apps Script 웹 앱). 비밀번호는 서버(스크립트 속성)에서만 대조한다.
+  var API_URL = "https://script.google.com/macros/s/AKfycbw56mrrJ08Juox89dkCOnZ-yZFEt_mtiNnaXsc1ujKmum3Ru5FmpJQtL88hKCK1Qnvb/exec";
 
   var FETCH_TIMEOUT_MS = 12000;
   var REFRESH_AFTER_MS = 60000;         // 화면으로 다시 돌아왔을 때 이 시간이 지났으면 새로 불러온다
@@ -1023,6 +1103,7 @@ body.modal-open{overflow:hidden}
     var iso = r.iso || "";
     return {
       id: [iso, name, title, review.slice(0, 24)].join("|"),
+      postId: cleanText(r.postId).replace(/\s+/g, ""),
       name: name,
       title: title || "(제목 없음)",
       author: cleanText(r.author),
@@ -1140,7 +1221,8 @@ body.modal-open{overflow:hidden}
       cover: find(["표지"], 4),
       review: find(["이야기", "소감", "리뷰"], 5),
       quote: find(["문장"], 6),
-      group: find(["독후모임"], -1)   // H열 머리글 '독후모임'. 없으면 -1 → group은 항상 빈 값
+      group: find(["독후모임"], -1),   // H열 머리글 '독후모임'. 없으면 -1 → group은 항상 빈 값
+      postId: find(["글ID", "고유ID"], -1)   // I열 머리글 '글 ID'(비밀번호 대조용 무작위 ID — 비밀번호·해시 아님)
     };
     // 머리글 줄 방어: 응답이 0건일 때 gviz가 1행(머리글)을 데이터로 내려보내도 책으로 세지 않는다
     var HEADER_TEXTS = ["타임스탬프", "이름(서재이름)", "책제목", "지은이", "표지사진주소(선택)", "들려주고싶은이야기", "들려주고싶은문장(선택)", "소감·리뷰", "기억하고싶은문장(선택)"];
@@ -1170,6 +1252,7 @@ body.modal-open{overflow:hidden}
         review: text(col.review),
         quote: text(col.quote),
         group: col.group >= 0 ? text(col.group) : "",
+        postId: col.postId >= 0 ? text(col.postId) : "",
         iso: gvizTimeToISO(cells[col.time]),
         order: idx
       });
@@ -1716,6 +1799,9 @@ body.modal-open{overflow:hidden}
   /* ===================== 책 상세 모달 ===================== */
 
   var lastFocus = null;
+  var modalItem = null;
+  var manageBusy = false;
+  var toastTimer = null;
 
   function itemById(id) {
     if (state.byId[id]) return state.byId[id];
@@ -1725,6 +1811,9 @@ body.modal-open{overflow:hidden}
 
   function openModal(item) {
     lastFocus = document.activeElement;
+    modalItem = item;
+    resetManageUI();
+    el.modalManage.hidden = !!item.example;
     el.modalTag.hidden = !item.example;
     el.modalTitle.textContent = item.title;
     el.modalAuthor.textContent = item.author || "";
@@ -1768,9 +1857,222 @@ body.modal-open{overflow:hidden}
   function closeModal() {
     if (el.modal.hidden) return;
     el.modal.hidden = true;
+    modalItem = null;
     document.body.classList.remove("modal-open");
     if (lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus = null;
+  }
+
+  /* ===================== 내 글 수정 · 삭제 ===================== */
+
+  function showManageMsg(node, text, ok) {
+    node.textContent = text || "";
+    node.className = "manage-msg" + (ok ? " is-ok" : "");
+    node.hidden = !text;
+  }
+
+  function showToast(text) {
+    var t = $("toast");
+    if (!t) {
+      t = make("div", "toast");
+      t.id = "toast";
+      t.setAttribute("role", "status");
+      document.body.appendChild(t);
+    }
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  function setManageBusy(busy) {
+    el.modalDelSubmit.disabled = busy;
+    el.modalEditSubmit.disabled = busy;
+    el.modalDelSubmit.textContent = busy ? "삭제 중…" : "삭제";
+    el.modalEditSubmit.textContent = busy ? "저장 중…" : "저장";
+  }
+
+  function restoreItemSections(item) {
+    if (!item) return;
+    el.modalReviewWrap.hidden = !item.review;
+    el.modalQuoteWrap.hidden = !item.quote;
+  }
+
+  function resetManageUI() {
+    el.modalManage.hidden = true;
+    el.modalDeleteForm.hidden = true;
+    el.modalEditForm.hidden = true;
+    el.modalManageNote.hidden = true;
+    el.modalManageNote.textContent = "";
+    el.modalDelMsg.hidden = true;
+    el.modalDelMsg.textContent = "";
+    el.modalEditMsg.hidden = true;
+    el.modalEditMsg.textContent = "";
+    el.modalDelPw.value = "";
+    el.modalEditPw.value = "";
+    manageBusy = false;
+    setManageBusy(false);
+  }
+
+  function cancelManage() {
+    el.modalDeleteForm.hidden = true;
+    el.modalDelMsg.hidden = true;
+    el.modalDelPw.value = "";
+    el.modalEditForm.hidden = true;
+    el.modalEditMsg.hidden = true;
+    el.modalEditPw.value = "";
+    el.modalManageNote.hidden = true;
+    restoreItemSections(modalItem);
+  }
+
+  function onDeleteClick() {
+    if (!modalItem || modalItem.example) return;
+    el.modalEditForm.hidden = true;
+    el.modalEditMsg.hidden = true;
+    el.modalManageNote.hidden = true;
+    restoreItemSections(modalItem);
+    if (!modalItem.postId) {
+      // 기존에 비밀번호 없이 올라간 글 (구글폼 직접 제출 등)
+      el.modalDeleteForm.hidden = true;
+      el.modalManageNote.textContent = "이 글은 비밀번호 없이 올라간 글이에요. 관리자에게 요청해 주세요.";
+      el.modalManageNote.hidden = false;
+      return;
+    }
+    el.modalDeleteForm.hidden = false;
+    el.modalDelMsg.hidden = true;
+    el.modalDelPw.value = "";
+    el.modalDelPw.focus();
+  }
+
+  function onEditClick() {
+    if (!modalItem || modalItem.example) return;
+    el.modalDeleteForm.hidden = true;
+    el.modalDelMsg.hidden = true;
+    el.modalManageNote.hidden = true;
+    if (!modalItem.postId) {
+      restoreItemSections(modalItem);
+      el.modalEditForm.hidden = true;
+      el.modalManageNote.textContent = "이 글은 비밀번호 없이 올라간 글이에요. 관리자에게 요청해 주세요.";
+      el.modalManageNote.hidden = false;
+      return;
+    }
+    el.modalEditTitle.value = modalItem.title === "(제목 없음)" ? "" : modalItem.title;
+    el.modalEditAuthor.value = modalItem.author || "";
+    el.modalEditCover.value = modalItem.coverUrl || "";
+    el.modalEditStory.value = modalItem.review || "";
+    el.modalEditQuote.value = modalItem.quote || "";
+    el.modalEditPw.value = "";
+    el.modalEditMsg.hidden = true;
+    el.modalReviewWrap.hidden = true;
+    el.modalQuoteWrap.hidden = true;
+    el.modalEditForm.hidden = false;
+    el.modalEditTitle.focus();
+  }
+
+  function apiPost(payload) {
+    return fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var res = null;
+        try { res = JSON.parse(txt); } catch (e) { res = null; }
+        if (!res) throw new Error("bad response");
+        return res;
+      });
+  }
+
+  function refreshAfterChange() {
+    // 시트 반영이 1~2초 걸릴 수 있어 두 번 읽는다. 앞선 읽기가 아직 진행 중이면 끝난 뒤에 다시 읽는다.
+    setTimeout(function () { fetchNow(false); }, 500);
+    setTimeout(function () {
+      var wait = function () {
+        if (state.loading) { setTimeout(wait, 400); return; }
+        fetchNow(false);
+      };
+      wait();
+    }, 2200);
+  }
+
+  function onDeleteSubmit(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (manageBusy || !modalItem) return;
+    var pw = el.modalDelPw.value;
+    if (!pw) {
+      showManageMsg(el.modalDelMsg, "비밀번호를 입력해 주세요.");
+      el.modalDelPw.focus();
+      return;
+    }
+    manageBusy = true;
+    setManageBusy(true);
+    showManageMsg(el.modalDelMsg, "");
+    apiPost({ action: "delete", id: modalItem.postId, password: pw })
+      .then(function (res) {
+        manageBusy = false;
+        setManageBusy(false);
+        if (res.ok) {
+          closeModal();
+          showToast("글을 삭제했어요.");
+          refreshAfterChange();
+          return;
+        }
+        showManageMsg(el.modalDelMsg, res.message || "비밀번호가 맞지 않아요.");
+        el.modalDelPw.focus();
+        try { el.modalDelPw.select(); } catch (e) {}
+      })
+      .catch(function () {
+        manageBusy = false;
+        setManageBusy(false);
+        showManageMsg(el.modalDelMsg, "잠시 문제가 생겼어요. 조금 뒤 다시 시도해 주세요.");
+      });
+  }
+
+  function onEditSubmit(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (manageBusy || !modalItem) return;
+    var title = cleanText(el.modalEditTitle.value);
+    var author = cleanText(el.modalEditAuthor.value);
+    var story = cleanText(el.modalEditStory.value);
+    var pw = el.modalEditPw.value;
+    if (!title) { showManageMsg(el.modalEditMsg, "책 제목을 적어 주세요."); el.modalEditTitle.focus(); return; }
+    if (!author) { showManageMsg(el.modalEditMsg, "지은이를 적어 주세요."); el.modalEditAuthor.focus(); return; }
+    if (!story) { showManageMsg(el.modalEditMsg, "들려주고 싶은 이야기를 적어 주세요."); el.modalEditStory.focus(); return; }
+    if (!pw) { showManageMsg(el.modalEditMsg, "비밀번호를 입력해 주세요."); el.modalEditPw.focus(); return; }
+
+    manageBusy = true;
+    setManageBusy(true);
+    showManageMsg(el.modalEditMsg, "");
+    apiPost({
+      action: "update",
+      id: modalItem.postId,
+      password: pw,
+      title: title,
+      author: author,
+      cover: cleanText(el.modalEditCover.value),
+      story: story,
+      quote: cleanText(el.modalEditQuote.value)
+    })
+      .then(function (res) {
+        manageBusy = false;
+        setManageBusy(false);
+        if (res.ok) {
+          closeModal();
+          showToast("글을 수정했어요.");
+          refreshAfterChange();
+          return;
+        }
+        showManageMsg(el.modalEditMsg, res.message || "비밀번호가 맞지 않아요.");
+        el.modalEditPw.focus();
+        try { el.modalEditPw.select(); } catch (e) {}
+      })
+      .catch(function () {
+        manageBusy = false;
+        setManageBusy(false);
+        showManageMsg(el.modalEditMsg, "잠시 문제가 생겼어요. 조금 뒤 다시 시도해 주세요.");
+      });
   }
 
   document.addEventListener("click", function (ev) {
@@ -1797,7 +2099,7 @@ body.modal-open{overflow:hidden}
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && !el.modal.hidden) { closeModal(); return; }
     if (ev.key === "Tab" && !el.modal.hidden) {
-      var focusables = el.modal.querySelectorAll("button, a[href]");
+      var focusables = el.modal.querySelectorAll("button, a[href], input, textarea");
       if (!focusables.length) return;
       var first = focusables[0], last = focusables[focusables.length - 1];
       if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
@@ -1917,6 +2219,31 @@ body.modal-open{overflow:hidden}
     el.modalQuoteWrap = $("modalQuoteWrap");
     el.modalQuote = $("modalQuote");
     el.modalShelfLink = $("modalShelfLink");
+    el.modalManage = $("modalManage");
+    el.modalEditBtn = $("modalEditBtn");
+    el.modalDeleteBtn = $("modalDeleteBtn");
+    el.modalDeleteForm = $("modalDeleteForm");
+    el.modalDelPw = $("modalDelPw");
+    el.modalDelSubmit = $("modalDelSubmit");
+    el.modalDelMsg = $("modalDelMsg");
+    el.modalEditForm = $("modalEditForm");
+    el.modalEditTitle = $("modalEditTitle");
+    el.modalEditAuthor = $("modalEditAuthor");
+    el.modalEditCover = $("modalEditCover");
+    el.modalEditStory = $("modalEditStory");
+    el.modalEditQuote = $("modalEditQuote");
+    el.modalEditPw = $("modalEditPw");
+    el.modalEditSubmit = $("modalEditSubmit");
+    el.modalEditMsg = $("modalEditMsg");
+    el.modalManageNote = $("modalManageNote");
+
+    el.modalEditBtn.addEventListener("click", onEditClick);
+    el.modalDeleteBtn.addEventListener("click", onDeleteClick);
+    el.modalDeleteForm.addEventListener("submit", onDeleteSubmit);
+    el.modalEditForm.addEventListener("submit", onEditSubmit);
+    Array.prototype.forEach.call(el.modal.querySelectorAll("[data-manage-cancel]"), function (b) {
+      b.addEventListener("click", cancelManage);
+    });
 
     el.refreshBtn.addEventListener("click", function () { fetchNow(true); });
     el.retryBtn.addEventListener("click", function () { fetchNow(true); });

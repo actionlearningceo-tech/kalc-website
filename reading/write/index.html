@@ -15,8 +15,8 @@
    한국액션러닝센터 독심클럽 — 책 올리기 (글쓰기 보드)
    · 색: 로고 컬러 네이비 #00316B · 액션블루 #0058A7 · 틸 #0086B1
    · 글꼴: Pretendard
-   · 제출: 구글폼 '독심클럽 · 책 올리기'의 formResponse 로 entry.* 를 POST
-           (숨김 iframe 대상 — CORS 없이, 로그인 없이, 서버 없음)
+   · 제출: Apps Script 웹 앱(독심클럽 비밀번호·삭제 API)으로 JSON POST
+           → 응답 시트 A~H열에 저장 + 비밀번호는 비공개 속성에 salt·SHA-256 해시로만 보관
    ============================================================ */
 :root{
   --navy:#00316B;
@@ -336,9 +336,7 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
   <div class="wrap">
     <!-- ============ 글쓰기 보드 (입력) ============ -->
     <section class="paper" id="writePanel" aria-label="책 올리기 글쓰기 보드">
-      <form id="writeForm" action="https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/formResponse" method="POST" target="respSink" accept-charset="UTF-8" novalidate>
-        <!-- 숨김 iframe: 구글폼 응답 페이지가 여기로 열려 CORS 없이 제출된다 -->
-        <iframe name="respSink" id="respSink" title="제출 응답" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px;border:0"></iframe>
+      <form id="writeForm" novalidate>
 
         <!-- 1. 이름 -->
         <div class="field">
@@ -423,13 +421,24 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
           </div>
         </div>
 
+        <!-- 7. 비밀번호 -->
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="fPass">비밀번호</label>
+            <span class="req" aria-hidden="true">*</span>
+          </div>
+          <p class="field-guide" id="fPassGuide">나중에 이 글을 삭제하거나 수정할 때 쓸 비밀번호예요. 4자 이상으로 정해 주세요.</p>
+          <input class="input" id="fPass" name="entry.password" type="password" autocomplete="new-password" maxlength="60" placeholder="비밀번호 (4자 이상)" aria-describedby="fPassGuide fPassErr" required>
+          <p class="field-error" id="fPassErr" role="alert" hidden></p>
+        </div>
+
         <div class="form-error" id="formError" role="alert" hidden></div>
 
         <div class="submit-row">
           <button class="btn-primary" id="submitBtn" type="submit">모두의 책장과 서재에 올리기 <span aria-hidden="true">→</span></button>
           <a class="back-text" href="../">← 독심클럽으로 돌아가기</a>
         </div>
-        <p class="form-note">올린 글은 응답 시트에 저장되어 모두의 책장과 서재에 바로 보입니다. 이름은 사람마다 하나로 이어지니 같은 이름으로 올려 주세요.</p>
+        <p class="form-note">올린 글은 응답 시트에 저장되어 모두의 책장과 서재에 바로 보입니다. 이름은 사람마다 하나로 이어지니 같은 이름으로 올려 주세요. 비밀번호는 글을 수정하거나 삭제할 때만 쓰이고, 모두에게 보이는 곳에는 저장되지 않아요.</p>
       </form>
     </section>
 
@@ -438,7 +447,7 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
       <div class="done">
         <div class="done-mark" aria-hidden="true">✓</div>
         <h2 id="doneTitle">모두의 책장과 서재에 책을 올렸어요!</h2>
-        <p class="done-sub">잠시 뒤 모두의 책장과 내 서재에 책이 걸립니다.<br>모두의 책장으로 돌아가 새로고침해 보세요.</p>
+        <p class="done-sub">잠시 뒤 모두의 책장과 내 서재에 책이 걸립니다.<br>나중에 이 글을 수정하거나 삭제할 때는 올릴 때 정한 비밀번호가 필요해요.</p>
         <div class="done-book" id="doneBook" hidden>
           <figure class="cover-preview" id="doneCover"></figure>
           <div class="done-book-meta">
@@ -473,8 +482,8 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
   "use strict";
 
   /* ===================== 설정 ===================== */
-  // 구글폼 '독심클럽 · 책 올리기' — 문항별 entry 번호는 폼 원본(viewform)의 문항 순서와 1:1
-  var FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf0zknsdrhINNRAxXf9uaGZ7rtkbC0nJBuMJ12Gwrq1ieMkQw/formResponse";
+  // 독심클럽 비밀번호·삭제 API (Google Apps Script 웹 앱) — 응답 시트에 저장하고 비밀번호는 비공개로 보관한다
+  var API_URL = "https://script.google.com/macros/s/AKfycbw56mrrJ08Juox89dkCOnZ-yZFEt_mtiNnaXsc1ujKmum3Ru5FmpJQtL88hKCK1Qnvb/exec";
   var KYOBO_SEARCH = "https://search.kyobobook.co.kr/search?keyword=";
   var KYOBO_HOME = "https://search.kyobobook.co.kr/";
   var SUBMIT_TIMEOUT_MS = 25000;
@@ -624,6 +633,7 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
     var title = cleanText(els.fTitle.value);
     var author = cleanText(els.fAuthor.value);
     var story = cleanText(els.fStory.value);
+    var pass = els.fPass.value;
 
     if (!name) { setError(els.fName, els.fNameErr, "서재에 보일 이름을 적어 주세요."); firstBad = firstBad || els.fName; }
     else setError(els.fName, els.fNameErr, "");
@@ -636,6 +646,10 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
 
     if (!story) { setError(els.fStory, els.fStoryErr, "들려주고 싶은 이야기를 적어 주세요."); firstBad = firstBad || els.fStory; }
     else setError(els.fStory, els.fStoryErr, "");
+
+    if (cleanText(pass).length < 4) { setError(els.fPass, els.fPassErr, "비밀번호는 4자 이상으로 정해 주세요."); firstBad = firstBad || els.fPass; }
+    else if (pass.length > 100) { setError(els.fPass, els.fPassErr, "비밀번호는 100자 이하로 정해 주세요."); firstBad = firstBad || els.fPass; }
+    else setError(els.fPass, els.fPassErr, "");
 
     if (firstBad) {
       firstBad.focus();
@@ -657,29 +671,59 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
   }
 
   function onSubmit(ev) {
-    if (state.submitting) { ev.preventDefault(); return; }
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (state.submitting) return;
     showFormError("");
-    if (!validate()) { ev.preventDefault(); return; }
+    if (!validate()) return;
 
-    // 기본 제출(숨김 iframe 대상 POST)을 그대로 보낸다.
+    // 컨텐츠 유형을 text/plain 으로 보내 브라우저 사전 요청(preflight) 없이 Apps Script 로 POST 한다
+    var payload = {
+      action: "post",
+      name: cleanText(els.fName.value),
+      title: cleanText(els.fTitle.value),
+      author: cleanText(els.fAuthor.value),
+      cover: cleanText(els.fCover.value),
+      story: cleanText(els.fStory.value),
+      quote: cleanText(els.fQuote.value),
+      password: els.fPass.value
+    };
+
     state.submitting = true;
     setBusy(true);
     clearTimeout(state.timer);
     state.timer = setTimeout(function () {
-      if (!state.submitting) return;
+      if (state.done || !state.submitting) return;
       state.submitting = false;
       setBusy(false);
       showFormError("응답을 보내는 데 시간이 걸리고 있어요. 잠시 뒤 모두의 책장에서 책이 올라갔는지 확인해 주세요.");
     }, SUBMIT_TIMEOUT_MS);
-  }
 
-  function onSinkLoad() {
-    if (!state.submitting) return;   // 처음 iframe이 about:blank를 불러올 때는 무시
-    clearTimeout(state.timer);
-    state.submitting = false;
-    state.done = true;
-    setBusy(false);
-    showDone();
+    fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var res = null;
+        try { res = JSON.parse(txt); } catch (e) { res = null; }
+        clearTimeout(state.timer);
+        state.submitting = false;
+        setBusy(false);
+        if (res && res.ok) {
+          state.done = true;
+          showDone();
+          return;
+        }
+        showFormError((res && res.message) || "글을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+      })
+      .catch(function () {
+        clearTimeout(state.timer);
+        state.submitting = false;
+        setBusy(false);
+        showFormError("글을 올리지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 시도해 주세요.");
+      });
   }
 
   function showDone() {
@@ -733,7 +777,7 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
     state.done = false;
     state.submitting = false;
     showFormError("");
-    ["fName", "fTitle", "fAuthor", "fStory"].forEach(function (id) { setError(els[id], els[id + "Err"], ""); });
+    ["fName", "fTitle", "fAuthor", "fStory", "fPass"].forEach(function (id) { setError(els[id], els[id + "Err"], ""); });
     try { els.fCover.setAttribute("aria-invalid", "false"); } catch (e) {}
 
     // ?name= 이 있으면 이름은 남겨 둔다 (같은 서재에 이어 올리도록)
@@ -755,7 +799,6 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
   /* ===================== 시작 ===================== */
   function init() {
     els.writeForm = $("writeForm");
-    els.sink = $("respSink");
     els.writePanel = $("writePanel");
     els.donePanel = $("donePanel");
     els.fName = $("fName");
@@ -764,10 +807,12 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
     els.fCover = $("fCover");
     els.fStory = $("fStory");
     els.fQuote = $("fQuote");
+    els.fPass = $("fPass");
     els.fNameErr = $("fNameErr");
     els.fTitleErr = $("fTitleErr");
     els.fAuthorErr = $("fAuthorErr");
     els.fStoryErr = $("fStoryErr");
+    els.fPassErr = $("fPassErr");
     els.storyCount = $("storyCount");
     els.quoteCount = $("quoteCount");
     els.coverPreview = $("coverPreview");
@@ -793,7 +838,7 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
     updateCount(els.fQuote, els.quoteCount);
 
     // 입력 칸이 바뀌면 검증 오류 지우기
-    [["fName", "fNameErr"], ["fTitle", "fTitleErr"], ["fAuthor", "fAuthorErr"], ["fStory", "fStoryErr"]].forEach(function (pair) {
+    [["fName", "fNameErr"], ["fTitle", "fTitleErr"], ["fAuthor", "fAuthorErr"], ["fStory", "fStoryErr"], ["fPass", "fPassErr"]].forEach(function (pair) {
       els[pair[0]].addEventListener("input", function () {
         if (els[pair[0]].classList.contains("is-invalid")) setError(els[pair[0]], els[pair[1]], "");
       });
@@ -807,7 +852,6 @@ main{padding:26px 0 calc(44px + env(safe-area-inset-bottom))}
     els.fQuote.addEventListener("input", function () { grow(els.fQuote); updateCount(els.fQuote, els.quoteCount); });
 
     els.writeForm.addEventListener("submit", onSubmit);
-    els.sink.addEventListener("load", onSinkLoad);
     els.moreBtn.addEventListener("click", resetForm);
 
     renderCoverPreview();
