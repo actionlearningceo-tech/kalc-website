@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>독심클럽 | 한국액션러닝센터</title>
-<meta name="description" content="한국액션러닝센터 독심클럽 — 책 한 권을 올리면 내 서재와 모두의 책장에 걸립니다. 참여자 서재와 모두의 책장.">
+<meta name="description" content="한국액션러닝센터 독심클럽 — 책 한 권을 올리면 나만의 책장과 모두의 책장에 걸립니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#00316B">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
 <style>
 /* ============================================================
-   한국액션러닝센터 독심클럽 — 모두의 책장 · 참여자 서재 · 개인 서재
+   한국액션러닝센터 독심클럽 — 모두의 책장 · 나만의 책장 · 개인 서재
    · 색: 로고 컬러 네이비 #00316B · 액션블루 #0058A7 · 틸 #0086B1
    · 글꼴: Pretendard (본문) / 책 제목 기본 표지에는 명조 계열
    · 데이터: 구글폼 '독심클럽 · 책 올리기' 응답 시트(설문지 응답 시트1)를
@@ -335,7 +335,7 @@ main{padding-bottom:20px}
 .examples-head h3 .tag{font-size:11px;font-weight:700;color:var(--navy);background:var(--blue-100);border-radius:4px;padding:2px 6px;letter-spacing:.02em}
 .examples-head p{font-size:13px;color:var(--muted)}
 
-/* ---------- 참여자 서재 목록 ---------- */
+/* ---------- 나만의 책장 목록 ---------- */
 .shelf-list{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:820px){ .shelf-list{grid-template-columns:1fr 1fr;gap:14px 18px} }
 .shelf-card{
@@ -539,13 +539,12 @@ body.modal-open{overflow:hidden}
       <div class="hero-copy">
         <p class="kicker">한국액션러닝센터 · 독심클럽</p>
         <h1 id="heroTitle">한 사람의 서재가 모여, <span class="hl">모두의 책장</span>이 됩니다.</h1>
-        <p class="hero-motto">남기는 책 읽기가 아니라 즐기는 독서를 향하여</p>
+        <p class="hero-motto" id="heroMotto">남기는 책 읽기가 아니라 즐기는 독서를 향하여</p>
         <p class="lead">책 한 권을 읽고 들려주고 싶은 이야기와 문장을 남깁니다. 올린 책은 내 서재에 꽂히고, 모두의 책장에 함께 걸립니다. 로그인 없이 누구나 올릴 수 있습니다.</p>
       </div>
       <div class="hero-actions">
         <a class="btn-primary" id="heroCta" href="./write/">책 올리기 <span aria-hidden="true">→</span></a>
         <p class="hero-belief">스치듯 만난 세상이 모여 우주임을 믿으며</p>
-        <p class="hero-hint">표지 사진은 교보문고에서 책을 찾아 표지 이미지 주소를 붙여넣거나 비워 두세요. 비워 두면 제목과 지은이로 기본 표지를 만들어 겁니다.</p>
       </div>
     </div>
   </section>
@@ -555,7 +554,7 @@ body.modal-open{overflow:hidden}
     <div class="wrap viewbar-inner">
       <nav class="tabs" aria-label="보기 전환">
         <a href="./" data-internal data-nav="plaza" role="tab" aria-controls="viewPlaza">모두의 책장 <span class="cnt" id="tabCntAll">0</span></a>
-        <a href="./#people" data-internal data-nav="people" role="tab" aria-controls="viewPeople">참여자 서재 <span class="cnt" id="tabCntPeople">0</span></a>
+        <a href="./#people" data-internal data-nav="people" role="tab" aria-controls="viewPeople">나만의 책장 <span class="cnt" id="tabCntPeople">0</span></a>
         <a href="./#club" data-internal data-nav="club" role="tab" aria-controls="viewClub">독후모임 <span class="cnt" id="tabCntClub" hidden>0</span></a>
       </nav>
       <div class="viewbar-right">
@@ -611,10 +610,10 @@ body.modal-open{overflow:hidden}
       </section>
     </section>
 
-    <!-- ============ 참여자 서재 ============ -->
+    <!-- ============ 나만의 책장 ============ -->
     <section class="view" id="viewPeople" aria-labelledby="peopleTitle" hidden>
       <div class="view-head">
-        <h2 id="peopleTitle">참여자 서재</h2>
+        <h2 id="peopleTitle">나만의 책장</h2>
         <p class="view-desc">이름을 누르면 그 사람이 올린 책과 글을 모아 봅니다.</p>
       </div>
       <div id="peopleLoading" class="book-grid skeleton" aria-hidden="true"></div>
@@ -634,7 +633,7 @@ body.modal-open{overflow:hidden}
           <button class="btn-outline" id="peopleRetryBtn" type="button">다시 시도</button>
         </div>
       </div>
-      <ul class="shelf-list" id="shelfList" aria-label="참여자 서재 목록"></ul>
+      <ul class="shelf-list" id="shelfList" aria-label="나만의 책장 목록"></ul>
     </section>
 
     <!-- ============ 독후모임 ============ -->
@@ -759,7 +758,7 @@ body.modal-open{overflow:hidden}
     <p>한국액션러닝센터 독심클럽 · 올린 책은 응답 시트에 저장되어 이 페이지에 바로 보입니다.</p>
     <div class="foot-links">
       <a href="./" data-internal>모두의 책장</a>
-      <a href="./#people" data-internal>참여자 서재</a>
+      <a href="./#people" data-internal>나만의 책장</a>
       <a href="./#club" data-internal>독후모임</a>
       <a id="footCta" href="./write/">책 올리기</a>
       <a href="https://kalc.kr/" target="_blank" rel="noopener">한국액션러닝센터 홈페이지 →</a>
@@ -1659,8 +1658,26 @@ body.modal-open{overflow:hidden}
     }
   }
 
+  /* 히어로 문구: 나만의 책장(참여자 목록·개인 서재)에서는 다른 문구, 나머지 보기에서는 기본 문구 */
+  var HERO_DEFAULT = {
+    title: '한 사람의 서재가 모여, <span class="hl">모두의 책장</span>이 됩니다.',
+    motto: "남기는 책 읽기가 아니라 즐기는 독서를 향하여"
+  };
+  var HERO_MINE = {
+    title: '오늘의 읽기가 <span class="hl">나만의 책장</span>이 됩니다.',
+    motto: "Reading is Leading"
+  };
+
+  function updateHero() {
+    var mine = state.view === "people" || state.view === "shelf";
+    var h = mine ? HERO_MINE : HERO_DEFAULT;
+    if (el.heroTitle.innerHTML !== h.title) el.heroTitle.innerHTML = h.title;
+    if (el.heroMotto.textContent !== h.motto) el.heroMotto.textContent = h.motto;
+  }
+
   function renderView() {
     updateNav();
+    updateHero();
     updateStatus();
     if (state.view === "plaza") renderPlaza();
     else if (state.view === "people") renderPeople();
@@ -1906,6 +1923,8 @@ body.modal-open{overflow:hidden}
     el.clubDetailRetryBtn = $("clubDetailRetryBtn");
     el.headerCta = $("headerCta");
     el.heroCta = $("heroCta");
+    el.heroTitle = $("heroTitle");
+    el.heroMotto = $("heroMotto");
     el.footCta = $("footCta");
     el.modal = $("modal");
     el.modalClose = $("modalClose");
