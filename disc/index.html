@@ -640,13 +640,13 @@ window.DISC_CONTENT = {"types":{"D":{"key":"D","name":"주도형","full":"D 주�
 
   /* ---------- 채점 규칙 (revised-diagnostic.md 5-1 ~ 5-5) ---------- */
   var BAND_DEFS = [
-    { min: 10, key: 'strong', label: '뚜렷한 핵심 유형', level: 'high', meaning: '이 유형이 내 행동을 가장 많이 설명' },
-    { min: 6, key: 'clear', label: '보통(뚜렷한 편)', level: 'high', meaning: '자주 쓰는 유형' },
-    { min: 3, key: 'mild', label: '약한 선호', level: 'mid', meaning: '상황에 따라 쓰는 보조 유형' },
-    { min: -2, key: 'neutral', label: '중립', level: 'mid', meaning: '어느 쪽도 우선하지 않는 유연 영역' },
-    { min: -5, key: 'avoidMild', label: '약한 회피', level: 'low', meaning: '가급적 안 쓰려는 행동' },
-    { min: -9, key: 'avoid', label: '회피', level: 'low', meaning: '불편해하고 잘 안 쓰는 행동' },
-    { min: -Infinity, key: 'avoidStrong', label: '강한 회피', level: 'low', meaning: '이 유형의 행동을 거의 쓰지 않음' }
+    { min: 10, key: 'strong', label: '뚜렷한 핵심 유형', level: 'high', meaning: '이 유형이 내 행동을 가장 많이 설명', sentence: '이 유형이 내 행동을 가장 많이 설명합니다' },
+    { min: 6, key: 'clear', label: '보통(뚜렷한 편)', level: 'high', meaning: '자주 쓰는 유형', sentence: '자주 쓰는 유형입니다' },
+    { min: 3, key: 'mild', label: '약한 선호', level: 'mid', meaning: '상황에 따라 쓰는 보조 유형', sentence: '상황에 따라 쓰는 보조 유형입니다' },
+    { min: -2, key: 'neutral', label: '중립', level: 'mid', meaning: '어느 쪽도 우선하지 않는 유연 영역', sentence: '어느 쪽도 우선하지 않는 유연한 영역입니다' },
+    { min: -5, key: 'avoidMild', label: '약한 회피', level: 'low', meaning: '가급적 안 쓰려는 행동', sentence: '가급적 안 쓰려는 행동입니다' },
+    { min: -9, key: 'avoid', label: '회피', level: 'low', meaning: '불편해하고 잘 안 쓰는 행동', sentence: '불편해하고 잘 안 쓰는 행동입니다' },
+    { min: -Infinity, key: 'avoidStrong', label: '강한 회피', level: 'low', meaning: '이 유형의 행동을 거의 쓰지 않음', sentence: '이 유형의 행동을 거의 쓰지 않습니다' }
   ];
   function band(net) {
     for (var i = 0; i < BAND_DEFS.length; i++) if (net >= BAND_DEFS[i].min) return BAND_DEFS[i];
@@ -1082,9 +1082,9 @@ window.DISC_CONTENT = {"types":{"D":{"key":"D","name":"주도형","full":"D 주�
     if (res.kind === 'single') {
       s += '2위는 ' + res.second + ' ' + T[res.second].name + '(' + sgn(res.net[res.second]) + ')이며, ' + res.gap + '점 차이로 단일 주유형입니다.';
       if (res.secondaryTypes.length === 1) {
-        s += ' 보조 성향으로 ' + res.secondaryTypes[0] + ' ' + T[res.secondaryTypes[0]].name + '(' + sgn(res.net[res.secondaryTypes[0]]) + ', ' + band(res.net[res.secondaryTypes[0]]).label + ')가 더해집니다.';
+        s += ' 보조 성향은 ' + res.secondaryTypes[0] + ' ' + T[res.secondaryTypes[0]].name + '(' + sgn(res.net[res.secondaryTypes[0]]) + ', ' + band(res.net[res.secondaryTypes[0]]).label + ')입니다.';
       } else if (res.secondaryTypes.length > 1) {
-        s += ' 보조 성향으로 ' + res.secondaryTypes.join('·') + '(' + sgn(res.net[res.second]) + ')가 나란히 더해집니다.';
+        s += ' 보조 성향은 ' + res.secondaryTypes.join('·') + '(' + sgn(res.net[res.second]) + ')입니다. 두 유형이 나란히 약하게 더해집니다.';
       }
     } else if (res.gap >= 2) {
       s += '2위는 ' + res.second + ' ' + T[res.second].name + '(' + sgn(res.net[res.second]) + ')이며, ' + res.gap + '점 차이로 ' + T[res.top].name + ' 우세의 복합형입니다. 두 유형의 성향이 함께 나타나며, ' + res.top + ' 쪽이 조금 더 앞에 섭니다.';
@@ -1096,7 +1096,7 @@ window.DISC_CONTENT = {"types":{"D":{"key":"D","name":"주도형","full":"D 주�
       s += '2위는 ' + res.second + ' ' + T[res.second].name + '(' + sgn(res.net[res.second]) + ')이며, ' + res.gap + '점 차이로 두 유형을 함께 가진 복합형입니다.';
     }
     var lo = res.last;
-    s += ' 가장 낮은 유형은 ' + lo + ' ' + T[lo].name + '(' + sgn(res.net[lo]) + '), ' + band(res.net[lo]).label + ' — ' + band(res.net[lo]).meaning + '입니다.';
+    s += ' 가장 낮은 유형은 ' + lo + ' ' + T[lo].name + '(' + sgn(res.net[lo]) + ') — ' + band(res.net[lo]).label + ', ' + band(res.net[lo]).sentence + '.';
     if (res.ambivalent.length) {
       s += '<br><b>양가 유형:</b> ' + res.ambivalent.join('·') + ' — M(자주 고르는 것) 상위 2위 안이면서 L(가장 다르다고 고른 것) 상위 2위 안에도 듭니다. 상황에 따라 쓰기도 하고 거부하기도 하는 유형이니 "어떤 상황에서 이 유형을 쓰는가?"를 스스로 물어보세요.';
     }
