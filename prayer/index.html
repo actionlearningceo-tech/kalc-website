@@ -81,11 +81,11 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus
     radial-gradient(58% 30% at 50% 0%, rgba(214,178,110,.09), rgba(214,178,110,0) 70%),
     radial-gradient(44% 28% at 50% 46%, rgba(226,161,90,.055), rgba(226,161,90,0) 72%);
 }
-.masthead{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 22px 12px;text-align:center}
-.kicker{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px;font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.masthead{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 22px 6px;text-align:center}
+.kicker{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 6px;font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 .kicker .k-line{width:34px;height:1px;background:linear-gradient(90deg,rgba(214,178,110,0),rgba(214,178,110,.5))}
 .kicker .k-line:last-child{background:linear-gradient(90deg,rgba(214,178,110,.5),rgba(214,178,110,0))}
-h1{margin:0;font-family:var(--font-serif);font-weight:600;font-size:23px;letter-spacing:.1em;color:var(--cream)}
+h1{margin:0;font-family:var(--font-serif);font-weight:600;font-size:22px;letter-spacing:.1em;color:var(--cream)}
 
 .tabs-bar{position:sticky;top:env(safe-area-inset-top);z-index:20;
   background:linear-gradient(180deg,rgba(19,15,12,.97) 0%,rgba(19,15,12,.93) 64%,rgba(19,15,12,0) 100%);
@@ -101,8 +101,15 @@ h1{margin:0;font-family:var(--font-serif);font-weight:600;font-size:23px;letter-
 .tab.is-active::after{content:'';position:absolute;left:24%;right:24%;bottom:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(214,178,110,0),var(--gold),rgba(214,178,110,0))}
 .tab:active{color:var(--gold-hi)}
 
-main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:6px 22px calc(36px + env(safe-area-inset-bottom))}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:4px 22px calc(36px + env(safe-area-inset-bottom))}
 .panel{min-width:0}
+
+/* ── 첫 화면 상단 설정 버튼 ─────────────────────── */
+.pray-top{display:flex;align-items:center;justify-content:flex-end;min-height:44px;margin:0 0 2px}
+.settings-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;
+  border:1px solid rgba(214,178,110,.32);background:rgba(214,178,110,.05);color:var(--gold-hi);font-size:13.5px;font-weight:600;letter-spacing:.04em;cursor:pointer}
+.settings-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.settings-btn:active{background:rgba(214,178,110,.18);transform:scale(.97)}
 
 /* ── 기도 방식 chips ─────────────────────────────── */
 #panel-pray{--mode:#D6B26E;--mode-soft:rgba(214,178,110,.12);--mode-line:rgba(214,178,110,.55)}
@@ -115,8 +122,8 @@ main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:6px 22px 
 .chip:active{transform:scale(.985)}
 
 /* ── 원형 타이머 ─────────────────────────────────── */
-.dial-wrap{display:flex;justify-content:center;padding:16px 0 8px}
-.dial{position:relative;width:min(74vw,308px);aspect-ratio:1/1;touch-action:manipulation}
+.dial-wrap{display:flex;justify-content:center;padding:4px 0 2px}
+.dial{position:relative;width:min(64vw,252px);aspect-ratio:1/1;touch-action:manipulation}
 .dial::before{content:'';position:absolute;inset:-6%;border-radius:50%;pointer-events:none;opacity:.45;transition:opacity .8s ease;
   background:radial-gradient(circle,rgba(224,170,92,.18) 0%,rgba(224,170,92,.06) 44%,rgba(224,170,92,0) 70%);}
 body.is-running .dial::before{opacity:1}
@@ -137,12 +144,12 @@ body.is-paused .dial-glow{opacity:.5}
   50%{opacity:.74;transform:translate(-50%,-50%) scale(1.1)}
 }
 .dial-inner{position:absolute;inset:11%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;pointer-events:none}
-.cross{width:26px;height:40px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(235,203,142,.4));transition:stroke .4s ease,filter .6s ease}
+.cross{width:22px;height:34px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(235,203,142,.4));transition:stroke .4s ease,filter .6s ease}
 body.is-running .cross{stroke:#F3D9A4;filter:drop-shadow(0 0 8px rgba(240,196,118,.8))}
-.dial-time{font-size:clamp(40px,13.4vw,58px);font-weight:200;line-height:1;letter-spacing:.015em;color:var(--cream);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.dial-time{font-size:clamp(36px,11.4vw,46px);font-weight:200;line-height:1;letter-spacing:.015em;color:var(--cream);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 body.is-running .dial-time{color:#FBF5EA}
 body.is-paused .dial-time{opacity:.82}
-.dial-status{font-size:12px;letter-spacing:.18em;color:var(--muted);min-height:16px}
+.dial-status{font-size:11.5px;letter-spacing:.16em;color:var(--muted);min-height:15px}
 body.is-running .dial-status{color:var(--mode)}
 
 /* ── 3단계 흐름: 준비 · 기도 · 마무리 ────────────── */
@@ -165,11 +172,11 @@ body.is-praying .dial-status{color:var(--stage)}
 .stage-sep{width:14px;height:1px;background:linear-gradient(90deg,rgba(214,178,110,.34),rgba(214,178,110,.14));flex:none}
 .next-bell{margin:5px 0 0;text-align:center;font-size:12.5px;letter-spacing:.03em;color:var(--muted);min-height:18px;font-variant-numeric:tabular-nums}
 .next-bell b{color:var(--stage);font-weight:600}
-.flow-line{margin:9px 2px 0;text-align:center;font-size:12.5px;line-height:1.6;letter-spacing:.01em;color:var(--muted)}
+.flow-line{margin:5px 2px 0;text-align:center;font-size:12.5px;line-height:1.55;letter-spacing:.01em;color:var(--muted)}
 .flow-line b{color:var(--gold-hi);font-weight:600}
 
 /* ── 말씀 카드 ───────────────────────────────────── */
-.verse-card{position:relative;margin:2px 0 0;padding:14px 18px 14px 22px;border-radius:14px;border:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(242,236,225,.048),rgba(242,236,225,.022));overflow:hidden;cursor:pointer;transition:border-color .2s ease,background .2s ease;min-width:0}
+.verse-card{position:relative;margin:12px 0 0;padding:12px 16px 12px 20px;border-radius:14px;border:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(242,236,225,.048),rgba(242,236,225,.022));overflow:hidden;cursor:pointer;transition:border-color .2s ease,background .2s ease;min-width:0}
 .verse-card::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--mode);opacity:.9;box-shadow:0 0 12px -2px var(--mode)}
 .verse-card:active{background:rgba(242,236,225,.07)}
 .verse-card.no-tap{cursor:default}
@@ -183,12 +190,12 @@ body.is-praying .dial-status{color:var(--stage)}
 .verse-label{font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--mode)}
 .verse-next{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--faint)}
 .verse-next svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.verse-hint{margin:0 0 8px;font-size:13.5px;line-height:1.6;color:var(--muted)}
-.verse-text{margin:0;font-family:var(--font-serif);font-weight:400;font-size:17.5px;line-height:1.85;letter-spacing:.005em;color:var(--cream);white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
-.verse-ref{margin:9px 0 0;font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--gold);text-align:right}
+.verse-hint{margin:0 0 6px;font-size:13px;line-height:1.55;color:var(--muted)}
+.verse-text{margin:0;font-family:var(--font-serif);font-weight:400;font-size:16px;line-height:1.75;letter-spacing:.005em;color:var(--cream);white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.verse-ref{margin:7px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--gold);text-align:right}
 
 /* ── 시작 버튼 ───────────────────────────────────── */
-.start{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin:14px 0 2px;padding:0 18px;border:0;border-radius:14px;cursor:pointer;
+.start{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:10px 0 2px;padding:0 18px;border:0;border-radius:14px;cursor:pointer;
   background:linear-gradient(180deg,#EBD096 0%,#D6B26E 55%,#C39A52 100%);color:#1B140B;
   font-size:17px;font-weight:700;letter-spacing:.06em;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 10px 26px rgba(0,0,0,.38),0 0 28px -10px rgba(214,178,110,.55);
@@ -290,7 +297,8 @@ body.is-praying .setup-only{display:none !important}
 .stat-label{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:5px;white-space:nowrap}
 .stat-value{display:block;font-family:var(--font-serif);font-size:18px;font-weight:600;letter-spacing:.01em;color:var(--cream);font-variant-numeric:tabular-nums;white-space:nowrap}
 .log-list{display:flex;flex-direction:column;gap:10px}
-.log{position:relative;padding:14px 16px 6px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(242,236,225,.03)}
+.log{position:relative;padding:14px 16px 6px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(242,236,225,.03);cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.log:active{background:rgba(242,236,225,.055)}
 .log-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .log-date{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
 .log-dur{font-size:15px;font-weight:700;color:var(--gold-hi);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -302,10 +310,31 @@ body.is-praying .setup-only{display:none !important}
 .log-mode[data-mode="thanks"]{color:#F0DBAD;border-color:rgba(227,201,143,.45);background:rgba(227,201,143,.09)}
 .log-ref{font-family:var(--font-serif);font-size:13px;color:var(--gold);letter-spacing:.03em}
 .log-flow{font-size:12px;color:var(--faint);letter-spacing:.01em}
-.log-note{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--cream);word-break:keep-all;overflow-wrap:anywhere}
+.log-note{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--cream);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
 .log-note::before{content:'“';color:var(--gold-lo);margin-right:1px}
 .log-note::after{content:'”';color:var(--gold-lo);margin-left:1px}
 .log-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:48px;margin-top:2px}
+.log-note-btn{display:inline-flex;align-items:center;gap:5px;min-height:44px;margin-right:auto;padding:0 6px;border:0;background:none;color:var(--gold-hi);font-size:12.5px;font-weight:600;letter-spacing:.01em;cursor:pointer}
+.log-note-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.log-note-btn:active{color:#F6E3BD}
+
+/* ── 기도 노트 ──────────────────────────────────── */
+.note-add{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(214,178,110,.45);background:rgba(214,178,110,.09);color:var(--gold-hi);font-size:13.5px;font-weight:700;letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.note-add:active{background:rgba(214,178,110,.2);transform:scale(.97)}
+.note-list{display:flex;flex-direction:column;gap:10px}
+.note-item{padding:13px 16px 4px;border-radius:14px;border:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(242,236,225,.045),rgba(242,236,225,.02));cursor:pointer;transition:background .18s ease}
+.note-item:active{background:rgba(242,236,225,.07)}
+.note-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.note-date{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.note-edit-hint{font-size:11.5px;color:var(--faint);white-space:nowrap}
+.note-text{margin:7px 0 8px;font-family:var(--font-serif);font-size:15px;line-height:1.8;color:var(--cream);white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+#noteEditInput{display:block;width:100%;min-height:150px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(242,236,225,.045);color:var(--cream);font-family:var(--font-ui);font-size:15px;line-height:1.7;resize:vertical}
+#noteEditInput::placeholder{color:var(--faint);opacity:1}
+#noteEditInput:focus{border-color:rgba(214,178,110,.6);outline:none;box-shadow:0 0 0 3px rgba(214,178,110,.14)}
+.note-del-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(222,154,131,.36);background:rgba(222,154,131,.07);font-size:13px;color:var(--cream)}
+.note-del-row span{flex:1;min-width:120px}
+.note-modal-foot{display:flex;align-items:center;justify-content:center;gap:20px}
+.note-modal-foot .btn-ghost{min-height:44px}
 .log-del{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--faint);font-size:12.5px;cursor:pointer}
 .log-del svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .log-del:active{color:var(--danger)}
@@ -342,7 +371,7 @@ body.is-praying .setup-only{display:none !important}
 .modal-ref{margin:6px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--gold);text-align:right}
 .note-label{display:flex;align-items:baseline;gap:6px;margin:16px 0 7px;font-size:13px;font-weight:600;color:var(--cream);letter-spacing:.02em}
 .note-label span{font-size:11.5px;font-weight:500;color:var(--faint)}
-#noteInput{display:block;width:100%;min-height:86px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(242,236,225,.045);color:var(--cream);font-family:var(--font-ui);font-size:15px;line-height:1.6;resize:vertical}
+#noteInput{display:block;width:100%;min-height:112px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(242,236,225,.045);color:var(--cream);font-family:var(--font-ui);font-size:15px;line-height:1.6;resize:vertical}
 #noteInput::placeholder{color:var(--faint);opacity:1}
 #noteInput:focus{border-color:rgba(214,178,110,.6);outline:none;box-shadow:0 0 0 3px rgba(214,178,110,.14)}
 .modal-actions{display:flex;flex-direction:column;gap:4px;margin-top:14px}
@@ -353,6 +382,42 @@ body.is-praying .setup-only{display:none !important}
 .modal-slogan .en{display:block}
 .modal-slogan b{font-weight:600;color:var(--muted)}
 
+/* ── 설정 시트 ──────────────────────────────────── */
+.sheet-backdrop{position:fixed;inset:0;z-index:110;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(7,5,4,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.sheet{width:100%;max-width:560px;max-height:91dvh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;
+  border:1px solid rgba(214,178,110,.3);border-bottom:0;background:linear-gradient(180deg,#231C16 0%,#191512 100%);
+  box-shadow:0 -20px 60px rgba(0,0,0,.7);animation:rise .28s cubic-bezier(.2,.8,.3,1) both;outline:none}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px 10px;border-bottom:1px solid var(--line-soft)}
+.sheet-title{margin:0;font-family:var(--font-serif);font-size:19px;font-weight:600;letter-spacing:.12em;color:var(--cream)}
+.sheet-close{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(214,178,110,.4);background:rgba(214,178,110,.08);color:var(--gold-hi);font-size:14px;font-weight:600;letter-spacing:.04em;cursor:pointer}
+.sheet-close:active{background:rgba(214,178,110,.2)}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 22px calc(30px + env(safe-area-inset-bottom))}
+.sheet-body .sec:first-child{margin-top:16px}
+@media (min-width:600px){
+  .sheet-backdrop{align-items:center;padding:14px}
+  .sheet{border-radius:22px;border-bottom:1px solid rgba(214,178,110,.3);max-height:86dvh}
+}
+
+/* ── 싱잉볼 볼륨 ──────────────────────────────────── */
+.vol-block{margin-top:10px;padding:11px 14px 8px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(242,236,225,.026)}
+.vol-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:1px}
+.vol-title{font-size:13px;font-weight:600;color:var(--cream);letter-spacing:.02em}
+.vol-val{font-family:var(--font-serif);font-size:18px;font-weight:600;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.vol-scale{display:flex;justify-content:space-between;margin-top:-4px;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+/* ── 오프라인 저장 상태 ───────────────────────────── */
+.offline-box{padding:12px 14px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(242,236,225,.026)}
+.offline-status{margin:0;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--cream);letter-spacing:.01em}
+.offline-status .offline-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.offline-box[data-state="ready"] .offline-status .offline-dot{background:#B4C2A1;box-shadow:0 0 8px rgba(180,194,161,.7)}
+.offline-box[data-state="error"] .offline-status .offline-dot{background:var(--danger)}
+.offline-detail{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.offline-update{width:100%;min-height:44px;margin-top:10px;padding:0 14px;border-radius:12px;border:1px solid rgba(214,178,110,.4);background:rgba(214,178,110,.07);color:var(--gold-hi);font-size:13.5px;font-weight:600;letter-spacing:.03em;cursor:pointer}
+.offline-update:active{background:rgba(214,178,110,.2)}
+.offline-update:disabled{opacity:.55;cursor:default}
+.offline-foot{margin:8px 0 0;font-size:11px;line-height:1.6;letter-spacing:.02em;color:var(--faint)}
+
 /* ── 토스트 ─────────────────────────────────────── */
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:120;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:999px;border:1px solid rgba(214,178,110,.36);background:#2A221B;color:var(--cream);font-size:13.5px;letter-spacing:.01em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   box-shadow:0 10px 30px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
@@ -360,10 +425,10 @@ body.is-praying .setup-only{display:none !important}
 
 /* ── 넓은 화면 ──────────────────────────────────── */
 @media (min-width:600px){
-  .masthead{padding-top:calc(38px + env(safe-area-inset-top))}
+  .masthead{padding-top:calc(32px + env(safe-area-inset-top))}
   .modal-backdrop{align-items:center}
-  .dial{width:min(50vw,340px)}
-  .dial-time{font-size:60px}
+  .dial{width:min(46vw,300px)}
+  .dial-time{font-size:54px}
 }
 @media (max-width:359px){
   .chip{font-size:12.5px}
@@ -395,7 +460,12 @@ body.is-praying .setup-only{display:none !important}
 <main>
   <!-- ① 기도 -->
   <section class="panel" id="panel-pray" data-panel="pray" role="tabpanel" aria-labelledby="tab-pray" data-mode="silence">
-    <div class="chips setup-only" id="chips" role="radiogroup" aria-label="기도 방식"></div>
+    <div class="pray-top setup-only">
+      <button type="button" class="settings-btn" id="openSettings" aria-haspopup="dialog" aria-controls="settingsSheet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>설정</span>
+      </button>
+    </div>
 
     <div class="dial-wrap">
       <div class="dial" id="dial" role="img" aria-label="기도 타이머 진행 링">
@@ -425,6 +495,14 @@ body.is-praying .setup-only{display:none !important}
     </div>
 
     <div class="setup-only" id="setupWrap">
+      <p class="flow-line" id="flowLine"></p>
+
+      <button type="button" class="start" id="startBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <span>기도 시작</span>
+        <span class="start-sub" id="startSub">10분</span>
+      </button>
+
       <div class="verse-card" id="verseCard" role="button" tabindex="0">
         <div class="verse-head">
           <span class="verse-label" id="verseLabel">오늘의 말씀</span>
@@ -437,13 +515,88 @@ body.is-praying .setup-only{display:none !important}
         <blockquote class="verse-text" id="verseText"></blockquote>
         <p class="verse-ref" id="verseRef"></p>
       </div>
+    </div>
 
-      <button type="button" class="start" id="startBtn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-        <span>기도 시작</span>
-        <span class="start-sub" id="startSub">10분</span>
-      </button>
-      <p class="flow-line" id="flowLine"></p>
+    <div class="active-only" id="activePanel" hidden>
+      <div class="stage-track" id="stageTrack" aria-label="진행 단계">
+        <span class="stage-node" data-stage="prep"><span class="sdot" aria-hidden="true"></span>준비</span>
+        <span class="stage-sep" aria-hidden="true"></span>
+        <span class="stage-node" data-stage="pray"><span class="sdot" aria-hidden="true"></span>기도</span>
+        <span class="stage-sep" aria-hidden="true"></span>
+        <span class="stage-node" data-stage="close"><span class="sdot" aria-hidden="true"></span>마무리</span>
+      </div>
+      <p class="next-bell" id="nextBell"></p>
+      <div class="active-text" id="activeText">
+        <p class="active-label" id="activeLabel">지금 읽는 말씀</p>
+        <blockquote class="active-quote" id="activeQuote"></blockquote>
+        <p class="active-ref" id="activeRef"></p>
+      </div>
+      <div class="active-actions">
+        <button type="button" class="btn-outline" id="pauseBtn">일시정지</button>
+        <button type="button" class="btn-primary" id="amenBtn">아멘 <span class="amen-sub">마침</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 말씀·안내 -->
+  <section class="panel" id="panel-guide" data-panel="guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+    <div class="sec-head"><h2 class="sec-title">주기도문</h2><span class="sec-note">마태복음 6:9-13</span></div>
+    <div class="prayer-card">
+      <p class="prayer-text" id="lordsText"></p>
+      <button type="button" class="use-line" id="useLords">이 기도로 기도하기 <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="sec-head spaced"><h2 class="sec-title">말씀 모음</h2><span class="sec-note">이 말씀으로 기도하기</span></div>
+    <div id="guideGroups"></div>
+
+    <div class="sec-head spaced"><h2 class="sec-title">사용 안내</h2></div>
+    <ol class="howto">
+      <li><span class="how-n">1</span><span>오른쪽 위 <b>설정</b>에서 기도 방식과 <b>준비 · 기도 · 마무리</b> 시간, 싱잉볼 볼륨을 정한 뒤 <b>기도 시작</b>을 누릅니다.</span></li>
+      <li><span class="how-n">2</span><span><b>준비 시간</b>이 끝나면 종이 울리고 기도가 시작됩니다. <b>기도 시간</b>이 끝나면 다시 종이 울리고, <b>마무리 시간</b>이 지나면 마지막 종과 함께 기도가 맙니다. 0초로 둔 단계는 건너뜁니다.</span></li>
+      <li><span class="how-n">3</span><span>화면이 켜져 있는 동안 종소리가 가장 잘 울립니다. 소리를 켜 두고, 화면을 끄지 않은 채 기도해 주세요. (홈 화면에 추가한 앱은 기도 중 화면이 꺼지지 않도록 잡아 줍니다.)</span></li>
+    </ol>
+    <p class="src-note">성경 본문 · 개역개정판 © 대한성서공회<br>종소리 · SlapAlert 싱잉볼 (CC0)</p>
+  </section>
+
+  <!-- ③ 기록 -->
+  <section class="panel" id="panel-records" data-panel="records" role="tabpanel" aria-labelledby="tab-records" hidden>
+    <div class="summary">
+      <div class="stat"><span class="stat-label">누적 기도 시간</span><strong class="stat-value" id="statTotal">0분</strong></div>
+      <div class="stat"><span class="stat-label">함께한 기도</span><strong class="stat-value" id="statCount">0회</strong></div>
+      <div class="stat"><span class="stat-label">연속 일수</span><strong class="stat-value" id="statStreak">0일</strong></div>
+    </div>
+    <div class="sec-head spaced"><h2 class="sec-title">최근 기도</h2><span class="sec-note" id="recentNote"></span></div>
+    <div id="logList" class="log-list"></div>
+    <div class="empty" id="logEmpty">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.6 2.4 2.4 4.2 2.4 5.6a2.4 2.4 0 0 1-4.8 0C9.6 7.2 10.4 5.4 12 3zM6.5 13.5h11M12 10v10"/></svg>
+      <p>아직 기도 기록이 없습니다.<br>첫 기도를 마치면 여기에 남습니다.</p>
+      <button type="button" class="use-line" id="emptyGoPray">기도하러 가기 <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="sec-head spaced" id="notesHead"><h2 class="sec-title">기도 노트</h2><button type="button" class="note-add" id="addNoteBtn">+ 기도 노트</button></div>
+    <div id="noteList" class="note-list"></div>
+    <div class="empty" id="noteEmpty">
+      <p>기도 중에 떠오른 마음과 기도 제목을<br>여기에 자유롭게 남겨 보세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p class="slogan"><span class="en">Through everything, <b>GOD</b>.</span><span class="en">Through <b>GOD</b>, everything.</span></p>
+  <p class="offline-foot" id="offlineFootnote" hidden></p>
+</footer>
+
+<div class="sheet-backdrop" id="settingsSheet" hidden>
+  <div class="sheet" id="settingsSheetBox" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="settingsTitle">설정</h2>
+      <button type="button" class="sheet-close" id="closeSettings">완료</button>
+    </div>
+    <div class="sheet-body">
+      <section class="sec" aria-labelledby="secMode">
+        <div class="sec-head"><h2 class="sec-title" id="secMode">기도 방식</h2><span class="sec-note">기도의 분위기를 고릅니다</span></div>
+        <div class="chips" id="chips" role="radiogroup" aria-label="기도 방식"></div>
+      </section>
 
       <section class="sec" aria-labelledby="secPrep">
         <div class="sec-head"><h2 class="sec-title" id="secPrep">준비 시간</h2><span class="sec-note">끝나면 종이 울리고 기도가 시작됩니다</span></div>
@@ -485,7 +638,7 @@ body.is-praying .setup-only{display:none !important}
       </section>
 
       <section class="sec" aria-labelledby="secBell">
-        <div class="sec-head"><h2 class="sec-title" id="secBell">종소리</h2><span class="sec-note">준비 끝 · 기도 끝 · 전체 종료에 울립니다</span></div>
+        <div class="sec-head"><h2 class="sec-title" id="secBell">싱잉볼</h2><span class="sec-note">준비 끝 · 기도 끝 · 전체 종료에 울립니다</span></div>
         <div class="bell-one">
           <svg class="bell-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 8.2c.9-1.5 2-2.3 3-2.3s2.1.8 3 2.3"/><path d="M12 2.5v2"/></svg>
           <span class="bell-text"><strong>싱잉볼</strong><em>SlapAlert · CC0</em></span>
@@ -493,72 +646,50 @@ body.is-praying .setup-only{display:none !important}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>미리 듣기</span>
           </button>
         </div>
+        <div class="vol-block">
+          <div class="vol-head">
+            <label class="vol-title" for="volRange">싱잉볼 볼륨</label>
+            <span class="vol-val" id="volVal">80%</span>
+          </div>
+          <input type="range" id="volRange" min="0" max="100" step="1" value="80" aria-label="싱잉볼 볼륨 (0~100%)">
+          <div class="vol-scale"><span>0%</span><span>100%</span></div>
+        </div>
         <div class="sub-head"><span class="sub-title">중간 종 간격 · 기도 시간에만 울립니다</span></div>
         <div class="intervals" id="intervals" role="group" aria-label="중간 종 간격"></div>
       </section>
-    </div>
 
-    <div class="active-only" id="activePanel" hidden>
-      <div class="stage-track" id="stageTrack" aria-label="진행 단계">
-        <span class="stage-node" data-stage="prep"><span class="sdot" aria-hidden="true"></span>준비</span>
-        <span class="stage-sep" aria-hidden="true"></span>
-        <span class="stage-node" data-stage="pray"><span class="sdot" aria-hidden="true"></span>기도</span>
-        <span class="stage-sep" aria-hidden="true"></span>
-        <span class="stage-node" data-stage="close"><span class="sdot" aria-hidden="true"></span>마무리</span>
+      <section class="sec" aria-labelledby="secOffline">
+        <div class="sec-head"><h2 class="sec-title" id="secOffline">오프라인 저장</h2><span class="sec-note">인터넷 없이 · 비행모드</span></div>
+        <div class="offline-box" id="offlineBox" data-state="pending">
+          <p class="offline-status"><span class="offline-dot" aria-hidden="true"></span><span id="offlineStatus">오프라인 저장 상태를 확인하는 중입니다</span></p>
+          <p class="offline-detail" id="offlineDetail"></p>
+          <button type="button" class="offline-update" id="offlineUpdate">오프라인 데이터 업데이트</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="noteModal" hidden>
+  <div class="modal" id="noteModalBox" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle" tabindex="-1">
+    <h2 class="modal-title" id="noteModalTitle">기도 노트</h2>
+    <p class="modal-meta" id="noteModalMeta"></p>
+    <label class="note-label" for="noteEditInput"><span id="noteEditLabel">기도 노트</span> <span>여러 줄로 자유롭게</span></label>
+    <textarea id="noteEditInput" rows="6" maxlength="2000" placeholder="감사한 것, 마음에 남은 기도 제목을 자유롭게 적어 주세요"></textarea>
+    <div class="note-del-row" id="noteDelRow" hidden>
+      <span id="noteDelText">이 기도 노트를 지울까요?</span>
+      <button type="button" class="mini-btn" id="noteDelCancel">취소</button>
+      <button type="button" class="mini-btn danger" id="noteDelConfirm">지우기</button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="noteSave">기도 노트 저장</button>
+      <div class="note-modal-foot">
+        <button type="button" class="btn-ghost" id="noteDelete">노트 지우기</button>
+        <button type="button" class="btn-ghost" id="noteClose">닫기</button>
       </div>
-      <p class="next-bell" id="nextBell"></p>
-      <div class="active-text" id="activeText">
-        <p class="active-label" id="activeLabel">지금 읽는 말씀</p>
-        <blockquote class="active-quote" id="activeQuote"></blockquote>
-        <p class="active-ref" id="activeRef"></p>
-      </div>
-      <div class="active-actions">
-        <button type="button" class="btn-outline" id="pauseBtn">일시정지</button>
-        <button type="button" class="btn-primary" id="amenBtn">아멘 <span class="amen-sub">마침</span></button>
-      </div>
     </div>
-  </section>
-
-  <!-- ② 말씀·안내 -->
-  <section class="panel" id="panel-guide" data-panel="guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
-    <div class="sec-head"><h2 class="sec-title">주기도문</h2><span class="sec-note">마태복음 6:9-13</span></div>
-    <div class="prayer-card">
-      <p class="prayer-text" id="lordsText"></p>
-      <button type="button" class="use-line" id="useLords">이 기도로 기도하기 <span aria-hidden="true">→</span></button>
-    </div>
-
-    <div class="sec-head spaced"><h2 class="sec-title">말씀 모음</h2><span class="sec-note">이 말씀으로 기도하기</span></div>
-    <div id="guideGroups"></div>
-
-    <div class="sec-head spaced"><h2 class="sec-title">사용 안내</h2></div>
-    <ol class="howto">
-      <li><span class="how-n">1</span><span>기도 방식과 <b>준비 · 기도 · 마무리</b> 시간을 정한 뒤 <b>기도 시작</b>을 누릅니다.</span></li>
-      <li><span class="how-n">2</span><span><b>준비 시간</b>이 끝나면 종이 울리고 기도가 시작됩니다. <b>기도 시간</b>이 끝나면 다시 종이 울리고, <b>마무리 시간</b>이 지나면 마지막 종과 함께 기도가 맙니다. 0초로 둔 단계는 건너뜁니다.</span></li>
-      <li><span class="how-n">3</span><span>화면이 켜져 있는 동안 종소리가 가장 잘 울립니다. 소리를 켜 두고, 화면을 끄지 않은 채 기도해 주세요. (홈 화면에 추가한 앱은 기도 중 화면이 꺼지지 않도록 잡아 줍니다.)</span></li>
-    </ol>
-    <p class="src-note">성경 본문 · 개역개정판 © 대한성서공회<br>종소리 · SlapAlert 싱잉볼 (CC0)</p>
-  </section>
-
-  <!-- ③ 기록 -->
-  <section class="panel" id="panel-records" data-panel="records" role="tabpanel" aria-labelledby="tab-records" hidden>
-    <div class="summary">
-      <div class="stat"><span class="stat-label">누적 기도 시간</span><strong class="stat-value" id="statTotal">0분</strong></div>
-      <div class="stat"><span class="stat-label">함께한 기도</span><strong class="stat-value" id="statCount">0회</strong></div>
-      <div class="stat"><span class="stat-label">연속 일수</span><strong class="stat-value" id="statStreak">0일</strong></div>
-    </div>
-    <div class="sec-head spaced"><h2 class="sec-title">최근 기도</h2><span class="sec-note" id="recentNote"></span></div>
-    <div id="logList" class="log-list"></div>
-    <div class="empty" id="logEmpty">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.6 2.4 2.4 4.2 2.4 5.6a2.4 2.4 0 0 1-4.8 0C9.6 7.2 10.4 5.4 12 3zM6.5 13.5h11M12 10v10"/></svg>
-      <p>아직 기도 기록이 없습니다.<br>첫 기도를 마치면 여기에 남습니다.</p>
-      <button type="button" class="use-line" id="emptyGoPray">기도하러 가기 <span aria-hidden="true">→</span></button>
-    </div>
-  </section>
-</main>
-
-<footer class="site-foot">
-  <p class="slogan"><span class="en">Through everything, <b>GOD</b>.</span><span class="en">Through <b>GOD</b>, everything.</span></p>
-</footer>
+  </div>
+</div>
 
 <div class="modal-backdrop" id="amenModal" hidden>
   <div class="modal" id="amenModalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
@@ -570,8 +701,8 @@ body.is-praying .setup-only{display:none !important}
       <p class="modal-verse" id="modalVerse"></p>
       <p class="modal-ref" id="modalRef"></p>
     </div>
-    <label class="note-label" for="noteInput">한 줄 기도 노트 <span>선택</span></label>
-    <textarea id="noteInput" rows="3" maxlength="200" placeholder="감사한 것, 마음에 남은 한 문장"></textarea>
+    <label class="note-label" for="noteInput">기도 노트 <span>선택 · 여러 줄로 자유롭게</span></label>
+    <textarea id="noteInput" rows="4" maxlength="2000" placeholder="감사한 것, 마음에 남은 기도 제목을 자유롭게 적어 주세요"></textarea>
     <div class="modal-actions">
       <button type="button" class="btn-primary" id="saveAmen">기록 저장하고 아멘</button>
       <button type="button" class="btn-ghost" id="discardAmen">저장 없이 닫기</button>
@@ -655,15 +786,21 @@ body.is-praying .setup-only{display:none !important}
   var PREP_STEP = 1, PREP_MAX = 300;
   var CLOSE_STEP = 1, CLOSE_MAX = 600;
   var DEFAULT_PREP_SEC = 10, DEFAULT_CLOSE_SEC = 60;
-  var PREFS = {minutes:'pref:minutes', prepSec:'pref:prepSec', closeSec:'pref:closeSec', interval:'pref:interval', mode:'pref:mode'};
+  var DEFAULT_VOLUME = 80;            /* 싱잉볼 볼륨 기본값 80% (0~100) */
+  var AUDIO_SRC = 'audio/user_singing_bowl.mp3';
+  var NOTE_MAX = 2000;               /* 기도 노트 글자 수 상한 */
+  var CACHE_NAME = 'prayer-v20261229';
+  var PREFS = {minutes:'pref:minutes', prepSec:'pref:prepSec', closeSec:'pref:closeSec', interval:'pref:interval', mode:'pref:mode', volume:'pref:volume'};
 
   var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>';
   var ICON_TRASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2h9.2L17.5 7M10 10.5v5.5M14 10.5v5.5"/></svg>';
+  var ICON_PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l.8-3.9L15.7 5.2a1.7 1.7 0 0 1 2.4 0l.7.7a1.7 1.7 0 0 1 0 2.4L8.4 18.7l-3.9.8zM14 7l3 3"/></svg>';
 
   /* ─────────────── 상태 ─────────────── */
   var state = {
     mode:'silence', minutes:10, prepSec:DEFAULT_PREP_SEC, closeSec:DEFAULT_CLOSE_SEC, interval:'none',
+    volume:DEFAULT_VOLUME,
     verseIdx:0,
     tab:'pray',
     status:'idle',           /* idle | running | paused | finished */
@@ -674,6 +811,8 @@ body.is-praying .setup-only{display:none !important}
     midMarks:[], midFired:[],
     timer:null, wakeLock:null,
     confirmKey:null, previewTimer:null,
+    noteEdit:null,           /* {kind:'log'|'note', key:string|null} */
+    confirmNoteDel:false,
     lastPrayedSec:0, completedNatural:false
   };
 
@@ -745,6 +884,12 @@ body.is-praying .setup-only{display:none !important}
   function writeLS(key, val){
     return storage.set(key, val);
   }
+  function removeLS(key){
+    storage.remove(key);
+  }
+  function storageKeys(){
+    return storage.keys();
+  }
   function savePref(name, value){ writeLS(PREFS[name], String(value)); }
 
   function dailyIndex(){
@@ -803,41 +948,154 @@ body.is-praying .setup-only{display:none !important}
     setTimeout(function(){ liveEl.textContent = msg; }, 30);
   }
 
-  /* ─────────────── 오디오 ─────────────── */
+  /* ─────────────── 오디오 (Web Audio API 볼륨 · <audio> 폴백) ───────────────
+     아이폰 Safari는 HTMLAudioElement.volume이 읽기 전용(항상 1.0)이라 슬라이더 볼륨이 먹히지 않는다.
+     그래서 AudioContext + decodeAudioData + GainNode로 실제 볼륨을 조절하고,
+     AudioContext를 못 쓸 때만 <audio>로 폴백한다. */
+  var aud = {
+    Ctor: (window.AudioContext || window.webkitAudioContext) || null,
+    ctx: null, gain: null, buf: null, loading: null, loadError: '', src: null, token: 0, endCb: null,
+    ensureCtx: function(){
+      if(!this.Ctor) return null;
+      if(this.ctx) return this.ctx;
+      try{
+        this.ctx = new this.Ctor();
+        this.gain = this.ctx.createGain();
+        this.gain.gain.value = clamp(state.volume / 100, 0, 1);
+        this.gain.connect(this.ctx.destination);
+      }catch(e){ this.Ctor = null; this.ctx = null; this.gain = null; return null; }
+      return this.ctx;
+    },
+    unlock: function(){
+      var ctx = this.ensureCtx();
+      if(ctx){
+        try{ if(ctx.state === 'suspended') ctx.resume(); }catch(e){}
+        if(!this.buf && !this.loading) this.loadBuffer().catch(function(){});
+        return;
+      }
+      /* 폴백: <audio> 잠금 해제 (제스처 안에서 한 번) */
+      if(audioUnlocked || !bellEl) return;
+      audioUnlocked = true;
+      try{
+        bellEl.muted = true;
+        try{ bellEl.load(); }catch(e){}
+        var p = bellEl.play();
+        if(p && p.then){
+          p.then(function(){
+            if(Date.now() > bellBusyUntil){ try{ bellEl.pause(); bellEl.currentTime = 0; }catch(e){} }
+            bellEl.muted = false;
+          }).catch(function(){ bellEl.muted = false; audioUnlocked = false; });
+        }else{
+          if(Date.now() > bellBusyUntil){ try{ bellEl.pause(); bellEl.currentTime = 0; }catch(e){} }
+          bellEl.muted = false;
+        }
+      }catch(e){ try{ bellEl.muted = false; }catch(_){} audioUnlocked = false; }
+    },
+    loadBuffer: function(){
+      var self = this;
+      if(this.buf) return Promise.resolve(this.buf);
+      if(this.loading) return this.loading;
+      var ctx = this.ensureCtx();
+      if(!ctx) return Promise.reject(new Error('no AudioContext'));
+      this.loading = fetch(AUDIO_SRC).then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function(ab){
+        return new Promise(function(resolve, reject){
+          var done = false;
+          function ok(b){ if(done) return; done = true; self.buf = b; resolve(b); }
+          function bad(err){ if(done) return; done = true; reject(err || new Error('decode failed')); }
+          try{
+            var p = ctx.decodeAudioData(ab, ok, bad);
+            if(p && p.then) p.then(ok, bad);
+          }catch(e){ bad(e); }
+        });
+      }).then(function(b){ self.loading = null; self.loadError = ''; return b; })
+        .catch(function(err){ self.loading = null; self.loadError = String(err && err.message || err); throw err; });
+      return this.loading;
+    },
+    setVolume: function(v01){
+      var v = clamp(Number(v01) || 0, 0, 1);
+      if(this.gain){
+        try{ this.gain.gain.value = v; }catch(e){}
+      }
+    },
+    stop: function(){
+      this.token++;
+      this.endCb = null;
+      if(this.src){
+        try{ this.src.onended = null; }catch(e){}
+        try{ this.src.stop(); }catch(e){}
+        try{ this.src.disconnect(); }catch(e){}
+        this.src = null;
+      }
+      if(bellEl){
+        try{ bellEl.onended = null; bellEl.pause(); bellEl.currentTime = 0; }catch(e){}
+      }
+    },
+    play: function(vol01, onEnd){
+      var self = this;
+      var v = clamp((typeof vol01 === 'number') ? vol01 : state.volume / 100, 0, 1);
+      this.stop();
+      var ctx = this.Ctor ? this.ensureCtx() : null;
+      if(ctx){
+        try{ if(ctx.state === 'suspended') ctx.resume(); }catch(e){}
+        try{ this.gain.gain.value = v; }catch(e){}
+        var token = this.token;
+        this.endCb = onEnd || null;
+        var startNode = function(buf){
+          if(token !== self.token) return;
+          try{
+            var node = ctx.createBufferSource();
+            node.buffer = buf;
+            node.connect(self.gain);
+            try{ self.gain.gain.value = v; }catch(e){}
+            node.onended = function(){
+              if(token !== self.token) return;
+              self.src = null;
+              var cb = self.endCb; self.endCb = null;
+              if(cb){ try{ cb(); }catch(e){} }
+            };
+            self.src = node;
+            node.start(0);
+          }catch(e){
+            self.endCb = null;
+            if(onEnd){ try{ onEnd(); }catch(_){} }
+          }
+        };
+        if(this.buf){ startNode(this.buf); return; }
+        this.loadBuffer().then(startNode).catch(function(){
+          if(token !== self.token) return;
+          self.endCb = null;
+          self.playElement(v, onEnd);
+        });
+        return;
+      }
+      this.playElement(v, onEnd);
+    },
+    playElement: function(v, onEnd){
+      if(!bellEl){ if(onEnd){ try{ onEnd(); }catch(e){} } return; }
+      try{
+        bellEl.muted = false;
+        try{ bellEl.volume = clamp(v, 0, 1); }catch(e){}   /* iOS에서는 1.0 고정(무시됨) */
+        try{ bellEl.currentTime = 0; }catch(e){}
+        bellEl.onended = function(){ bellEl.onended = null; if(onEnd){ try{ onEnd(); }catch(e){} } };
+        var p = bellEl.play();
+        if(p && p.catch) p.catch(function(){ if(onEnd){ try{ onEnd(); }catch(e){} } });
+      }catch(e){ if(onEnd){ try{ onEnd(); }catch(_){} } }
+    }
+  };
+
   function setupAudio(){
     bellEl = document.getElementById('aud-bell');
   }
   /* 「기도 시작」·미리 듣기 같은 제스처 안에서 한 번 불러, 이후 전환 때 종이 울리게 한다. */
   function unlockAudio(){
-    if(audioUnlocked || !bellEl) return;
-    audioUnlocked = true;
-    try{
-      bellEl.muted = true;
-      try{ bellEl.load(); }catch(e){}
-      var p = bellEl.play();
-      if(p && p.then){
-        p.then(function(){
-          if(Date.now() > bellBusyUntil){
-            try{ bellEl.pause(); bellEl.currentTime = 0; }catch(e){}
-          }
-          bellEl.muted = false;
-        }).catch(function(){ bellEl.muted = false; audioUnlocked = false; });
-      }else{
-        if(Date.now() > bellBusyUntil){ try{ bellEl.pause(); bellEl.currentTime = 0; }catch(e){} }
-        bellEl.muted = false;
-      }
-    }catch(e){ try{ bellEl.muted = false; }catch(_){} audioUnlocked = false; }
+    aud.unlock();
   }
-  function playBell(vol){
-    if(!bellEl) return;
+  function playBell(){
     bellBusyUntil = Date.now() + 2200;
-    try{
-      bellEl.muted = false;
-      bellEl.currentTime = 0;
-      bellEl.volume = (typeof vol === 'number') ? vol : 0.9;
-      var p = bellEl.play();
-      if(p && p.catch) p.catch(function(){});
-    }catch(e){}
+    aud.play(state.volume / 100, null);
   }
 
   /* ─────────────── 원형 링 / 눈금 ─────────────── */
@@ -1119,19 +1377,60 @@ body.is-praying .setup-only{display:none !important}
     el.textContent = flowText(state.prepSec, state.minutes * 60, state.closeSec) + ' · 종 ' + (2 + (state.closeSec > 0 ? 1 : 0)) + '회';
   }
 
-  /* ─────────────── 종소리 (싱잉볼 하나) ─────────────── */
+  /* ─────────────── 종소리 (싱잉볼 하나) · 볼륨 ─────────────── */
   function previewBell(){
-    playBell(0.9);
+    aud.unlock();
     var btn = $('#bellPreview');
-    if(!btn) return;
-    var sp = btn.querySelector('span');
-    btn.classList.add('is-playing');
-    if(sp) sp.textContent = '울림';
-    if(state.previewTimer) clearTimeout(state.previewTimer);
-    state.previewTimer = setTimeout(function(){
-      btn.classList.remove('is-playing');
-      if(sp) sp.textContent = '미리 듣기';
-    }, 1500);
+    var sp = btn ? btn.querySelector('span') : null;
+    if(btn){ btn.classList.add('is-playing'); if(sp) sp.textContent = '울림'; }
+    if(state.previewTimer){ clearTimeout(state.previewTimer); state.previewTimer = null; }
+    var finished = false;
+    var done = function(){
+      if(finished) return; finished = true;
+      if(state.previewTimer){ clearTimeout(state.previewTimer); state.previewTimer = null; }
+      if(btn){ btn.classList.remove('is-playing'); if(sp) sp.textContent = '미리 듣기'; }
+    };
+    aud.play(state.volume / 100, done);       /* 연속 탭: 이전 재생을 정지하고 처음부터 다시 */
+    state.previewTimer = setTimeout(done, 6000);  /* onended가 오지 않는 환경의 안전장치 */
+  }
+  function setVolume(v, save){
+    state.volume = clamp(Math.round(Number(v) || 0), 0, 100);
+    syncVolumeUI();
+    if(save) savePref('volume', state.volume);
+  }
+  function syncVolumeUI(){
+    var range = $('#volRange');
+    if(range){
+      if(Number(range.value) !== state.volume) range.value = state.volume;
+      range.style.setProperty('--fill', state.volume + '%');
+    }
+    var val = $('#volVal');
+    if(val) val.textContent = state.volume + '%';
+    aud.setVolume(state.volume / 100);
+  }
+
+  /* ─────────────── 설정 시트 ─────────────── */
+  function openSettings(){
+    if(state.status !== 'idle') return;
+    var sheet = $('#settingsSheet');
+    if(!sheet) return;
+    sheet.hidden = false;
+    document.body.classList.add('modal-open');
+    updateOfflineUI();
+    setTimeout(function(){
+      var box = $('#settingsSheetBox');
+      try{ box.focus({preventScroll:true}); }catch(e){ try{ box.focus(); }catch(_){} }
+    }, 40);
+  }
+  function closeSettings(){
+    var sheet = $('#settingsSheet');
+    if(!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    syncModalOpenClass();
+  }
+  function syncModalOpenClass(){
+    var anyOpen = !$('#settingsSheet').hidden || !$('#amenModal').hidden || !$('#noteModal').hidden;
+    document.body.classList.toggle('modal-open', anyOpen);
   }
   function buildIntervals(){
     var wrap = $('#intervals');
@@ -1235,6 +1534,7 @@ body.is-praying .setup-only{display:none !important}
 
   function startTimer(){
     if(state.status !== 'idle') return;
+    closeSettings();
     unlockAudio();                        /* 「기도 시작」 제스처 안에서 오디오 잠금 해제 */
     var now = Date.now();
     state.prayTotalSec = state.minutes * 60;
@@ -1257,7 +1557,7 @@ body.is-praying .setup-only{display:none !important}
     if(state.prepSec > 0){
       enterStage('prep', now);              /* 준비 시간 → 끝나면 종 ① */
     }else{
-      playBell(0.9);                        /* 준비 없음: 시작 직후 종 1회 */
+      playBell();                        /* 준비 없음: 시작 직후 종 1회 */
       enterPrayStage(now);
     }
     startTick();
@@ -1285,7 +1585,7 @@ body.is-praying .setup-only{display:none !important}
       for(var i = 0; i < state.midMarks.length; i++){
         if(!state.midFired[i] && elapsed >= state.midMarks[i]){
           state.midFired[i] = true;
-          if(elapsed - state.midMarks[i] <= 4) playBell(0.82);   /* 중간 종: 기도 단계에서만 */
+          if(elapsed - state.midMarks[i] <= 4) playBell();   /* 중간 종: 기도 단계에서만 */
         }
       }
     }
@@ -1298,17 +1598,17 @@ body.is-praying .setup-only{display:none !important}
 
   function advanceStage(now){
     if(state.stage === 'prep'){
-      playBell(0.9);                        /* 종 ① 준비 끝 → 기도 시작 */
+      playBell();                        /* 종 ① 준비 끝 → 기도 시작 */
       enterPrayStage(now);
     }else if(state.stage === 'pray'){
-      playBell(0.9);                        /* 종 ② 기도 끝 */
+      playBell();                        /* 종 ② 기도 끝 */
       if(state.closeSec > 0){
         enterStage('close', now);
       }else{
         finishSession(true, true);          /* 마무리 없음: 이 종이 전체 종료 종 */
       }
     }else if(state.stage === 'close'){
-      playBell(0.9);                        /* 종 ③ 전체 종료 */
+      playBell();                        /* 종 ③ 전체 종료 */
       finishSession(true, true);
     }
   }
@@ -1367,7 +1667,7 @@ body.is-praying .setup-only{display:none !important}
     state.stageRemaining = 0;
     document.body.classList.remove('is-running', 'is-paused');
     document.body.classList.add('is-finished');
-    if(!bellAlreadyRung) playBell(0.9);     /* 아멘(마침) 버튼: 마지막 종 한 번 */
+    if(!bellAlreadyRung) playBell();     /* 아멘(마침) 버튼: 마지막 종 한 번 */
     updateStageUI();
     updateDial();
     openAmenModal(state.lastPrayedSec);
@@ -1415,7 +1715,7 @@ body.is-praying .setup-only{display:none !important}
   }
   function closeModal(){
     $('#amenModal').hidden = true;
-    document.body.classList.remove('modal-open');
+    syncModalOpenClass();
   }
   function resetToIdle(){
     state.status = 'idle';
@@ -1441,7 +1741,7 @@ body.is-praying .setup-only{display:none !important}
   function saveAmen(){
     var now = Date.now();
     var elapsed = Math.max(0, Math.round(state.lastPrayedSec || 0));
-    var note = ($('#noteInput').value || '').trim().slice(0, 200);
+    var note = ($('#noteInput').value || '').trim().slice(0, NOTE_MAX);
     var idx = ((state.verseIdx % VERSES.length) + VERSES.length) % VERSES.length;
     var rec = {
       at: now,
@@ -1473,19 +1773,33 @@ body.is-praying .setup-only{display:none !important}
   /* ─────────────── 기록 ─────────────── */
   function readLogs(){
     var out = [];
-    try{
-      var keys = storage.keys();
-      for(var i = 0; i < keys.length; i++){
-        var k = keys[i];
-        if(!k || k.indexOf('log:') !== 0) continue;
-        var raw = storage.get(k);
-        if(!raw) continue;
-        try{
-          var o = JSON.parse(raw);
-          if(o && typeof o === 'object'){ o.key = k; out.push(o); }
-        }catch(e){}
-      }
-    }catch(e){}
+    var keys = storageKeys();
+    for(var i = 0; i < keys.length; i++){
+      var k = keys[i];
+      if(!k || k.indexOf('log:') !== 0) continue;
+      var raw = readLS(k);
+      if(!raw) continue;
+      try{
+        var o = JSON.parse(raw);
+        if(o && typeof o === 'object'){ o.key = k; out.push(o); }
+      }catch(e){}
+    }
+    out.sort(function(a, b){ return (Number(b.at) || 0) - (Number(a.at) || 0); });
+    return out;
+  }
+  function readNotes(){
+    var out = [];
+    var keys = storageKeys();
+    for(var i = 0; i < keys.length; i++){
+      var k = keys[i];
+      if(!k || k.indexOf('note:') !== 0) continue;
+      var raw = readLS(k);
+      if(!raw) continue;
+      try{
+        var o = JSON.parse(raw);
+        if(o && typeof o === 'object' && typeof o.text === 'string'){ o.key = k; out.push(o); }
+      }catch(e){}
+    }
     out.sort(function(a, b){ return (Number(b.at) || 0) - (Number(a.at) || 0); });
     return out;
   }
@@ -1512,6 +1826,7 @@ body.is-praying .setup-only{display:none !important}
     $('#statTotal').textContent = logs.length ? fmtTotal(totalSec) : '0분';
     $('#statCount').textContent = (logs.length || 0) + '회';
     $('#statStreak').textContent = calcStreak(logs) + '일';
+    renderNotes();
 
     var list = $('#logList');
     var empty = $('#logEmpty');
@@ -1581,13 +1896,14 @@ body.is-praying .setup-only{display:none !important}
       cancel.type = 'button';
       cancel.className = 'mini-btn';
       cancel.textContent = '취소';
-      cancel.addEventListener('click', function(){ state.confirmKey = null; renderRecords(); });
+      cancel.addEventListener('click', function(e){ if(e) e.stopPropagation(); state.confirmKey = null; renderRecords(); });
       var del = document.createElement('button');
       del.type = 'button';
       del.className = 'mini-btn danger';
       del.textContent = '지우기';
-      del.addEventListener('click', function(){
-        storage.remove(l.key);
+      del.addEventListener('click', function(e){
+        if(e) e.stopPropagation();
+        removeLS(l.key);
         state.confirmKey = null;
         renderRecords();
         showToast('기록을 지웠습니다');
@@ -1596,15 +1912,224 @@ body.is-praying .setup-only{display:none !important}
       foot.appendChild(cancel);
       foot.appendChild(del);
     }else{
+      var noteBtn = document.createElement('button');
+      noteBtn.type = 'button';
+      noteBtn.className = 'log-note-btn';
+      noteBtn.innerHTML = ICON_PEN + '<span>' + (l.note ? '기도 노트 수정' : '기도 노트 쓰기') + '</span>';
+      noteBtn.setAttribute('aria-label', fmtDateTime(l.at) + (l.note ? ' 기도 노트 수정' : ' 기도 노트 쓰기'));
+      noteBtn.addEventListener('click', function(e){ if(e) e.stopPropagation(); openLogNote(l.key); });
       var delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'log-del';
       delBtn.setAttribute('aria-label', fmtDateTime(l.at) + ' 기도 기록 삭제');
       delBtn.innerHTML = ICON_TRASH + '<span>삭제</span>';
-      delBtn.addEventListener('click', function(){ state.confirmKey = l.key; renderRecords(); });
+      delBtn.addEventListener('click', function(e){ if(e) e.stopPropagation(); state.confirmKey = l.key; renderRecords(); });
+      foot.appendChild(noteBtn);
       foot.appendChild(delBtn);
     }
     art.appendChild(foot);
+    /* 기록 항목을 누르면 그 날/그 기도의 기도 노트를 쓰거나 고친다. 버튼을 누를 때는 제외. */
+    art.addEventListener('click', function(e){
+      var t = e.target;
+      if(t && t.closest && t.closest('button')) return;
+      openLogNote(l.key);
+    });
+    return art;
+  }
+
+  /* ─────────────── 기도 노트 ─────────────── */
+  function findLog(key){
+    var raw = readLS(key);
+    if(!raw) return null;
+    try{
+      var o = JSON.parse(raw);
+      if(o && typeof o === 'object'){ o.key = key; return o; }
+    }catch(e){}
+    return null;
+  }
+  function openLogNote(key){
+    var log = findLog(key);
+    if(!log) return;
+    state.noteEdit = {kind:'log', key:key};
+    state.confirmNoteDel = false;
+    $('#noteModalTitle').textContent = '기도 노트';
+    $('#noteModalMeta').textContent = fmtDateTime(log.at) + ' · ' + fmtShort(log.sec) + ' · ' + (MODE_NAME[log.mode] || '기도');
+    $('#noteEditLabel').textContent = '이 기도에 남기는 기도 노트';
+    $('#noteEditInput').value = log.note || '';
+    $('#noteSave').textContent = '기도 노트 저장';
+    $('#noteDelete').textContent = '노트 지우기';
+    $('#noteDelete').hidden = !log.note;
+    $('#noteDelText').textContent = '이 기도에 남긴 노트를 지울까요?';
+    showNoteModal();
+  }
+  function openNewNote(){
+    state.noteEdit = {kind:'note', key:null};
+    state.confirmNoteDel = false;
+    $('#noteModalTitle').textContent = '기도 노트';
+    $('#noteModalMeta').textContent = fmtDateTime(Date.now());
+    $('#noteEditLabel').textContent = '오늘의 기도 노트';
+    $('#noteEditInput').value = '';
+    $('#noteSave').textContent = '기도 노트 저장';
+    $('#noteDelete').textContent = '노트 삭제';
+    $('#noteDelete').hidden = true;
+    $('#noteDelText').textContent = '이 기도 노트를 지울까요?';
+    showNoteModal();
+  }
+  function openEditNote(key, askDel){
+    var raw = readLS(key);
+    if(!raw) return;
+    var o = null;
+    try{ o = JSON.parse(raw); }catch(e){ o = null; }
+    if(!o) return;
+    state.noteEdit = {kind:'note', key:key};
+    state.confirmNoteDel = false;
+    $('#noteModalTitle').textContent = '기도 노트';
+    $('#noteModalMeta').textContent = fmtDateTime(o.at);
+    $('#noteEditLabel').textContent = '기도 노트';
+    $('#noteEditInput').value = o.text || '';
+    $('#noteSave').textContent = '기도 노트 저장';
+    $('#noteDelete').textContent = '노트 삭제';
+    $('#noteDelete').hidden = false;
+    $('#noteDelText').textContent = '이 기도 노트를 지울까요?';
+    showNoteModal();
+    if(askDel) askDeleteNote();
+  }
+  function showNoteModal(){
+    $('#noteDelRow').hidden = true;
+    $('#noteModal').hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function(){
+      var box = $('#noteModalBox');
+      try{ box.focus({preventScroll:true}); }catch(e){ try{ box.focus(); }catch(_){} }
+    }, 50);
+  }
+  function closeNoteModal(){
+    var m = $('#noteModal');
+    if(!m || m.hidden) return;
+    m.hidden = true;
+    state.noteEdit = null;
+    state.confirmNoteDel = false;
+    syncModalOpenClass();
+  }
+  function saveNoteEdit(){
+    var ed = state.noteEdit;
+    if(!ed) return;
+    var text = ($('#noteEditInput').value || '').trim().slice(0, NOTE_MAX);
+    var now = Date.now();
+    if(ed.kind === 'log'){
+      var log = findLog(ed.key);
+      if(!log){ closeNoteModal(); renderRecords(); return; }
+      if(text){ log.note = text; log.noteAt = now; }
+      else{ delete log.note; delete log.noteAt; }
+      delete log.key;
+      var ok = writeLS(ed.key, JSON.stringify(log));
+      closeNoteModal(); renderRecords();
+      showToast(ok ? (text ? '기도 노트를 저장했습니다' : '기도 노트를 비웠습니다') : '저장하지 못했습니다');
+      return;
+    }
+    if(ed.kind === 'note'){
+      if(!text){ showToast('기도 노트 내용을 적어 주세요'); return; }
+      if(ed.key){
+        var prev = readLS(ed.key);
+        var o = {};
+        try{ o = prev ? JSON.parse(prev) : {}; }catch(e){ o = {}; }
+        o.text = text; o.updated = now; if(!o.at) o.at = now;
+        var ok2 = writeLS(ed.key, JSON.stringify(o));
+        closeNoteModal(); renderRecords();
+        showToast(ok2 ? '기도 노트를 저장했습니다' : '저장하지 못했습니다');
+        return;
+      }
+      var rand = Math.random().toString(36).slice(2, 7);
+      var key = 'note:' + now + '-' + rand;
+      var ok3 = writeLS(key, JSON.stringify({at: now, text: text, updated: now}));
+      closeNoteModal(); renderRecords();
+      showToast(ok3 ? '기도 노트를 남겼습니다' : '저장하지 못했습니다');
+    }
+  }
+  function askDeleteNote(){
+    if(!state.noteEdit) return;
+    state.confirmNoteDel = true;
+    $('#noteDelRow').hidden = false;
+    var t = $('#noteDelText');
+    if(t) t.textContent = state.noteEdit.kind === 'log' ? '이 기도에 남긴 노트를 지울까요?' : '이 기도 노트를 지울까요?';
+  }
+  function cancelDeleteNote(){
+    state.confirmNoteDel = false;
+    $('#noteDelRow').hidden = true;
+  }
+  function confirmDeleteNote(){
+    var ed = state.noteEdit;
+    if(!ed) return;
+    if(ed.kind === 'log'){
+      var log = findLog(ed.key);
+      if(log){
+        delete log.note; delete log.noteAt; delete log.key;
+        writeLS(ed.key, JSON.stringify(log));
+      }
+      closeNoteModal(); renderRecords();
+      showToast('기도 노트를 지웠습니다');
+      return;
+    }
+    if(ed.kind === 'note' && ed.key){
+      removeLS(ed.key);
+      closeNoteModal(); renderRecords();
+      showToast('기도 노트를 지웠습니다');
+    }
+  }
+  function renderNotes(){
+    var list = $('#noteList');
+    var empty = $('#noteEmpty');
+    if(!list || !empty) return;
+    var notes = readNotes();
+    list.textContent = '';
+    if(!notes.length){
+      empty.hidden = false;
+      list.hidden = true;
+      return;
+    }
+    empty.hidden = true;
+    list.hidden = false;
+    notes.forEach(function(n){ list.appendChild(buildNoteItem(n)); });
+  }
+  function buildNoteItem(n){
+    var art = document.createElement('article');
+    art.className = 'note-item';
+    art.dataset.key = n.key;
+    art.setAttribute('role', 'button');
+    art.tabIndex = 0;
+    art.setAttribute('aria-label', fmtDateTime(n.at) + ' 기도 노트 수정');
+
+    var head = document.createElement('div');
+    head.className = 'note-head';
+    var date = document.createElement('span');
+    date.className = 'note-date';
+    date.textContent = fmtDateTime(n.at);
+    var hint = document.createElement('span');
+    hint.className = 'note-edit-hint';
+    hint.textContent = '눌러서 수정';
+    head.appendChild(date);
+    head.appendChild(hint);
+
+    var txt = document.createElement('p');
+    txt.className = 'note-text';
+    txt.textContent = n.text;
+
+    var foot = document.createElement('div');
+    foot.className = 'log-foot';
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'log-del';
+    del.innerHTML = ICON_TRASH + '<span>삭제</span>';
+    del.setAttribute('aria-label', fmtDateTime(n.at) + ' 기도 노트 삭제');
+    del.addEventListener('click', function(e){ if(e) e.stopPropagation(); openEditNote(n.key, true); });
+    foot.appendChild(del);
+
+    art.appendChild(head);
+    art.appendChild(txt);
+    art.appendChild(foot);
+    var open = function(){ openEditNote(n.key); };
+    art.addEventListener('click', function(e){ if(e.target && e.target.closest && e.target.closest('button')) return; open(); });
+    art.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } });
     return art;
   }
 
@@ -1636,6 +2161,8 @@ body.is-praying .setup-only{display:none !important}
     if(INTERVALS.some(function(x){ return x.id === iv; })) state.interval = iv;
     var md = readLS(PREFS.mode);
     if(MODE_NAME[md]) state.mode = md;
+    var vol = parseInt(readLS(PREFS.volume), 10);
+    state.volume = Number.isFinite(vol) ? clamp(vol, 0, 100) : DEFAULT_VOLUME;
     state.verseIdx = dailyIndex();
     if(state.mode === 'thanks') state.verseIdx = IDX_THANKS;
   }
@@ -1688,6 +2215,25 @@ body.is-praying .setup-only{display:none !important}
 
     $('#bellPreview').addEventListener('click', previewBell);
 
+    var volRange = $('#volRange');
+    volRange.addEventListener('input', function(){ setVolume(Number(volRange.value), false); });
+    volRange.addEventListener('change', function(){ savePref('volume', state.volume); });
+
+    $('#openSettings').addEventListener('click', openSettings);
+    $('#closeSettings').addEventListener('click', closeSettings);
+    var sSheet = $('#settingsSheet');
+    sSheet.addEventListener('click', function(e){ if(e.target === sSheet) closeSettings(); });
+    $('#offlineUpdate').addEventListener('click', updateOfflineData);
+
+    $('#addNoteBtn').addEventListener('click', openNewNote);
+    $('#noteSave').addEventListener('click', saveNoteEdit);
+    $('#noteClose').addEventListener('click', closeNoteModal);
+    $('#noteDelete').addEventListener('click', askDeleteNote);
+    $('#noteDelCancel').addEventListener('click', cancelDeleteNote);
+    $('#noteDelConfirm').addEventListener('click', confirmDeleteNote);
+    var noteModal = $('#noteModal');
+    noteModal.addEventListener('click', function(e){ if(e.target === noteModal) closeNoteModal(); });
+
     $('#useLords').addEventListener('click', function(){
       if(state.mode !== 'lords'){ setMode('lords'); savePref('mode', 'lords'); }
       setTab('pray');
@@ -1699,13 +2245,17 @@ body.is-praying .setup-only{display:none !important}
     $('#discardAmen').addEventListener('click', discardAmen);
 
     document.addEventListener('keydown', function(e){
-      if($('#amenModal').hidden) return;
-      if(e.key === 'Escape'){ e.preventDefault(); discardAmen(); return; }
+      var top = null;
+      if(!$('#noteModal').hidden) top = {el:'#noteModal', box:'#noteModalBox', esc:closeNoteModal};
+      else if(!$('#settingsSheet').hidden) top = {el:'#settingsSheet', box:'#settingsSheetBox', esc:closeSettings};
+      else if(!$('#amenModal').hidden) top = {el:'#amenModal', box:'#amenModalBox', esc:discardAmen};
+      if(!top) return;
+      if(e.key === 'Escape'){ e.preventDefault(); top.esc(); return; }
       if(e.key === 'Tab'){
-        var f = $$('#amenModal button, #amenModal textarea');
+        var f = $$(top.el + ' button, ' + top.el + ' textarea, ' + top.el + ' input');
         if(!f.length) return;
         var first = f[0], last = f[f.length - 1];
-        if(e.shiftKey && (document.activeElement === first || document.activeElement === $('#amenModalBox'))){ e.preventDefault(); last.focus(); }
+        if(e.shiftKey && (document.activeElement === first || document.activeElement === $(top.box))){ e.preventDefault(); last.focus(); }
         else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
       }
     });
@@ -1722,6 +2272,130 @@ body.is-praying .setup-only{display:none !important}
     document.addEventListener('pointerdown', unlockAudio, {passive:true});
     document.addEventListener('touchstart', unlockAudio, {passive:true});
     document.addEventListener('keydown', unlockAudio, {once:true});
+  }
+
+  /* ─────────────── 오프라인 저장 (Service Worker) ─────────────── */
+  var OFFLINE = { supported:false, registered:false, cached:false, waiting:null, reg:null, error:'', reloading:false, checking:false };
+
+  function offlineHostEligible(){
+    var h = location.hostname, p = location.pathname || '';
+    if(location.protocol === 'https:' && /(^|\.)kalc\.kr$/.test(h)) return true;
+    /* 로컬 검증용: /prayer/ 경로로 열었을 때만 (피클 미니앱 화면에서는 시도하지 않는다) */
+    if((h === 'localhost' || h === '127.0.0.1') && p.indexOf('/prayer') !== -1) return true;
+    return false;
+  }
+  function initOffline(){
+    var sw = ('serviceWorker' in navigator) ? navigator.serviceWorker : null;
+    if(!sw || !offlineHostEligible()){
+      OFFLINE.supported = false;
+      updateOfflineUI();
+      return;
+    }
+    OFFLINE.supported = true;
+    updateOfflineUI();
+    try{
+      sw.addEventListener('controllerchange', function(){
+        if(OFFLINE.reloading) return;
+        OFFLINE.reloading = true;
+        location.reload();
+      });
+    }catch(e){}
+    sw.register('./sw.js', {scope:'./'}).then(function(reg){
+      OFFLINE.reg = reg;
+      if(reg.waiting){ OFFLINE.waiting = reg.waiting; updateOfflineUI(); }
+      reg.addEventListener('updatefound', function(){
+        var nw = reg.installing;
+        if(!nw) return;
+        nw.addEventListener('statechange', function(){
+          if(nw.state === 'installed' && sw.controller){ OFFLINE.waiting = nw; updateOfflineUI(); }
+        });
+      });
+      return sw.ready;
+    }).then(function(){
+      OFFLINE.registered = true;
+      return checkOfflineCache();
+    }).catch(function(err){
+      OFFLINE.registered = false;
+      OFFLINE.error = String(err && err.message || err || 'registration failed');
+      updateOfflineUI();
+    });
+  }
+  function checkOfflineCache(){
+    if(!('caches' in window)){ OFFLINE.cached = false; updateOfflineUI(); return Promise.resolve(false); }
+    return caches.keys().then(function(keys){
+      var names = keys.filter(function(k){ return k.indexOf('prayer-') === 0; });
+      if(!names.length){ OFFLINE.cached = false; updateOfflineUI(); return false; }
+      return Promise.all(names.map(function(nm){
+        return caches.open(nm).then(function(c){
+          return Promise.all([c.match('./'), c.match('./audio/user_singing_bowl.mp3')]);
+        }).then(function(hits){ return !!(hits[0] && hits[1]); });
+      })).then(function(list){
+        OFFLINE.cached = list.some(Boolean);
+        updateOfflineUI();
+        return OFFLINE.cached;
+      });
+    }).catch(function(){ OFFLINE.cached = false; updateOfflineUI(); return false; });
+  }
+  function updateOfflineUI(){
+    var box = $('#offlineBox'), st = $('#offlineStatus'), dt = $('#offlineDetail'), btn = $('#offlineUpdate');
+    var foot = $('#offlineFootnote');
+    if(!box || !st || !btn) return;
+    var stateName = 'pending', text = '', detail = '', footText = '';
+    if(!OFFLINE.supported){
+      stateName = 'unsupported';
+      text = '이 화면에서는 오프라인 저장을 지원하지 않습니다';
+      detail = 'Safari에서 https://kalc.kr/prayer/ 를 연 뒤 홈 화면에 추가하면 비행모드에서도 열립니다.';
+      footText = '오프라인 저장은 홈 화면 앱(kalc.kr/prayer)에서 사용할 수 있습니다';
+    }else if(OFFLINE.error){
+      stateName = 'error';
+      text = '오프라인 저장을 사용할 수 없습니다';
+      detail = '브라우저가 오프라인 캐시를 막았습니다 (' + OFFLINE.error + '). Safari 개인정보 보호 모드가 아닌지 확인해 주세요.';
+      footText = '오프라인 저장을 사용할 수 없습니다';
+    }else if(OFFLINE.cached && OFFLINE.registered){
+      stateName = 'ready';
+      text = '오프라인 저장 완료 · 비행모드 사용 가능';
+      detail = OFFLINE.waiting ? '새 버전이 준비되었습니다. 아래 업데이트 버튼을 눌러 적용해 주세요.' : '화면·타이머·종소리·말씀·기록·기도 노트가 인터넷 없이도 작동합니다.';
+      footText = '오프라인 저장 완료 · 비행모드 사용 가능';
+    }else{
+      stateName = 'pending';
+      text = '오프라인 저장을 준비하는 중입니다';
+      detail = '잠시만 기다려 주세요. 잠시 뒤에도 그대로이면 업데이트 버튼을 눌러 주세요.';
+      footText = '오프라인 저장 준비 중…';
+    }
+    box.dataset.state = stateName;
+    st.textContent = text;
+    dt.textContent = detail;
+    btn.hidden = !OFFLINE.supported;
+    btn.disabled = !!OFFLINE.checking;
+    btn.textContent = OFFLINE.waiting ? '새 버전 적용 · 오프라인 데이터 업데이트' : '오프라인 데이터 업데이트';
+    if(foot){ foot.hidden = !footText; foot.textContent = footText; }
+  }
+  function updateOfflineData(){
+    if(!OFFLINE.supported){ showToast('이 화면에서는 오프라인 업데이트를 할 수 없습니다'); return; }
+    if(OFFLINE.waiting){ applyWaitingWorker(); return; }
+    if(!OFFLINE.reg){ showToast('오프라인 저장을 아직 준비하는 중입니다'); return; }
+    OFFLINE.checking = true; updateOfflineUI();
+    var settled = false;
+    function finish(msg){
+      if(settled) return; settled = true;
+      OFFLINE.checking = false; updateOfflineUI();
+      if(msg) showToast(msg);
+    }
+    var safety = setTimeout(function(){ finish('업데이트 확인이 길어지고 있습니다. 잠시 뒤 다시 눌러 주세요'); }, 6000);
+    OFFLINE.reg.update().then(function(){
+      setTimeout(function(){
+        clearTimeout(safety);
+        if(OFFLINE.waiting){ OFFLINE.checking = false; updateOfflineUI(); applyWaitingWorker(); return; }
+        checkOfflineCache().then(function(){ finish('이미 최신 오프라인 데이터입니다'); });
+      }, 900);
+    }).catch(function(){ clearTimeout(safety); finish('업데이트를 확인하지 못했습니다'); });
+  }
+  function applyWaitingWorker(){
+    var w = OFFLINE.waiting;
+    if(!w) return;
+    OFFLINE.reloading = true;
+    try{ w.postMessage({type:'SKIP_WAITING'}); }catch(e){}
+    setTimeout(function(){ location.reload(); }, 1500);
   }
 
   /* ─────────────── 시작 ─────────────── */
@@ -1751,11 +2425,13 @@ body.is-praying .setup-only{display:none !important}
     syncPrepUI();
     syncCloseUI();
     syncIntervalUI();
+    syncVolumeUI();
     updatePauseBtn();
     updateStageUI();
     renderRecords();
     bind();
     setTab('pray');
+    initOffline();
   }
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
