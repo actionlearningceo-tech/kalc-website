@@ -116,6 +116,11 @@ main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:4px 22px 
 #panel-pray[data-mode="scripture"]{--mode:#B4C2A1;--mode-soft:rgba(163,177,138,.13);--mode-line:rgba(163,177,138,.55)}
 #panel-pray[data-mode="lords"]{--mode:#DCA783;--mode-soft:rgba(204,142,104,.14);--mode-line:rgba(204,142,104,.58)}
 #panel-pray[data-mode="thanks"]{--mode:#EBD3A1;--mode-soft:rgba(227,201,143,.14);--mode-line:rgba(227,201,143,.58)}
+/* 설정 시트(기도 방식 chips)도 같은 모드 색을 쓰도록 body에도 변수를 건다 */
+body[data-mode="silence"]{--mode:#D6B26E;--mode-soft:rgba(214,178,110,.12);--mode-line:rgba(214,178,110,.55)}
+body[data-mode="scripture"]{--mode:#B4C2A1;--mode-soft:rgba(163,177,138,.13);--mode-line:rgba(163,177,138,.55)}
+body[data-mode="lords"]{--mode:#DCA783;--mode-soft:rgba(204,142,104,.14);--mode-line:rgba(204,142,104,.58)}
+body[data-mode="thanks"]{--mode:#EBD3A1;--mode-soft:rgba(227,201,143,.14);--mode-line:rgba(227,201,143,.58)}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 0}
 .chip{min-height:44px;padding:8px 3px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(242,236,225,.028);color:var(--muted);font-size:13.5px;font-weight:600;letter-spacing:.01em;line-height:1.2;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
 .chip.is-active{color:var(--mode);border-color:var(--mode-line);background:var(--mode-soft);box-shadow:0 0 20px -10px var(--mode)}
@@ -1218,6 +1223,7 @@ body.is-praying .setup-only{display:none !important}
       b.tabIndex = on ? 0 : -1;
     });
     $('#panel-pray').dataset.mode = state.mode;
+    document.body.dataset.mode = state.mode;
     renderVerse();
     updateDial();
   }
