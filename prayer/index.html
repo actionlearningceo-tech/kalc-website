@@ -428,6 +428,44 @@ body.is-praying .setup-only{display:none !important}
   box-shadow:0 10px 30px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
 
+/* ── 화면 어둡게 버튼 (진행 화면) ─────────────────── */
+.dim-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:10px;padding:0 16px;border-radius:14px;
+  border:1px solid rgba(214,178,110,.3);background:rgba(214,178,110,.045);color:var(--gold-hi);
+  font-size:14px;font-weight:600;letter-spacing:.05em;cursor:pointer;transition:transform .08s ease,background .2s ease}
+.dim-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dim-btn:active{background:rgba(214,178,110,.16);transform:scale(.985)}
+
+/* ── 깜깜한 화면(절전) 오버레이 ────────────────────
+   시스템상 화면은 켜 둔 채(Wake Lock) 순수 검정 #000000으로 빛만 덮는다.
+   진입 직후 3초만 아주 희미한 안내(#3a3630) → 서서히 사라져 완전 검정.
+   한 번 탭하면 #665E52의 시간·단계·화면 켜기가 4초 동안 보였다가 다시 검정으로. */
+.dim-overlay{position:fixed;inset:0;z-index:200;width:100vw;height:100vh;height:100dvh;background:#000000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
+  padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:contain;
+  cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
+.dim-hint{margin:0;font-size:13.5px;letter-spacing:.08em;color:#3a3630;opacity:1;transition:opacity 1.6s ease}
+.dim-overlay.is-settled .dim-hint{opacity:0}
+.dim-peek{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:1;transition:opacity .9s ease}
+.dim-peek.is-fading{opacity:0}
+.dim-time{font-size:clamp(52px,18vw,84px);font-weight:200;line-height:1;letter-spacing:.02em;color:#665E52;font-variant-numeric:tabular-nums}
+.dim-stage{font-size:14px;font-weight:600;letter-spacing:.14em;color:#665E52}
+.dim-off{min-height:52px;margin-top:16px;padding:0 28px;border-radius:14px;border:1px solid #665E52;background:#000000;color:#665E52;font-size:15px;font-weight:600;letter-spacing:.08em;cursor:pointer}
+.dim-off:active{background:#14110E;color:#8A8171}
+body.is-dim{overflow:hidden}
+body.is-dim .ambient{display:none}
+
+/* ── 기도 시작 시 바로 어둡게 (스위치) ─────────────── */
+.switch-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 14px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(242,236,225,.026);text-align:left;cursor:pointer}
+.switch-row:active{background:rgba(242,236,225,.05)}
+.switch-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.switch-text strong{font-size:14px;font-weight:600;color:var(--cream);letter-spacing:.02em}
+.switch-text em{font-style:normal;font-size:12px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.switch{flex:none;position:relative;width:50px;height:30px;border-radius:999px;border:1px solid rgba(214,178,110,.34);background:rgba(242,236,225,.06);transition:background .2s ease,border-color .2s ease}
+.switch .knob{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#A79D8C;transition:transform .2s ease,background .2s ease}
+.switch-row.is-on .switch{background:rgba(214,178,110,.55);border-color:var(--gold)}
+.switch-row.is-on .switch .knob{transform:translateX(20px);background:#1B140B}
+
 /* ── 넓은 화면 ──────────────────────────────────── */
 @media (min-width:600px){
   .masthead{padding-top:calc(32px + env(safe-area-inset-top))}
@@ -540,6 +578,10 @@ body.is-praying .setup-only{display:none !important}
         <button type="button" class="btn-outline" id="pauseBtn">일시정지</button>
         <button type="button" class="btn-primary" id="amenBtn">아멘 <span class="amen-sub">마침</span></button>
       </div>
+      <button type="button" class="dim-btn" id="dimBtn" aria-label="화면 어둡게 (깜깜한 화면 절전)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>화면 어둡게</span>
+      </button>
     </div>
   </section>
 
@@ -559,6 +601,7 @@ body.is-praying .setup-only{display:none !important}
       <li><span class="how-n">1</span><span>오른쪽 위 <b>설정</b>에서 기도 방식과 <b>준비 · 기도 · 마무리</b> 시간, 싱잉볼 볼륨을 정한 뒤 <b>기도 시작</b>을 누릅니다.</span></li>
       <li><span class="how-n">2</span><span><b>준비 시간</b>이 끝나면 종이 울리고 기도가 시작됩니다. <b>기도 시간</b>이 끝나면 다시 종이 울리고, <b>마무리 시간</b>이 지나면 마지막 종과 함께 기도가 맙니다. 0초로 둔 단계는 건너뜁니다.</span></li>
       <li><span class="how-n">3</span><span>화면이 켜져 있는 동안 종소리가 가장 잘 울립니다. 소리를 켜 두고, 화면을 끄지 않은 채 기도해 주세요. (홈 화면에 추가한 앱은 기도 중 화면이 꺼지지 않도록 잡아 줍니다.)</span></li>
+      <li><span class="how-n">4</span><span>기도 중 <b>화면 어둡게</b>를 누르면 화면은 켜진 채 빛만 꺼집니다. 아무 곳이나 한 번 탭하면 남은 시간이 잠깐 보이고, <b>화면 켜기</b>나 두 번 탭으로 돌아옵니다.</span></li>
     </ol>
     <p class="src-note">성경 본문 · 개역개정판 © 대한성서공회<br>종소리 · SlapAlert 싱잉볼 (CC0)</p>
   </section>
@@ -642,6 +685,14 @@ body.is-praying .setup-only{display:none !important}
         </div>
       </section>
 
+      <section class="sec" aria-labelledby="secDim">
+        <div class="sec-head"><h2 class="sec-title" id="secDim">화면 어둡게</h2><span class="sec-note">기도 중 빛을 줄입니다</span></div>
+        <button type="button" class="switch-row" id="autoDimToggle" role="switch" aria-checked="false" aria-labelledby="autoDimLabel">
+          <span class="switch-text"><strong id="autoDimLabel">기도 시작 시 바로 어둡게</strong><em>시작하자마자 깜깜한 화면으로 들어갑니다. 화면은 켜진 채 빛만 덮어, 종소리와 타이머는 그대로 이어집니다.</em></span>
+          <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+        </button>
+      </section>
+
       <section class="sec" aria-labelledby="secBell">
         <div class="sec-head"><h2 class="sec-title" id="secBell">싱잉볼</h2><span class="sec-note">준비 끝 · 기도 끝 · 전체 종료에 울립니다</span></div>
         <div class="bell-one">
@@ -713,6 +764,15 @@ body.is-praying .setup-only{display:none !important}
       <button type="button" class="btn-ghost" id="discardAmen">저장 없이 닫기</button>
     </div>
     <p class="modal-slogan"><span class="en">Through everything, <b>GOD</b>.</span><span class="en">Through <b>GOD</b>, everything.</span></p>
+  </div>
+</div>
+
+<div class="dim-overlay" id="dimOverlay" hidden role="dialog" aria-modal="true" aria-label="깜깜한 화면">
+  <p class="dim-hint" id="dimHint">화면을 탭하면 돌아옵니다</p>
+  <div class="dim-peek" id="dimPeek" hidden>
+    <div class="dim-time" id="dimTime">00:00</div>
+    <div class="dim-stage" id="dimStage">기도 중</div>
+    <button type="button" class="dim-off" id="dimOff">화면 켜기</button>
   </div>
 </div>
 
@@ -794,8 +854,8 @@ body.is-praying .setup-only{display:none !important}
   var DEFAULT_VOLUME = 80;            /* 싱잉볼 볼륨 기본값 80% (0~100) */
   var AUDIO_SRC = 'audio/user_singing_bowl.mp3';
   var NOTE_MAX = 2000;               /* 기도 노트 글자 수 상한 */
-  var CACHE_NAME = 'prayer-v20261229';
-  var PREFS = {minutes:'pref:minutes', prepSec:'pref:prepSec', closeSec:'pref:closeSec', interval:'pref:interval', mode:'pref:mode', volume:'pref:volume'};
+  var CACHE_NAME = 'prayer-v20261229-dim';
+  var PREFS = {minutes:'pref:minutes', prepSec:'pref:prepSec', closeSec:'pref:closeSec', interval:'pref:interval', mode:'pref:mode', volume:'pref:volume', autoDim:'pref:autoDim'};
 
   var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>';
@@ -805,7 +865,7 @@ body.is-praying .setup-only{display:none !important}
   /* ─────────────── 상태 ─────────────── */
   var state = {
     mode:'silence', minutes:10, prepSec:DEFAULT_PREP_SEC, closeSec:DEFAULT_CLOSE_SEC, interval:'none',
-    volume:DEFAULT_VOLUME,
+    volume:DEFAULT_VOLUME, autoDim:false,
     verseIdx:0,
     tab:'pray',
     status:'idle',           /* idle | running | paused | finished */
@@ -1144,6 +1204,10 @@ body.is-praying .setup-only{display:none !important}
     if(state.status === 'paused') label += ' · 멈춤';
     dialStatus.textContent = label;
     dial.setAttribute('aria-label', '기도 타이머, ' + label + ' ' + fmtClock(remain));
+    /* 깜깜한 화면에서 한 번 탭했을 때 보여 줄 시간·단계도 같이 맞춘다 */
+    dim.lastTime = fmtClock(remain);
+    dim.lastLabel = label;
+    if(dim.active) updateDimPeek();
   }
 
   /* ─────────────── 단계 표시 (준비 → 기도 → 마무리) ─────────────── */
@@ -1404,6 +1468,19 @@ body.is-praying .setup-only{display:none !important}
     syncVolumeUI();
     if(save) savePref('volume', state.volume);
   }
+  /* 기도 시작 시 바로 어둡게 (pref:autoDim · 기본 꺼짐) */
+  function setAutoDim(on, save){
+    state.autoDim = !!on;
+    syncAutoDimUI();
+    if(save) savePref('autoDim', state.autoDim ? 'true' : 'false');
+  }
+  function syncAutoDimUI(){
+    var b = $('#autoDimToggle');
+    if(!b) return;
+    var on = !!state.autoDim;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
   function syncVolumeUI(){
     var range = $('#volRange');
     if(range){
@@ -1567,6 +1644,7 @@ body.is-praying .setup-only{display:none !important}
       enterPrayStage(now);
     }
     startTick();
+    if(state.autoDim) enterDim();          /* 설정: 기도 시작 시 바로 어둡게 */
   }
 
   function startTick(){
@@ -1662,6 +1740,7 @@ body.is-praying .setup-only{display:none !important}
 
   function finishSession(natural, bellAlreadyRung){
     if(state.status !== 'running' && state.status !== 'paused') return;
+    exitDim();                           /* 기도가 끝나면 깜깜한 화면을 자동으로 거둔다 */
     var prayed = currentPrayedSec();
     if(state.timer){ clearInterval(state.timer); state.timer = null; }
     releaseWake();
@@ -1694,6 +1773,100 @@ body.is-praying .setup-only{display:none !important}
     try{
       if(state.wakeLock){ state.wakeLock.release(); state.wakeLock = null; }
     }catch(e){ state.wakeLock = null; }
+  }
+
+  /* ─────────────── 깜깜한 화면(절전) 모드 ───────────────
+     화면은 Wake Lock으로 켜 둔 채, 순수 검정(#000000) 오버레이로 빛만 덮는다.
+     타이머(tick)·종소리(Web Audio GainNode)·Wake Lock은 건드리지 않는다. */
+  var DIM_HINT_MS = 3000;      /* 진입 직후 희미한 안내가 보이는 시간 */
+  var DIM_HINT_FADE_MS = 1600; /* 안내가 서서히 사라지는 시간 */
+  var DIM_PEEK_MS = 4000;      /* 한 번 탭했을 때 시간·화면 켜기가 보이는 시간 */
+  var DIM_PEEK_FADE_MS = 900;  /* 다시 검게 사라지는 시간 */
+  var DIM_DBLTAP_MS = 380;     /* 두 번 탭으로 바로 돌아가기 */
+  var dim = {active:false, hintTimer:null, hintHideTimer:null, peekTimer:null, peekHideTimer:null,
+             lastTapAt:0, token:0, lastTime:'00:00', lastLabel:'', prevTheme:null};
+
+  function updateDimPeek(){
+    var t = $('#dimTime'), s = $('#dimStage');
+    if(t) t.textContent = dim.lastTime || '00:00';
+    if(s) s.textContent = dim.lastLabel || '';
+  }
+  function clearDimTimers(){
+    if(dim.hintTimer){ clearTimeout(dim.hintTimer); dim.hintTimer = null; }
+    if(dim.hintHideTimer){ clearTimeout(dim.hintHideTimer); dim.hintHideTimer = null; }
+    if(dim.peekTimer){ clearTimeout(dim.peekTimer); dim.peekTimer = null; }
+    if(dim.peekHideTimer){ clearTimeout(dim.peekHideTimer); dim.peekHideTimer = null; }
+  }
+  function enterDim(){
+    if(state.status !== 'running' && state.status !== 'paused') return;
+    var ov = $('#dimOverlay');
+    if(!ov || dim.active) return;
+    dim.active = true;
+    dim.lastTapAt = 0;
+    dim.token++;
+    clearDimTimers();
+    ov.hidden = false;
+    ov.classList.remove('is-settled');
+    var hint = $('#dimHint'), peek = $('#dimPeek');
+    if(hint) hint.hidden = false;
+    if(peek){ peek.hidden = true; peek.classList.remove('is-fading'); }
+    document.body.classList.add('is-dim');
+    document.documentElement.style.background = '#000000';
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if(tc){ dim.prevTheme = tc.getAttribute('content') || '#12100E'; tc.setAttribute('content', '#000000'); }
+    updateDimPeek();
+    /* 진입 직후 3초: 아주 희미한 안내 → 서서히 사라져 완전 검정 */
+    dim.hintTimer = setTimeout(function(){
+      if(!dim.active) return;
+      ov.classList.add('is-settled');        /* opacity 0으로 페이드아웃 시작 */
+      dim.hintHideTimer = setTimeout(function(){
+        if(dim.active && hint) hint.hidden = true;
+      }, DIM_HINT_FADE_MS);
+    }, DIM_HINT_MS);
+    if(state.status === 'running') requestWake();   /* 화면은 켜 둔 채 빛만 덮는다 */
+    announce('깜깜한 화면. 화면을 한 번 탭하면 시간과 화면 켜기 버튼이 보입니다.');
+  }
+  function showDimPeek(){
+    if(!dim.active) return;
+    var ov = $('#dimOverlay'), hint = $('#dimHint'), peek = $('#dimPeek');
+    if(!peek) return;
+    dim.token++;
+    clearDimTimers();
+    dim.lastTapAt = Date.now();
+    if(ov) ov.classList.add('is-settled');
+    if(hint) hint.hidden = true;
+    updateDimPeek();
+    peek.hidden = false;
+    peek.classList.remove('is-fading');
+    var tk = dim.token;
+    dim.peekTimer = setTimeout(function(){
+      if(tk !== dim.token || !dim.active) return;
+      peek.classList.add('is-fading');             /* 4초 뒤 서서히 검정으로 */
+      dim.peekHideTimer = setTimeout(function(){
+        if(tk !== dim.token || !dim.active) return;
+        peek.hidden = true;
+        peek.classList.remove('is-fading');
+        dim.lastTapAt = 0;
+      }, DIM_PEEK_FADE_MS);
+    }, DIM_PEEK_MS);
+    announce('남은 시간 ' + (dim.lastTime || '') + ' ' + (dim.lastLabel || ''));
+  }
+  function exitDim(){
+    if(!dim.active) return;
+    dim.active = false;
+    dim.token++;
+    clearDimTimers();
+    var ov = $('#dimOverlay'), hint = $('#dimHint'), peek = $('#dimPeek');
+    if(ov){ ov.hidden = true; ov.classList.remove('is-settled'); }
+    if(peek){ peek.hidden = true; peek.classList.remove('is-fading'); }
+    if(hint) hint.hidden = false;
+    dim.lastTapAt = 0;
+    document.body.classList.remove('is-dim');
+    document.documentElement.style.background = '';
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if(tc) tc.setAttribute('content', dim.prevTheme || '#12100E');
+    if(state.status === 'running') requestWake();
+    announce('화면을 켰습니다');
   }
 
   /* ─────────────── 완료 모달 ─────────────── */
@@ -1736,6 +1909,7 @@ body.is-praying .setup-only{display:none !important}
     state.midFired = [];
     state.lastPrayedSec = 0;
     state.completedNatural = false;
+    exitDim();
     document.body.classList.remove('is-praying', 'is-running', 'is-paused', 'is-finished');
     $('#activePanel').hidden = true;
     $('#setupWrap').hidden = false;
@@ -2169,6 +2343,8 @@ body.is-praying .setup-only{display:none !important}
     if(MODE_NAME[md]) state.mode = md;
     var vol = parseInt(readLS(PREFS.volume), 10);
     state.volume = Number.isFinite(vol) ? clamp(vol, 0, 100) : DEFAULT_VOLUME;
+    var ad = readLS(PREFS.autoDim);
+    state.autoDim = (ad === 'true' || ad === '1');     /* 기본 꺼짐 */
     state.verseIdx = dailyIndex();
     if(state.mode === 'thanks') state.verseIdx = IDX_THANKS;
   }
@@ -2194,6 +2370,23 @@ body.is-praying .setup-only{display:none !important}
       else if(state.status === 'paused') resumeTimer();
     });
     $('#amenBtn').addEventListener('click', function(){ finishSession(false); });
+
+    /* 깜깜한 화면: 화면 어둡게 → 오버레이 / 한 번 탭 = 시간·화면 켜기 4초 / 두 번 탭·화면 켜기 = 바로 복귀 */
+    $('#dimBtn').addEventListener('click', enterDim);
+    $('#dimOff').addEventListener('click', function(e){
+      if(e) e.stopPropagation();
+      exitDim();
+    });
+    $('#dimOverlay').addEventListener('click', function(e){
+      if(!dim.active) return;
+      var now = Date.now();
+      if(dim.lastTapAt && (now - dim.lastTapAt) <= DIM_DBLTAP_MS){
+        exitDim();                 /* 두 번 탭: 바로 원래 화면으로 */
+        return;
+      }
+      showDimPeek();               /* 한 번 탭: 남은 시간·단계·화면 켜기 4초 */
+    });
+    $('#autoDimToggle').addEventListener('click', function(){ setAutoDim(!state.autoDim, true); });
 
     var card = $('#verseCard');
     card.addEventListener('click', nextVerse);
@@ -2251,6 +2444,7 @@ body.is-praying .setup-only{display:none !important}
     $('#discardAmen').addEventListener('click', discardAmen);
 
     document.addEventListener('keydown', function(e){
+      if(dim.active && e.key === 'Escape'){ e.preventDefault(); exitDim(); return; }
       var top = null;
       if(!$('#noteModal').hidden) top = {el:'#noteModal', box:'#noteModalBox', esc:closeNoteModal};
       else if(!$('#settingsSheet').hidden) top = {el:'#settingsSheet', box:'#settingsSheetBox', esc:closeSettings};
@@ -2432,6 +2626,7 @@ body.is-praying .setup-only{display:none !important}
     syncCloseUI();
     syncIntervalUI();
     syncVolumeUI();
+    syncAutoDimUI();
     updatePauseBtn();
     updateStageUI();
     renderRecords();
