@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>고등부 응원·축복 메시지</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💛</text></svg>">
+<style>
+/*
+  고등부 응원·축복 메시지 — 실시간 보드 (크롬 브라우저용)
+  1주차 '노랑 드레스코드' 컨셉: 따뜻한 노랑(#F4C430) 포인트 · 크림 카드(#FFF9E6) · 먹색 글씨(#26231F)
+
+  데이터: 구글폼 '고등부 응원·축복 메시지' → 연결된 응답 시트 →
+  Google Visualization(gviz) JSONP(무캐시, &headers=1) 15초 자동 갱신.
+*/
+
+:root {
+  color-scheme: light;
+  --font-body: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+
+  --ground: #F9E494;
+  --glow: rgb(255 249 226 / .95);
+  --ink: #26231F;
+  --quiet: #6B5F45;
+  --faint: #9A8C6A;
+  --accent: #F4C430;
+  --accent-soft: #FBE7A1;
+  --card: #FFF9E6;
+  --card-quiet: #6E6455;
+  --card-line: rgb(244 196 48 / .62);
+  --chip-line: #D9BE63;
+  --green: #1F9D55;
+  --amber: #B26A00;
+  --card-shadow: 0 8px 24px rgb(120 92 10 / .12);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ground);
+  background-image: radial-gradient(1200px 560px at 50% -180px, var(--glow), transparent 72%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 머리말 ---------- */
+.top {
+  max-width: 1880px;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 18px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "brand brand" "totals actions";
+  gap: 12px 16px;
+  align-items: end;
+}
+.brand { grid-area: brand; min-width: 0; }
+.kicker {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 5px 13px 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #F6D264;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1.2;
+}
+h1 {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+h1 .heart { font-size: .82em; }
+
+.totals { grid-area: totals; min-width: 0; }
+.total { display: flex; align-items: baseline; gap: 8px; }
+.total-num {
+  font-weight: 900;
+  font-size: clamp(34px, 3.6vw, 58px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+.total-unit { font-size: clamp(15px, 1.35vw, 19px); font-weight: 800; color: var(--quiet); }
+.total-sub { margin: 5px 0 0; font-size: 13.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+
+.actions { grid-area: actions; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgb(31 157 85 / .18); flex: none; }
+body.is-offline .dot { background: var(--amber); box-shadow: 0 0 0 3px rgb(178 106 0 / .18); }
+body.is-loading .dot { background: var(--faint); box-shadow: none; }
+
+.btn-row { display: flex; gap: 8px; align-items: center; }
+.btn {
+  appearance: none;
+  cursor: pointer;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  transition: transform .12s ease-out, opacity .15s ease-out;
+}
+.btn:active { transform: scale(.97); }
+.btn[disabled] { opacity: .55; cursor: default; }
+.btn-solid { border: 0; background: var(--ink); color: #FFE98A; }
+.btn-ghost { border: 0; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* ---------- 응원·축복 벽 ---------- */
+.wall {
+  max-width: 1880px;
+  margin: 0 auto;
+  padding: 4px 18px 10px;
+  column-width: 420px;
+  column-gap: 22px;
+}
+.card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  display: block;
+  margin: 0 0 22px;
+  padding: 20px 24px 18px;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--card-line);
+  box-shadow: var(--card-shadow);
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+}
+.to-chip {
+  display: inline-block;
+  padding: 4px 12px 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+.to-name {
+  font-weight: 900;
+  font-size: clamp(26px, 2.4vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  min-width: 0;
+}
+.msg {
+  margin: 0 0 16px;
+  font-size: clamp(22px, 2.15vw, 32px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  white-space: pre-wrap;
+}
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.from { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 0; min-width: 0; }
+.from-chip {
+  display: inline-block;
+  padding: 3px 10px 4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(12.5px, 1vw, 15px);
+  line-height: 1.2;
+}
+.from-name {
+  font-weight: 800;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.3;
+  min-width: 0;
+}
+.clock {
+  flex: none;
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 700;
+  color: var(--card-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes arrive {
+  0% { opacity: 0; transform: translateY(-10px) scale(.97); background-color: #FFE37A; }
+  55% { background-color: #FFE37A; }
+  100% { opacity: 1; transform: none; background-color: var(--card); }
+}
+.card.is-new { animation: arrive .9s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .card.is-new { animation: none; }
+  .btn { transition: none; }
+}
+
+/* ---------- 빈 화면 ---------- */
+.empty {
+  max-width: 900px;
+  margin: clamp(14px, 5vh, 64px) auto 0;
+  padding: 0 18px;
+}
+.empty-card {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--card-line);
+  border-radius: 28px;
+  padding: clamp(28px, 4.5vw, 46px) clamp(20px, 4vw, 40px);
+  text-align: center;
+  box-shadow: var(--card-shadow);
+}
+.empty-title {
+  margin: 0 0 14px;
+  font-weight: 900;
+  font-size: clamp(27px, 3.3vw, 48px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.empty-body {
+  margin: 0 0 24px;
+  font-size: clamp(17px, 1.85vw, 24px);
+  line-height: 1.65;
+  color: var(--card-quiet);
+}
+.empty-body b { color: var(--ink); }
+.empty-qr {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--card-quiet);
+}
+.empty-qr img {
+  width: clamp(180px, 20vw, 290px);
+  height: auto;
+  border-radius: 18px;
+  border: 2px solid var(--accent);
+  background: #fff;
+  padding: 10px;
+  display: block;
+}
+
+.foot {
+  max-width: 1880px;
+  margin: 0 auto;
+  padding: 8px 18px calc(20px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+
+/* ---------- QR 크게 보기 ---------- */
+.qr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(38 35 31 / .88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: auto;
+}
+.qr-overlay[hidden] { display: none; }
+.qr-sheet {
+  background: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--accent);
+  border-radius: 30px;
+  padding: clamp(20px, 2.6vw, 38px) clamp(20px, 4vw, 56px) clamp(20px, 2.6vw, 34px);
+  text-align: center;
+  max-width: min(94vw, 760px);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .35);
+}
+.qr-kicker { margin: 0 0 4px; font-size: clamp(14px, 1.3vw, 18px); font-weight: 800; color: var(--card-quiet); }
+.qr-title { margin: 0; font-size: clamp(22px, 2.4vw, 34px); font-weight: 900; letter-spacing: -.02em; }
+.qr-img {
+  display: block;
+  width: min(58vh, 520px);
+  max-width: 100%;
+  height: auto;
+  margin: 14px auto 16px;
+  background: #fff;
+  border-radius: 20px;
+  border: 3px solid var(--accent);
+  padding: 8px;
+}
+.qr-steps { margin: 0 0 8px; font-size: clamp(15px, 1.5vw, 20px); font-weight: 700; line-height: 1.5; }
+.qr-url { margin: 0 0 16px; font-size: 12.5px; font-weight: 600; color: var(--card-quiet); word-break: break-all; }
+.qr-close { min-width: 120px; }
+
+/* ---------- 넓은 화면(발표·대형 화면) ---------- */
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand totals actions";
+    align-items: center;
+    gap: 30px;
+    padding: 26px 34px 16px;
+  }
+  .kicker { font-size: 14.5px; }
+  .total-sub { font-size: 14.5px; }
+  .actions { flex-direction: row; align-items: center; gap: 18px; }
+  .status { font-size: 13.5px; }
+  .wall { column-width: 430px; column-gap: 24px; padding: 6px 34px 12px; }
+  .card { padding: 22px 26px 20px; margin-bottom: 24px; border-radius: 26px; }
+  .foot { font-size: 14px; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1500px) {
+  .wall { column-width: 450px; }
+}
+</style>
+</head>
+<body class="is-loading">
+
+<header class="top">
+  <div class="brand">
+    <p class="kicker">고등부 스페셜 예배</p>
+    <h1>응원·축복 메시지 <span class="heart" aria-hidden="true">💛</span></h1>
+  </div>
+
+  <div class="totals">
+    <div class="total"><span class="total-num" id="totalNum">0</span><span class="total-unit">개의 응원·축복</span></div>
+    <p class="total-sub" id="subLine">첫 메시지를 기다리고 있어요</p>
+  </div>
+
+  <div class="actions">
+    <span class="status" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">불러오는 중</span></span>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="qrBtn" type="button" aria-pressed="false">QR 크게 보기</button>
+      <button class="btn btn-solid" id="refreshBtn" type="button">새로고침</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="empty" id="empty" hidden>
+    <div class="empty-card">
+      <p class="empty-title" id="emptyTitle">첫 번째 응원·축복 메시지를 남겨 주세요! 💛</p>
+      <p class="empty-body" id="emptyBody">QR을 찍어 <b>To.</b>(받는 사람) · <b>내용</b> · <b>From.</b>(보내는 사람)을 남기면<br>이 화면에 바로 올라옵니다.</p>
+      <button class="empty-qr" id="emptyQrBtn" type="button" aria-label="QR 크게 보기">
+        <img src="qr.png" alt="고등부 응원·축복 메시지 QR 코드" width="240" height="240">
+        <span>눌러서 QR 크게 보기</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="wall" id="wall" role="list" aria-label="응원·축복 메시지"></div>
+</main>
+
+<footer class="foot" id="foot">QR을 찍어 To · 내용 · From을 남기면 이 화면에 바로 올라옵니다.</footer>
+
+<div class="qr-overlay" id="qrOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="qr-sheet">
+    <p class="qr-kicker">휴대폰 카메라로 찍어 주세요</p>
+    <h2 class="qr-title" id="qrTitle">고등부 응원·축복 메시지</h2>
+    <img class="qr-img" src="qr.png" alt="고등부 응원·축복 메시지 QR 코드">
+    <p class="qr-steps"><b>To.</b> 받는 사람 · <b>내용</b> 응원·축복 · <b>From.</b> 보내는 사람</p>
+    <p class="qr-url" id="qrUrl"></p>
+    <button class="btn btn-solid qr-close" id="qrCloseBtn" type="button">닫기</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===================== 설정 ===================== */
+
+  // 구글폼 '고등부 응원·축복 메시지' → 연결된 스프레드시트 '고등부 응원·축복 메시지 응답'
+  //   '설문지 응답 시트1'을 gviz JSONP로 읽는다. (응답 헤더 no-store → CDN 캐시 없음)
+  // &headers=1: 시트 1행(타임스탬프 | To. | 내용 | From.)을 항상 머리글로 지정.
+  //   응답이 0건일 때 gviz가 머리글 줄을 데이터 1건처럼 내려보내는 문제를 막는다.
+  var GVIZ_URL = "https://docs.google.com/spreadsheets/d/1sArTs1YZzMCyA71TrOvzunAAtSw4oFXv7H4BYm7VJFI/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent("설문지 응답 시트1");
+
+  // QR에 담긴 구글폼 응답 주소 (화면의 QR 크게 보기 아래에 표시)
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdkDlv_aVtF1heY_0PQIOrZOkJIpYa77J3dxZjh_fKwvXK56Q/viewform";
+
+  var POLL_MS = 15000;          // 15초마다 자동 갱신
+  var FETCH_TIMEOUT_MS = 12000; // 한 번 불러오기에 기다리는 최대 시간
+  var SEOUL_TZ = "Asia/Seoul";
+
+  /* ===================== 상태 ===================== */
+
+  var state = {
+    data: null,
+    seenIds: null,        // 이미 그려 본 응원 id 집합
+    lastFetchedAt: null,  // 마지막으로 불러오기에 성공한 시각(Date)
+    lastWallKey: null,
+    fetching: false,
+    pendingShrink: null   // 직전보다 적은 목록이 한 번만 와서 보류 중인 서명(깜빡임 방지)
+  };
+
+  var el = {
+    body: document.body,
+    totalNum: document.getElementById("totalNum"),
+    subLine: document.getElementById("subLine"),
+    statusText: document.getElementById("statusText"),
+    refreshBtn: document.getElementById("refreshBtn"),
+    qrBtn: document.getElementById("qrBtn"),
+    wall: document.getElementById("wall"),
+    empty: document.getElementById("empty"),
+    emptyTitle: document.getElementById("emptyTitle"),
+    emptyBody: document.getElementById("emptyBody"),
+    emptyQrBtn: document.getElementById("emptyQrBtn"),
+    qrOverlay: document.getElementById("qrOverlay"),
+    qrUrl: document.getElementById("qrUrl"),
+    qrCloseBtn: document.getElementById("qrCloseBtn")
+  };
+
+  function fmtClock(input) {
+    var d = input instanceof Date ? input : new Date(input);
+    if (!d || isNaN(d.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: false, timeZone: SEOUL_TZ
+      }).format(d);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  /* ===================== 응답 읽기 (gviz JSONP) ===================== */
+
+  // gviz datetime 셀의 v는 "Date(2026,11,30,13,20,5)" 문자열(시트 시간대 = Asia/Seoul, 월은 0부터)
+  function gvizTimeText(cell) {
+    if (!cell) return "";
+    if (typeof cell.v === "string") {
+      var m = cell.v.match(/^Date\((\d+),(\d+),(\d+),(\d+),(\d+)(?:,(\d+))?\)$/);
+      if (m) {
+        var d = new Date(Date.UTC(+m[1], +m[2], +m[3], +m[4] - 9, +m[5], +(m[6] || 0)));
+        return d.toISOString();
+      }
+    }
+    if (cell.f != null) return String(cell.f);
+    return cell.v == null ? "" : String(cell.v);
+  }
+
+  function normLabel(s) {
+    return String(s == null ? "" : s).replace(/\s+/g, "").toLowerCase();
+  }
+
+  // gviz 응답 { status, table:{ cols, rows:[{c:[{v,f}]}] } } → 화면 모양
+  function buildPayloadFromGviz(resp) {
+    if (!resp || resp.status !== "ok" || !resp.table || !Array.isArray(resp.table.rows)) {
+      throw new Error("gviz status: " + (resp && resp.status));
+    }
+    var cols = resp.table.cols || [];
+    var labels = cols.map(function (c) { return normLabel(c && (c.label || c.id)); });
+
+    function findExact(names, fallback) {
+      for (var n = 0; n < names.length; n++) {
+        for (var i = 0; i < labels.length; i++) {
+          if (labels[i] === names[n]) return i;
+        }
+      }
+      return fallback;
+    }
+    function findPart(keyword, fallback) {
+      for (var i = 0; i < labels.length; i++) {
+        if (labels[i].indexOf(keyword) >= 0) return i;
+      }
+      return fallback;
+    }
+
+    // 시트 열: 타임스탬프 | To. | 내용 | From.
+    var col = {
+      time: findPart("타임스탬프", 0),
+      to: findExact(["to.", "to"], 1),
+      message: findExact(["내용"], findPart("내용", 2)),
+      from: findExact(["from.", "from"], 3)
+    };
+
+    // 머리글 줄 방어: 응답이 0건일 때나 gviz가 머리글을 데이터로 내려보내도 머리글은 세지 않는다.
+    var HEADER_TEXTS = ["타임스탬프", "to.", "내용", "from."];
+
+    var items = [];
+    resp.table.rows.forEach(function (row, idx) {
+      var cells = (row && row.c) || [];
+      function text(i) {
+        var cell = cells[i];
+        if (!cell) return "";
+        if (cell.v == null) return cell.f == null ? "" : String(cell.f);
+        return String(cell.v);
+      }
+      var isHeaderRow = false;
+      for (var k = 0; k < cells.length; k++) {
+        var hc = cells[k];
+        if (!hc) continue;
+        var hv = hc.v != null ? hc.v : hc.f;
+        if (HEADER_TEXTS.indexOf(normLabel(hv)) >= 0) { isHeaderRow = true; break; }
+      }
+      if (isHeaderRow) return;
+      var it = itemFromRow(text(col.to), text(col.message), text(col.from), gvizTimeText(cells[col.time]), idx);
+      if (it) items.push(it);
+    });
+    return finalizePayload(items);
+  }
+
+  // gviz는 CORS 헤더가 없어 fetch 대신 <script>(JSONP)로 불러온다.
+  // 응답 본문이 google.visualization.Query.setResponse({...}) 를 호출하는 방식이다.
+  function fetchGvizJson() {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      var settled = false;
+      var timer = setTimeout(function () { finish(new Error("timeout")); }, FETCH_TIMEOUT_MS);
+
+      function finish(err, resp) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (script.parentNode) script.parentNode.removeChild(script);
+        if (err) reject(err); else resolve(resp);
+      }
+
+      window.google = window.google || {};
+      window.google.visualization = window.google.visualization || {};
+      window.google.visualization.Query = window.google.visualization.Query || {};
+      window.google.visualization.Query.setResponse = function (resp) { finish(null, resp); };
+
+      script.onerror = function () { finish(new Error("gviz script error")); };
+      // 같은 주소가 캐시되지 않도록 매번 다른 꼬리표를 붙인다
+      script.src = GVIZ_URL + "&_t=" + Date.now();
+      document.head.appendChild(script);
+    }).then(buildPayloadFromGviz);
+  }
+
+  // "2026-12-30T04:20:05.000Z"(ISO 8601) 또는
+  // "2026-12-30 13:20:05" / "2026. 12. 30 오후 1:20:05"(시트 표시 형식, 한국 시간) → Date
+  function parseTimestamp(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return null;
+    if (/^\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}/.test(s) && /(Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+      var isoDate = new Date(s);
+      return isNaN(isoDate.getTime()) ? null : isoDate;
+    }
+    var m = s.match(/^(\d{4})[.\-\/]\s*(\d{1,2})[.\-\/]\s*(\d{1,2})\.?\s*(오전|오후|AM|PM)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/i);
+    if (!m) return null;
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    var h = parseInt(m[5], 10), mi = parseInt(m[6], 10), se = parseInt(m[7] || "0", 10);
+    var ap = m[4];
+    if (ap) {
+      if (/오후|PM/i.test(ap)) { if (h < 12) h += 12; }
+      else if (h === 12) h = 0;
+    }
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    // 한국 시간(+09:00)을 UTC로 바꿔 저장
+    return new Date(Date.UTC(y, mo - 1, d, h - 9, mi, se));
+  }
+
+  function signatureOf(items) {
+    return (items || []).map(function (it) { return it.id; }).join("\u0001");
+  }
+
+  // 응답 한 줄 → 화면 항목 하나
+  function itemFromRow(toRaw, messageRaw, fromRaw, timeRaw, order) {
+    var message = String(messageRaw == null ? "" : messageRaw).replace(/\r\n?/g, "\n").trim();
+    if (!message) return null;
+    var to = String(toRaw == null ? "" : toRaw).replace(/\s+/g, " ").trim() || "모두에게";
+    var from = String(fromRaw == null ? "" : fromRaw).replace(/\s+/g, " ").trim() || "익명";
+    var rawTime = String(timeRaw == null ? "" : timeRaw).trim();
+    var date = parseTimestamp(rawTime);
+    var iso = date ? date.toISOString() : "";
+    return {
+      id: (iso || rawTime) + "|" + to + "|" + message + "|" + from,
+      to: to,
+      message: message,
+      from: from,
+      submittedAt: iso || rawTime,
+      _t: date ? date.getTime() : NaN,
+      _order: order
+    };
+  }
+
+  // 항목 목록 → 화면이 쓰는 모양 { total, items, latestAt }
+  function finalizePayload(items) {
+    // 최신 글이 맨 위로
+    items.sort(function (a, b) {
+      var ta = isNaN(a._t) ? null : a._t;
+      var tb = isNaN(b._t) ? null : b._t;
+      if (ta !== null && tb !== null && ta !== tb) return tb - ta;
+      if (ta !== null && tb === null) return -1;
+      if (ta === null && tb !== null) return 1;
+      return b._order - a._order;
+    });
+    var latestAt = items.length ? items[0].submittedAt : "";
+    items.forEach(function (it) { delete it._t; delete it._order; });
+    return { total: items.length, latestAt: latestAt, items: items };
+  }
+
+  /* ===================== 그리기 ===================== */
+
+  function setStatus(kind) {
+    el.body.classList.remove("is-loading", "is-offline");
+    var when = state.lastFetchedAt ? fmtClock(state.lastFetchedAt) : "";
+    if (kind === "live") {
+      el.statusText.textContent = when ? when + " 기준 · 15초마다 자동 갱신" : "15초마다 자동 갱신";
+    } else if (kind === "offline") {
+      el.statusText.textContent = when ? "연결이 잠시 끊겼어요 · " + when + " 기준" : "연결이 잠시 끊겼어요";
+      el.body.classList.add("is-offline");
+    } else if (kind === "nodata") {
+      el.statusText.textContent = "실시간 연결 없음";
+      el.body.classList.add("is-offline");
+    } else if (kind === "loading") {
+      el.statusText.textContent = "불러오는 중";
+      el.body.classList.add("is-loading");
+    }
+  }
+
+  function makeCard(it, freshIds) {
+    var card = document.createElement("article");
+    card.className = "card";
+    card.setAttribute("role", "listitem");
+    if (freshIds && freshIds.has(it.id)) card.classList.add("is-new");
+
+    var top = document.createElement("div");
+    top.className = "card-top";
+
+    var toChip = document.createElement("span");
+    toChip.className = "to-chip";
+    toChip.textContent = "To.";
+    var toName = document.createElement("span");
+    toName.className = "to-name";
+    toName.textContent = it.to || "모두에게";
+    top.appendChild(toChip);
+    top.appendChild(toName);
+
+    var msg = document.createElement("p");
+    msg.className = "msg";
+    msg.textContent = it.message || "";
+
+    var foot = document.createElement("div");
+    foot.className = "card-foot";
+
+    var from = document.createElement("p");
+    from.className = "from";
+    var fromChip = document.createElement("span");
+    fromChip.className = "from-chip";
+    fromChip.textContent = "From.";
+    var fromName = document.createElement("span");
+    fromName.className = "from-name";
+    fromName.textContent = it.from || "익명";
+    from.appendChild(fromChip);
+    from.appendChild(fromName);
+    foot.appendChild(from);
+
+    var clock = fmtClock(it.submittedAt);
+    if (clock) {
+      var time = document.createElement("span");
+      time.className = "clock";
+      time.textContent = clock.slice(0, 5);
+      foot.appendChild(time);
+    }
+
+    card.appendChild(top);
+    card.appendChild(msg);
+    card.appendChild(foot);
+    return card;
+  }
+
+  function showEmpty() {
+    el.empty.hidden = false;
+  }
+
+  function renderWall(data, freshIds) {
+    var shown = data && Array.isArray(data.items) ? data.items : [];
+
+    // 같은 목록이면 다시 그리지 않는다(15초마다 화면이 깜빡이지 않게)
+    var wallKey = shown.map(function (it) {
+      return it.id + "~" + it.to + "~" + it.from;
+    }).join("\u0001");
+    if (wallKey === state.lastWallKey) {
+      if (shown.length === 0) showEmpty();
+      return;
+    }
+    state.lastWallKey = wallKey;
+
+    var wallFrag = document.createDocumentFragment();
+    shown.forEach(function (it) { wallFrag.appendChild(makeCard(it, freshIds)); });
+    el.wall.textContent = "";
+    el.wall.appendChild(wallFrag);
+
+    if (shown.length === 0) showEmpty();
+    else el.empty.hidden = true;
+  }
+
+  function render(data, opts) {
+    opts = opts || {};
+    state.data = data;
+
+    var total = data && typeof data.total === "number" ? data.total : 0;
+    el.totalNum.textContent = String(total);
+
+    if (total > 0) {
+      var clock = fmtClock(data.latestAt);
+      el.subLine.textContent = clock ? "가장 최근 도착 " + clock : "응원·축복이 도착했어요";
+    } else {
+      el.subLine.textContent = "첫 메시지를 기다리고 있어요";
+    }
+
+    // 새로 도착한 응원 id 찾기(처음 그릴 때는 표시하지 않음)
+    var freshIds = null;
+    if (opts.animate && state.seenIds) {
+      freshIds = new Set();
+      (data.items || []).forEach(function (it) {
+        if (!state.seenIds.has(it.id)) freshIds.add(it.id);
+      });
+    }
+    if (data && Array.isArray(data.items)) {
+      state.seenIds = new Set(data.items.map(function (it) { return it.id; }));
+    }
+
+    renderWall(data, freshIds);
+  }
+
+  /* ===================== 불러오기 ===================== */
+
+  function fetchNow(manual) {
+    if (state.fetching) return Promise.resolve();
+    state.fetching = true;
+
+    if (manual) {
+      el.refreshBtn.disabled = true;
+      el.refreshBtn.textContent = "불러오는 중";
+    }
+
+    return fetchGvizJson()
+      .then(function (data) {
+        state.lastFetchedAt = new Date();
+
+        // 깜빡임 방지: 방금 받은 목록이 직전보다 적으면 그 자리에서 줄이지 않고 한 번 더 확인한다.
+        // 같은 결과가 다음 갱신에서도 이어지면(정말 삭제·정리된 것) 그때 반영한다.
+        // 단, 사람이 [새로고침]을 직접 누른 경우에는 바로 반영한다.
+        var prev = state.data;
+        if (prev && !manual && data.total < prev.total) {
+          var sig = signatureOf(data.items);
+          if (state.pendingShrink === sig) {
+            state.pendingShrink = null;
+            render(data, { animate: true });
+          } else {
+            state.pendingShrink = sig;
+          }
+        } else {
+          state.pendingShrink = null;
+          render(data, { animate: true });
+        }
+        setStatus("live");
+      })
+      .catch(function () {
+        if (state.data) {
+          setStatus("offline");
+        } else {
+          setStatus("nodata");
+          el.empty.hidden = false;
+          el.emptyTitle.textContent = "아직 응원을 불러오지 못했어요";
+          el.emptyBody.textContent = "인터넷 연결을 확인해 주세요. 이 화면은 15초마다 스스로 다시 불러옵니다.";
+        }
+      })
+      .then(function () {
+        state.fetching = false;
+        if (manual) {
+          el.refreshBtn.disabled = false;
+          el.refreshBtn.textContent = "새로고침";
+        }
+      });
+  }
+
+  el.refreshBtn.addEventListener("click", function () { fetchNow(true); });
+
+  // 화면이 보일 때만 15초마다 새로 불러온다
+  setInterval(function () {
+    if (document.visibilityState === "visible") fetchNow(false);
+  }, POLL_MS);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") fetchNow(false);
+  });
+
+  /* ===================== QR 크게 보기 ===================== */
+
+  function openQr() {
+    el.qrOverlay.hidden = false;
+    el.qrBtn.setAttribute("aria-pressed", "true");
+    el.qrBtn.textContent = "QR 닫기";
+    el.qrCloseBtn.focus();
+  }
+  function closeQr() {
+    el.qrOverlay.hidden = true;
+    el.qrBtn.setAttribute("aria-pressed", "false");
+    el.qrBtn.textContent = "QR 크게 보기";
+  }
+  function toggleQr() {
+    if (el.qrOverlay.hidden) openQr(); else closeQr();
+  }
+
+  el.qrBtn.addEventListener("click", toggleQr);
+  el.emptyQrBtn.addEventListener("click", openQr);
+  el.qrCloseBtn.addEventListener("click", closeQr);
+  el.qrOverlay.addEventListener("click", function (ev) {
+    if (ev.target === el.qrOverlay) closeQr();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !el.qrOverlay.hidden) closeQr();
+  });
+  el.qrUrl.textContent = FORM_URL;
+
+  setStatus("loading");
+  fetchNow(false);
+})();
+</script>
+</body>
+</html>
