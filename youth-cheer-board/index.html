@@ -40,6 +40,8 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--ground);
   background-image: radial-gradient(1200px 560px at 50% -180px, var(--glow), transparent 72%);
   background-repeat: no-repeat;
@@ -122,6 +124,7 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
 .btn-ghost { border: 0; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 
 /* ---------- 응원·축복 벽 ---------- */
+main { flex: 1 0 auto; width: 100%; }
 .wall {
   max-width: 1880px;
   margin: 0 auto;
@@ -274,7 +277,8 @@ body.is-loading .dot { background: var(--faint); box-shadow: none; }
 
 .foot {
   max-width: 1880px;
-  margin: 0 auto;
+  width: 100%;
+  margin: auto auto 0;
   padding: 8px 18px calc(20px + env(safe-area-inset-bottom));
   text-align: center;
   font-size: 13.5px;
