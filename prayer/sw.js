@@ -1,7 +1,7 @@
 /* 기도 타이머 홈 화면 웹앱 — 오프라인(비행모드) Service Worker
    범위(scope): /prayer/  ·  전략: 동일 출처 정적 자산 Cache-first
    버전을 바꿀 때마다 CACHE 이름을 올리면 새 파일을 프리캐시하고 옛 캐시는 activate에서 지운다. */
-const CACHE_NAME = 'prayer-v20261229-daily-audio';
+const CACHE_NAME = 'prayer-v20270102-note-fix';
 const PRECACHE = [
   './',
   './index.html',

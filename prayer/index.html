@@ -737,7 +737,7 @@ body.is-dim .ambient{display:none}
     <h2 class="modal-title" id="noteModalTitle">기도 노트</h2>
     <p class="modal-meta" id="noteModalMeta"></p>
     <label class="note-label" for="noteEditInput"><span id="noteEditLabel">기도 노트</span> <span>여러 줄로 자유롭게</span></label>
-    <textarea id="noteEditInput" rows="6" maxlength="2000" placeholder="감사한 것, 마음에 남은 기도 제목을 자유롭게 적어 주세요"></textarea>
+    <textarea id="noteEditInput" rows="6" maxlength="2000" placeholder="감사한 것, 마음에 남은 기도 제목을 자유롭게 남겨 보세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></textarea>
     <div class="note-del-row" id="noteDelRow" hidden>
       <span id="noteDelText">이 기도 노트를 지울까요?</span>
       <button type="button" class="mini-btn" id="noteDelCancel">취소</button>
@@ -764,7 +764,7 @@ body.is-dim .ambient{display:none}
       <p class="modal-ref" id="modalRef"></p>
     </div>
     <label class="note-label" for="noteInput">기도 노트 <span>선택 · 여러 줄로 자유롭게</span></label>
-    <textarea id="noteInput" rows="4" maxlength="2000" placeholder="감사한 것, 마음에 남은 기도 제목을 자유롭게 적어 주세요"></textarea>
+    <textarea id="noteInput" rows="4" maxlength="2000" placeholder="감사한 것, 마음에 남은 기도 제목을 자유롭게 남겨 보세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></textarea>
     <div class="modal-actions">
       <button type="button" class="btn-primary" id="saveAmen">기록 저장하고 아멘</button>
       <button type="button" class="btn-ghost" id="discardAmen">저장 없이 닫기</button>
@@ -861,7 +861,7 @@ body.is-dim .ambient{display:none}
   var DEFAULT_VOLUME = 80;            /* 싱잉볼 볼륨 기본값 80% (0~100) */
   var AUDIO_SRC = 'audio/user_singing_bowl.mp3';
   var NOTE_MAX = 2000;               /* 기도 노트 글자 수 상한 */
-  var CACHE_NAME = 'prayer-v20261229-daily-audio';
+  var CACHE_NAME = 'prayer-v20270102-note-fix';
   var PREFS = {minutes:'pref:minutes', prepSec:'pref:prepSec', closeSec:'pref:closeSec', interval:'pref:interval', mode:'pref:mode', volume:'pref:volume', autoDim:'pref:autoDim'};
 
   var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
